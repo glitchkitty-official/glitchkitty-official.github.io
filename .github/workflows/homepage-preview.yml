@@ -1,0 +1,41 @@
+name: Homepage visual preview
+
+on:
+  push:
+    branches:
+      - design/homepage-first-draft
+    paths:
+      - 'index.html'
+      - '.github/workflows/homepage-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package-preview:
+    name: Package visual preview
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out draft branch
+        uses: actions/checkout@v4
+
+      - name: Prepare preview bundle
+        run: |
+          mkdir -p preview-bundle
+          cp index.html preview-bundle/index.html
+          cat > preview-bundle/OPEN-ME.txt <<'EOF'
+          GLITCH KITTY — HOMEPAGE PREVIEW
+
+          Open index.html in a modern browser (Chrome, Edge, Firefox).
+          An internet connection is needed for the web fonts.
+          This is a local preview only; it does not publish or modify the live website.
+          EOF
+
+      - name: Upload temporary preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: glitch-kitty-homepage-preview
+          path: preview-bundle/
+          if-no-files-found: error
+          retention-days: 3
