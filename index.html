@@ -73,8 +73,10 @@
     .hero {
       min-height: 650px; display: grid; align-items: center; position: relative; isolation: isolate;
       background:
-        radial-gradient(ellipse at 78% 42%, rgba(255,0,127,.18), transparent 36%),
-        radial-gradient(ellipse at 18% 78%, rgba(0,240,255,.11), transparent 34%);
+        linear-gradient(90deg, rgba(8,8,13,.94) 0%, rgba(8,8,13,.78) 43%, rgba(8,8,13,.22) 100%),
+        linear-gradient(0deg, rgba(8,8,13,.34), rgba(8,8,13,.12)),
+        url("https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/banners/glitch-kitty-main-banner.png") center 42% / cover no-repeat;
+      background-color: var(--bg);
       border-bottom: 1px solid var(--line);
     }
     .hero:after {
@@ -135,7 +137,10 @@
       .nav { min-height: 64px; align-items: flex-start; flex-direction: column; gap: 10px; padding: 16px 0 12px; }
       .navlinks { width: 100%; overflow-x: auto; padding-bottom: 3px; gap: 20px; }
       .navlinks a { white-space: nowrap; font-size: .72rem; }
-      .hero { min-height: 570px; }
+      .hero {
+        min-height: 570px;
+        background-position: 58% center;
+      }
       .hero-inner { padding-block: 82px 92px; }
       .hero:after { right: -4vw; top: 62%; font-size: 54vw; }
       .feature { grid-template-columns: 1fr; }
