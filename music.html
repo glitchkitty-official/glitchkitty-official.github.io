@@ -133,6 +133,10 @@
     .card-copy p { color: var(--muted); font-size: .9rem; margin-bottom: 14px; }
     .facts { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; }
     .fact { padding: 5px 8px; border: 1px solid var(--line); color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .04em; }
+    .single-genres { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 7px; margin: 0 0 10px; }
+    .genre-pill { display: inline-flex; max-width: 100%; padding: 5px 8px; border: 1px solid rgba(0,240,255,.34); color: var(--cyan); font-size: .66rem; line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; }
+    .genre-pill:nth-child(even) { border-color: rgba(255,0,127,.42); color: #ff70b5; }
+    .single-bpm { margin: 0 0 16px; color: var(--pink); font-size: .78rem; line-height: 1.4; font-weight: 800; letter-spacing: .06em; }
     .links { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
     .text-link { color: var(--cyan); text-decoration: none; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
     .text-link:hover { color: white; }
@@ -242,7 +246,12 @@
             <div class="release-type">Single</div>
             <h3>Class Overridden</h3>
             <p>Official Glitch Kitty single release.</p>
-            <div class="facts"><span class="fact">Genre details not listed</span></div>
+            <div class="single-genres" aria-label="Genres">
+              <span class="genre-pill">Aggressive Breakbeat</span>
+              <span class="genre-pill">Hyperpop Rage</span>
+              <span class="genre-pill">Street Punk</span>
+            </div>
+            <div class="single-bpm">142 BPM</div>
             <div class="links">
               <a class="text-link" href="https://www.soundclick.com/track/15392875/glitch-kitty/class-overridden" target="_blank" rel="noopener noreferrer">Listen on SoundClick ↗</a>
               <span class="pending">YouTube link not confirmed</span>
@@ -256,7 +265,12 @@
             <div class="release-type">Single · Russian-language</div>
             <h3>Первый звонок закоротил</h3>
             <p>Official Russian-language single by Glitch Kitty.</p>
-            <div class="facts"><span class="fact">Genre details not listed</span></div>
+            <div class="single-genres" aria-label="Genres">
+              <span class="genre-pill">Aggressive Breakbeat</span>
+              <span class="genre-pill">Street Punk</span>
+              <span class="genre-pill">Energetic Synth-Punk</span>
+            </div>
+            <div class="single-bpm">140 BPM</div>
             <div class="links">
               <a class="text-link" href="https://www.soundclick.com/track/15392878/glitch-kitty/pervyy-zvonok-zakorotil" target="_blank" rel="noopener noreferrer">Listen on SoundClick ↗</a>
               <span class="pending">YouTube link not confirmed</span>
@@ -270,7 +284,12 @@
             <div class="release-type">Single</div>
             <h3>Cyber Samhain</h3>
             <p>Official Glitch Kitty single release.</p>
-            <div class="facts"><span class="fact">Genre details not listed</span></div>
+            <div class="single-genres" aria-label="Genres">
+              <span class="genre-pill">Dark Synth-Punk</span>
+              <span class="genre-pill">Witch House</span>
+              <span class="genre-pill">Aggressive Hyperpop</span>
+            </div>
+            <div class="single-bpm">138 BPM</div>
             <div class="links">
               <a class="text-link" href="https://www.soundclick.com/track/15392877/glitch-kitty/cyber-samhain" target="_blank" rel="noopener noreferrer">Listen on SoundClick ↗</a>
               <span class="pending">YouTube link not confirmed</span>
@@ -284,7 +303,12 @@
             <div class="release-type">Single · Russian-language</div>
             <h3>Кибер-Самайн</h3>
             <p>Official Russian-language single by Glitch Kitty.</p>
-            <div class="facts"><span class="fact">Genre details not listed</span></div>
+            <div class="single-genres" aria-label="Genres">
+              <span class="genre-pill">Dark Synth-Punk</span>
+              <span class="genre-pill">Witch House</span>
+              <span class="genre-pill">Aggressive Hyperpop</span>
+            </div>
+            <div class="single-bpm">138 BPM</div>
             <div class="links">
               <a class="text-link" href="https://www.soundclick.com/track/15392876/glitch-kitty/kiber-samain" target="_blank" rel="noopener noreferrer">Listen on SoundClick ↗</a>
               <span class="pending">YouTube link not confirmed</span>
