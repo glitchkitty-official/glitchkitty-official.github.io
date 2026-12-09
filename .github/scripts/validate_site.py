@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 SITE_URL = "https://glitchkitty-official.github.io/"
 SITEMAP_URL = SITE_URL + "sitemap.xml"
-REQUIRED_FILES = ("index.html", "music.html", "matritsa-na-chile.html", "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider.html", "album.css", "favicon.png", "robots.txt", "sitemap.xml")
+REQUIRED_FILES = ("index.html", "music.html", "matritsa-na-chile.html", "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider.html", "language.css", "ru/index.html", "ru/music.html", "ru/matritsa-na-chile.html", "ru/polunochnyy-drift.html", "ru/matrix-on-chill.html", "ru/night-rider.html", "album.css", "favicon.png", "robots.txt", "sitemap.xml")
 ERRORS = []
 CHECKS = []
 
@@ -247,12 +247,67 @@ def check_sitemap():
     else:
         passed("sitemap.xml is well-formed XML")
 
+def check_ru_placeholders():
+    ru_dir = ROOT / "ru"
+    ru_pages = sorted(ru_dir.glob("*.html")) if ru_dir.is_dir() else []
+    expected_pages = {
+        "index.html", "music.html", "matritsa-na-chile.html",
+        "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider.html"
+    }
+    actual_pages = {path.name for path in ru_pages}
+    if actual_pages != expected_pages:
+        failed("Russian localization scaffold must contain exactly the six mirrored page files")
+    else:
+        passed("Russian localization scaffold contains all six mirrored page files")
+
+    sitemap_path = ROOT / "sitemap.xml"
+    sitemap_urls = set()
+    if sitemap_path.is_file():
+        try:
+            tree = ET.parse(sitemap_path)
+            namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+            sitemap_urls = {
+                node.text.strip()
+                for node in tree.getroot().findall(namespace + "url/" + namespace + "loc")
+                if node.text and node.text.strip()
+            }
+        except ET.ParseError:
+            pass
+
+    for path in ru_pages:
+        source = path.read_text(encoding="utf-8")
+        relative_name = path.relative_to(ROOT).as_posix()
+        if not re.search(r"""<html\b[^>]*\blang=["']ru["']""", source, re.IGNORECASE):
+            failed(f"Russian page must declare lang=ru: {relative_name}")
+        else:
+            passed(f"Russian language attribute is present: {relative_name}")
+
+        if not re.search(r"""<meta\s+name=["']robots["']\s+content=["']noindex,\s*follow["']""", source, re.IGNORECASE):
+            failed(f"Unfinished Russian placeholder must remain noindex,follow: {relative_name}")
+        else:
+            passed(f"Unfinished Russian placeholder is protected from indexing: {relative_name}")
+
+        expected_url = SITE_URL + ("ru/" if path.name == "index.html" else "ru/" + path.name)
+        canonical = re.search(
+            r"""<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']""",
+            source,
+            re.IGNORECASE
+        )
+        if not canonical or canonical.group(1).strip() != expected_url:
+            failed(f"Russian page must use its own canonical URL: {relative_name}")
+        if expected_url in sitemap_urls:
+            failed(f"Noindex Russian placeholder must not appear in sitemap.xml: {relative_name}")
+
+    if ru_pages and not any(url.startswith(SITE_URL + "ru/") for url in sitemap_urls):
+        passed("Noindex Russian placeholder pages are excluded from sitemap.xml")
+
 def main():
     print("Glitch Kitty — read-only technical SEO validation")
     check_required_files()
     parser = check_html()
     check_robots()
     check_sitemap()
+    check_ru_placeholders()
     if ERRORS:
         print(f"\n{len(ERRORS)} error(s), {len(CHECKS)} check(s) passed.")
         sys.exit(1)
