@@ -277,19 +277,19 @@ def check_ru_placeholders():
     for path in ru_pages:
         source = path.read_text(encoding="utf-8")
         relative_name = path.relative_to(ROOT).as_posix()
-        if not re.search(r"<html\\b[^>]*\\blang=[\"']ru[\"']", source, re.IGNORECASE):
+        if not re.search(r"""<html\b[^>]*\blang=["']ru["']""", source, re.IGNORECASE):
             failed(f"Russian page must declare lang=ru: {relative_name}")
         else:
             passed(f"Russian language attribute is present: {relative_name}")
 
-        if not re.search(r"<meta\\s+name=[\"']robots[\"']\\s+content=[\"']noindex,\\s*follow[\"']", source, re.IGNORECASE):
+        if not re.search(r"""<meta\s+name=["']robots["']\s+content=["']noindex,\s*follow["']""", source, re.IGNORECASE):
             failed(f"Unfinished Russian placeholder must remain noindex,follow: {relative_name}")
         else:
             passed(f"Unfinished Russian placeholder is protected from indexing: {relative_name}")
 
         expected_url = SITE_URL + ("ru/" if path.name == "index.html" else "ru/" + path.name)
         canonical = re.search(
-            r"""<link\\s+rel=[\"']canonical[\"']\\s+href=[\"']([^\"']+)[\"']""",
+            r"""<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']""",
             source,
             re.IGNORECASE
         )
