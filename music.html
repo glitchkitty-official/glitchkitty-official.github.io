@@ -129,6 +129,7 @@
     .card-copy { padding: 22px; }
     .release-type { color: var(--pink); font-size: .68rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
     .card-copy h3 { margin: 8px 0 12px; font: 800 clamp(1.65rem,3vw,2.35rem)/.96 "Barlow Condensed",sans-serif; text-transform: uppercase; overflow-wrap: anywhere; }
+    .card-copy h3.long-title { font-size: clamp(1.35rem,2vw,1.75rem); line-height: 1.08; overflow-wrap: normal; word-break: normal; }
     .card-copy p { color: var(--muted); font-size: .9rem; margin-bottom: 14px; }
     .facts { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; }
     .fact { padding: 5px 8px; border: 1px solid var(--line); color: var(--muted); font-size: .68rem; font-weight: 700; letter-spacing: .04em; }
@@ -152,6 +153,7 @@
       .section { padding: 60px 0; }
       .section-head { align-items: start; flex-direction: column; }
       .card-copy h3 { font-size: 2rem; }
+      .card-copy h3.long-title { font-size: 1.85rem; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
@@ -252,7 +254,7 @@
           <div class="artwork"><div class="artwork-placeholder" role="img" aria-label="Approved artwork for Первый звонок закоротил is not yet available"><span>Artwork<br>awaiting asset</span></div></div>
           <div class="card-copy">
             <div class="release-type">Single · Russian-language</div>
-            <h3>Первый звонок закоротил</h3>
+            <h3 class="long-title">Первый звонок<br>закоротил</h3>
             <p>Official Russian-language single by Glitch Kitty.</p>
             <div class="facts"><span class="fact">Genre details not listed</span></div>
             <div class="links">
