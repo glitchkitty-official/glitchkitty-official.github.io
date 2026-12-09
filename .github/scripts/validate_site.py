@@ -5,13 +5,14 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse, unquote
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE_URL = "https://glitchkitty-official.github.io/"
 SITEMAP_URL = SITE_URL + "sitemap.xml"
-REQUIRED_FILES = ("index.html", "favicon.png", "robots.txt", "sitemap.xml")
+REQUIRED_FILES = ("index.html", "music.html", "matritsa-na-chile.html", "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider.html", "album.css", "favicon.png", "robots.txt", "sitemap.xml")
 ERRORS = []
 CHECKS = []
 
@@ -86,60 +87,99 @@ class SiteParser(HTMLParser):
             self._jsonld_parts.append(data)
 
 def check_html():
-    path = ROOT / "index.html"
-    parser = SiteParser()
-    try:
-        parser.feed(path.read_text(encoding="utf-8"))
-        parser.close()
-    except Exception as exc:
-        failed(f"HTML parser could not read index.html: {exc}")
-        return parser
+    html_files = sorted(ROOT.rglob("*.html"))
+    canonical_urls = set()
+    page_titles = set()
 
-    if parser.stack:
-        failed("Unclosed HTML elements: " + ", ".join(parser.stack))
-    else:
-        passed("HTML tags are structurally balanced")
+    if not html_files:
+        failed("No HTML pages were found")
+        return None
 
-    if not parser.jsonld:
-        failed("No JSON-LD script block found")
-    else:
-        for number, raw in enumerate(parser.jsonld, start=1):
-            try:
-                json.loads(raw)
-                passed(f"JSON-LD block {number} contains valid JSON")
-            except json.JSONDecodeError as exc:
-                failed(f"JSON-LD block {number} is invalid: {exc}")
-
-    for attr, raw_url in parser.links:
-        url = raw_url.strip()
-        if not url or url.startswith(("mailto:", "tel:", "javascript:", "data:")):
+    for path in html_files:
+        relative_name = path.relative_to(ROOT).as_posix()
+        parser = SiteParser()
+        try:
+            source = path.read_text(encoding="utf-8")
+            parser.feed(source)
+            parser.close()
+        except Exception as exc:
+            failed(f"HTML parser could not read {relative_name}: {exc}")
             continue
-        parsed = urlparse(url)
-        if parsed.scheme in ("http", "https"):
-            if parsed.netloc.lower() != "glitchkitty-official.github.io":
-                continue
-            relative = unquote(parsed.path.lstrip("/"))
-        elif parsed.scheme:
-            continue
-        else:
-            if url.startswith("#"):
-                fragment = url[1:]
-                if fragment and fragment not in parser.ids:
-                    failed(f"Broken internal anchor: {url}")
-                continue
-            relative = unquote(parsed.path.lstrip("/"))
 
-        if not relative:
-            target = ROOT / "index.html"
+        if parser.stack:
+            failed(f"Unclosed HTML elements in {relative_name}: " + ", ".join(parser.stack))
         else:
-            target = ROOT / relative
-            if url.endswith("/") or target.is_dir():
-                target = target / "index.html"
-        if not target.is_file():
-            failed(f"Broken internal {attr}: {raw_url}")
+            passed(f"HTML tags are structurally balanced: {relative_name}")
+
+        title_match = re.search(r"<title>(.*?)</title>", source, re.IGNORECASE | re.DOTALL)
+        description_match = re.search(
+            r'<meta\\s+name=["\\']description["\\']\\s+content=["\\']([^"\\']+)["\\']',
+            source,
+            re.IGNORECASE
+        )
+        canonical_match = re.search(
+            r'<link\\s+rel=["\\']canonical["\\']\\s+href=["\\']([^"\\']+)["\\']',
+            source,
+            re.IGNORECASE
+        )
+        if not title_match or not title_match.group(1).strip():
+            failed(f"Missing or empty title: {relative_name}")
+        else:
+            title = title_match.group(1).strip()
+            if title in page_titles:
+                failed(f"Duplicate page title: {title}")
+            page_titles.add(title)
+        if not description_match or not description_match.group(1).strip():
+            failed(f"Missing meta description: {relative_name}")
+        if not canonical_match:
+            failed(f"Missing canonical URL: {relative_name}")
+        else:
+            canonical = canonical_match.group(1).strip()
+            if canonical in canonical_urls:
+                failed(f"Duplicate canonical URL: {canonical}")
+            canonical_urls.add(canonical)
+
+        if not parser.jsonld:
+            failed(f"No JSON-LD script block found: {relative_name}")
+        else:
+            for number, raw in enumerate(parser.jsonld, start=1):
+                try:
+                    json.loads(raw)
+                    passed(f"JSON-LD block {number} contains valid JSON: {relative_name}")
+                except json.JSONDecodeError as exc:
+                    failed(f"JSON-LD block {number} is invalid in {relative_name}: {exc}")
+
+        for attr, raw_url in parser.links:
+            url = raw_url.strip()
+            if not url or url.startswith(("mailto:", "tel:", "javascript:", "data:")):
+                continue
+            parsed = urlparse(url)
+            if parsed.scheme in ("http", "https"):
+                if parsed.netloc.lower() != "glitchkitty-official.github.io":
+                    continue
+                relative = unquote(parsed.path.lstrip("/"))
+            elif parsed.scheme:
+                continue
+            else:
+                if url.startswith("#"):
+                    fragment = url[1:]
+                    if fragment and fragment not in parser.ids:
+                        failed(f"Broken internal anchor in {relative_name}: {url}")
+                    continue
+                relative = unquote(parsed.path.lstrip("/"))
+
+            if not relative:
+                target = ROOT / "index.html"
+            else:
+                target = ROOT / relative
+                if url.endswith("/") or target.is_dir():
+                    target = target / "index.html"
+            if not target.is_file():
+                failed(f"Broken internal {attr} in {relative_name}: {raw_url}")
+
     if not ERRORS:
-        passed("Internal HTML links and anchors resolve to existing targets")
-    return parser
+        passed("All HTML pages have valid internal file links and page-level SEO metadata")
+    return None
 
 def check_required_files():
     for name in REQUIRED_FILES:
