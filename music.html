@@ -151,7 +151,9 @@
     @media (min-width: 901px) {
       .single-grid .release-card { display: flex; flex-direction: column; }
       .single-grid .card-copy { display: flex; flex: 1; flex-direction: column; }
-      .single-grid .card-copy h3 { min-height: 4.6rem; }
+      /* Reserve one shared heading area for release type + track title. */
+      .single-grid .track-heading { min-height: 6.3rem; }
+      .single-grid .track-heading h3 { min-height: 0; }
       .single-grid .card-copy p { min-height: 4.35rem; }
       /* Keep genre pills tightly grouped; use their container as flexible space. */
       .single-grid .single-genres {
@@ -258,9 +260,11 @@
         <article class="release-card">
           <div class="artwork"><img src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/album-artwork/singles.webp" alt="Glitch Kitty singles artwork" width="1200" height="1200" loading="lazy" decoding="async"></div>
           <div class="card-copy">
-            <div class="release-type">Single</div>
-            <h3>Class Overridden</h3>
-            <p>Official Glitch Kitty single release.</p>
+            <div class="track-heading">
+              <div class="release-type">Single</div>
+              <h3>Class Overridden</h3>
+            </div>
+            <p class="track-description">Official Glitch Kitty single release.</p>
             <div class="single-genres" aria-label="Genres">
               <span class="genre-pill">Aggressive Breakbeat</span>
               <span class="genre-pill">Hyperpop Rage</span>
@@ -277,9 +281,11 @@
         <article class="release-card russian-single">
           <div class="artwork"><img src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/album-artwork/singles.webp" alt="Glitch Kitty singles artwork" width="1200" height="1200" loading="lazy" decoding="async"></div>
           <div class="card-copy">
-            <div class="release-type">Single · Russian-language</div>
-            <h3>Первый звонок закоротил</h3>
-            <p>Official Russian-language single by Glitch Kitty.</p>
+            <div class="track-heading">
+              <div class="release-type">Single · Russian-language</div>
+              <h3>Первый звонок закоротил</h3>
+            </div>
+            <p class="track-description">Official Russian-language single by Glitch Kitty.</p>
             <div class="single-genres" aria-label="Genres">
               <span class="genre-pill">Aggressive Breakbeat</span>
               <span class="genre-pill">Street Punk</span>
@@ -296,9 +302,11 @@
         <article class="release-card">
           <div class="artwork"><img src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/album-artwork/singles.webp" alt="Glitch Kitty singles artwork" width="1200" height="1200" loading="lazy" decoding="async"></div>
           <div class="card-copy">
-            <div class="release-type">Single</div>
-            <h3>Cyber Samhain</h3>
-            <p>Official Glitch Kitty single release.</p>
+            <div class="track-heading">
+              <div class="release-type">Single</div>
+              <h3>Cyber Samhain</h3>
+            </div>
+            <p class="track-description">Official Glitch Kitty single release.</p>
             <div class="single-genres" aria-label="Genres">
               <span class="genre-pill">Dark Synth-Punk</span>
               <span class="genre-pill">Witch House</span>
@@ -315,9 +323,11 @@
         <article class="release-card russian-single">
           <div class="artwork"><img src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/album-artwork/singles.webp" alt="Glitch Kitty singles artwork" width="1200" height="1200" loading="lazy" decoding="async"></div>
           <div class="card-copy">
-            <div class="release-type">Single · Russian-language</div>
-            <h3>Кибер-Самайн</h3>
-            <p>Official Russian-language single by Glitch Kitty.</p>
+            <div class="track-heading">
+              <div class="release-type">Single · Russian-language</div>
+              <h3>Кибер-Самайн</h3>
+            </div>
+            <p class="track-description">Official Russian-language single by Glitch Kitty.</p>
             <div class="single-genres" aria-label="Genres">
               <span class="genre-pill">Dark Synth-Punk</span>
               <span class="genre-pill">Witch House</span>
