@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Read-only technical checks for the Glitch Kitty static website."""
+
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlparse, unquote
+import json
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[2]
+SITE_URL = "https://glitchkitty-official.github.io/"
+SITEMAP_URL = SITE_URL + "sitemap.xml"
+REQUIRED_FILES = ("index.html", "favicon.png", "robots.txt", "sitemap.xml")
+ERRORS = []
+CHECKS = []
+
+def passed(message):
+    CHECKS.append(message)
+    print("PASS:", message)
+
+def failed(message):
+    ERRORS.append(message)
+    print("FAIL:", message)
+
+class SiteParser(HTMLParser):
+    VOID = {
+        "area", "base", "br", "col", "embed", "hr", "img", "input",
+        "link", "meta", "param", "source", "track", "wbr"
+    }
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.ids = set()
+        self.links = []
+        self.jsonld = []
+        self._jsonld_depth = 0
+        self._jsonld_parts = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            if attrs["id"] in self.ids:
+                failed(f"Duplicate HTML id: {attrs['id']}")
+            self.ids.add(attrs["id"])
+        for attr in ("href", "src"):
+            value = attrs.get(attr)
+            if value:
+                self.links.append((attr, value))
+        if tag == "script" and attrs.get("type", "").lower() == "application/ld+json":
+            self._jsonld_depth += 1
+            self._jsonld_parts = []
+        if tag not in self.VOID:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in self.VOID:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        if tag in self.VOID:
+            failed(f"Void HTML element has closing tag: </{tag}>")
+            return
+        if not self.stack:
+            failed(f"Unexpected closing HTML tag: </{tag}>")
+            return
+        if self.stack[-1] != tag:
+            failed(f"Mismatched HTML closing tag: expected </{self.stack[-1]}>, got </{tag}>")
+            if tag in self.stack:
+                while self.stack and self.stack[-1] != tag:
+                    self.stack.pop()
+                if self.stack:
+                    self.stack.pop()
+            return
+        self.stack.pop()
+        if tag == "script" and self._jsonld_depth:
+            raw = "".join(self._jsonld_parts).strip()
+            self.jsonld.append(raw)
+            self._jsonld_depth -= 1
+            self._jsonld_parts = []
+
+    def handle_data(self, data):
+        if self._jsonld_depth:
+            self._jsonld_parts.append(data)
+
+def check_html():
+    path = ROOT / "index.html"
+    parser = SiteParser()
+    try:
+        parser.feed(path.read_text(encoding="utf-8"))
+        parser.close()
+    except Exception as exc:
+        failed(f"HTML parser could not read index.html: {exc}")
+        return parser
+
+    if parser.stack:
+        failed("Unclosed HTML elements: " + ", ".join(parser.stack))
+    else:
+        passed("HTML tags are structurally balanced")
+
+    if not parser.jsonld:
+        failed("No JSON-LD script block found")
+    else:
+        for number, raw in enumerate(parser.jsonld, start=1):
+            try:
+                json.loads(raw)
+                passed(f"JSON-LD block {number} contains valid JSON")
+            except json.JSONDecodeError as exc:
+                failed(f"JSON-LD block {number} is invalid: {exc}")
+
+    for attr, raw_url in parser.links:
+        url = raw_url.strip()
+        if not url or url.startswith(("mailto:", "tel:", "javascript:", "data:")):
+            continue
+        parsed = urlparse(url)
+        if parsed.scheme in ("http", "https"):
+            if parsed.netloc.lower() != "glitchkitty-official.github.io":
+                continue
+            relative = unquote(parsed.path.lstrip("/"))
+        elif parsed.scheme:
+            continue
+        else:
+            if url.startswith("#"):
+                fragment = url[1:]
+                if fragment and fragment not in parser.ids:
+                    failed(f"Broken internal anchor: {url}")
+                continue
+            relative = unquote(parsed.path.lstrip("/"))
+
+        if not relative:
+            target = ROOT / "index.html"
+        else:
+            target = ROOT / relative
+            if url.endswith("/") or target.is_dir():
+                target = target / "index.html"
+        if not target.is_file():
+            failed(f"Broken internal {attr}: {raw_url}")
+    if not ERRORS:
+        passed("Internal HTML links and anchors resolve to existing targets")
+    return parser
+
+def check_required_files():
+    for name in REQUIRED_FILES:
+        if (ROOT / name).is_file():
+            passed(f"Required file exists: {name}")
+        else:
+            failed(f"Required file is missing: {name}")
+
+def check_robots():
+    path = ROOT / "robots.txt"
+    if not path.is_file():
+        return
+    content = path.read_text(encoding="utf-8")
+    lines = [line.strip() for line in content.splitlines()]
+    if not any(line.lower() == "user-agent: *" for line in lines):
+        failed("robots.txt must include User-agent: *")
+    elif not any(line.lower() == "allow: /" for line in lines):
+        failed("robots.txt must explicitly allow public crawling with Allow: /")
+    else:
+        passed("robots.txt allows crawling for all user agents")
+    sitemap_lines = [line.split(":", 1)[1].strip() for line in lines
+                     if line.lower().startswith("sitemap:")]
+    if SITEMAP_URL in sitemap_lines:
+        passed("robots.txt declares the absolute sitemap URL")
+    else:
+        failed("robots.txt does not declare the expected absolute sitemap URL")
+
+def check_sitemap():
+    path = ROOT / "sitemap.xml"
+    if not path.is_file():
+        return
+    try:
+        tree = ET.parse(path)
+        root = tree.getroot()
+    except ET.ParseError as exc:
+        failed(f"sitemap.xml is not well-formed XML: {exc}")
+        return
+
+    namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    if root.tag != namespace + "urlset":
+        failed("sitemap.xml root must be a Sitemap Protocol urlset")
+        return
+    urls = [node.text.strip() for node in root.findall(namespace + "url/" + namespace + "loc")
+            if node.text and node.text.strip()]
+    if not urls:
+        failed("sitemap.xml contains no canonical URLs")
+        return
+    if SITE_URL not in urls:
+        failed("sitemap.xml must include the canonical homepage URL")
+    else:
+        passed("sitemap.xml includes the canonical homepage URL")
+    for url in urls:
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or parsed.netloc != "glitchkitty-official.github.io":
+            failed(f"sitemap.xml contains a non-canonical or unexpected host: {url}")
+            continue
+        relative = unquote(parsed.path.lstrip("/"))
+        target = ROOT / (relative if relative else "index.html")
+        if target.is_dir():
+            target = target / "index.html"
+        if not target.is_file():
+            failed(f"sitemap URL does not map to an existing file: {url}")
+    if not ERRORS:
+        passed("sitemap.xml is valid XML and its URLs map to existing site files")
+    else:
+        passed("sitemap.xml is well-formed XML")
+
+def main():
+    print("Glitch Kitty — read-only technical SEO validation")
+    check_required_files()
+    parser = check_html()
+    check_robots()
+    check_sitemap()
+    if ERRORS:
+        print(f"\n{len(ERRORS)} error(s), {len(CHECKS)} check(s) passed.")
+        sys.exit(1)
+    print(f"\nAll checks passed ({len(CHECKS)} checks). No files were modified.")
+
+if __name__ == "__main__":
+    main()
