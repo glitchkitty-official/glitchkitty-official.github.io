@@ -147,6 +147,16 @@
     .socials a:hover { border-color: var(--cyan); color: var(--cyan); }
     footer { padding: 30px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
     .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    /* Desktop singles: keep each card's content on a shared vertical rhythm. */
+    @media (min-width: 901px) {
+      .single-grid .release-card { display: flex; flex-direction: column; }
+      .single-grid .card-copy { display: flex; flex: 1; flex-direction: column; }
+      .single-grid .card-copy h3 { min-height: 4.6rem; }
+      .single-grid .card-copy p { min-height: 4.35rem; }
+      .single-grid .single-genres { min-height: 5.4rem; }
+      .single-grid .single-bpm { min-height: 1.1rem; }
+      .single-grid .links { margin-top: auto; }
+    }
     @media (max-width: 900px) { .album-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .single-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
     @media (max-width: 600px) {
       .shell { width: min(100% - 32px,var(--max)); }
