@@ -155,6 +155,32 @@
       touch-action: manipulation;
     }
     .description-toggle:hover { color: #fff; }
+    .description-control {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+    }
+    .description-control .release-description { width: 100%; }
+    @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+      .description-control .description-toggle {
+        height: 0;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        opacity: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .description-control:focus-within .description-toggle {
+        height: auto;
+        margin: -5px 0 14px;
+        padding: 3px 0;
+        opacity: 1;
+        overflow: visible;
+        pointer-events: auto;
+      }
+    }
     .description-toggle:focus-visible {
       outline: 2px solid var(--pink);
       outline-offset: 4px;
@@ -414,10 +440,16 @@
   <script>
     (() => {
       const descriptions = Array.from(document.querySelectorAll(".release-description"));
+      const desktopHover = window.matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)");
 
       function setupDescription(description, index) {
         const id = `release-description-${index + 1}`;
         description.id = id;
+
+        const control = document.createElement("div");
+        control.className = "description-control";
+        description.after(control);
+        control.append(description);
 
         const button = document.createElement("button");
         button.type = "button";
@@ -425,9 +457,19 @@
         button.setAttribute("aria-controls", id);
         button.setAttribute("aria-expanded", "false");
         button.innerHTML = '<span class="description-toggle-label">Read full description</span><span class="description-chevron" aria-hidden="true">⌄</span>';
+        control.append(button);
 
         let expanded = false;
         let hasToggle = false;
+
+        function setExpanded(nextState) {
+          if (!hasToggle) return;
+          expanded = nextState;
+          description.classList.toggle("is-collapsed", !expanded);
+          button.setAttribute("aria-expanded", String(expanded));
+          button.querySelector(".description-toggle-label").textContent =
+            expanded ? "Show less" : "Read full description";
+        }
 
         function refresh() {
           const wasExpanded = expanded;
@@ -444,20 +486,36 @@
             return;
           }
 
-          if (!button.isConnected) description.after(button);
+          if (!button.isConnected) control.append(button);
           expanded = wasExpanded;
-          description.classList.toggle("is-collapsed", !expanded);
-          button.setAttribute("aria-expanded", String(expanded));
-          button.querySelector(".description-toggle-label").textContent =
-            expanded ? "Show less" : "Read full description";
+          setExpanded(expanded);
         }
 
         button.addEventListener("click", () => {
-          expanded = !expanded;
-          description.classList.toggle("is-collapsed", !expanded);
-          button.setAttribute("aria-expanded", String(expanded));
-          button.querySelector(".description-toggle-label").textContent =
-            expanded ? "Show less" : "Read full description";
+          setExpanded(!expanded);
+        });
+
+        control.addEventListener("pointerenter", event => {
+          if (desktopHover.matches && event.pointerType === "mouse") {
+            setExpanded(true);
+          }
+        });
+
+        control.addEventListener("pointerleave", event => {
+          if (desktopHover.matches && event.pointerType === "mouse" &&
+              !control.contains(document.activeElement)) {
+            setExpanded(false);
+          }
+        });
+
+        control.addEventListener("focusin", () => {
+          if (desktopHover.matches) setExpanded(true);
+        });
+
+        control.addEventListener("focusout", event => {
+          if (desktopHover.matches && !control.contains(event.relatedTarget)) {
+            setExpanded(false);
+          }
         });
 
         refresh();
