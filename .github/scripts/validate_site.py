@@ -227,6 +227,24 @@ def check_sitemap():
     if not urls:
         failed("sitemap.xml contains no canonical URLs")
         return
+    expected_urls = {
+        "https://glitchkitty-official.github.io/",
+        "https://glitchkitty-official.github.io/music.html",
+        "https://glitchkitty-official.github.io/matritsa-na-chile.html",
+        "https://glitchkitty-official.github.io/polunochnyy-drift.html",
+        "https://glitchkitty-official.github.io/matrix-on-chill.html",
+        "https://glitchkitty-official.github.io/night-rider-coming.html",
+        "https://glitchkitty-official.github.io/ru/",
+        "https://glitchkitty-official.github.io/ru/music.html",
+        "https://glitchkitty-official.github.io/ru/matritsa-na-chile.html",
+        "https://glitchkitty-official.github.io/ru/polunochnyy-drift.html",
+        "https://glitchkitty-official.github.io/ru/matrix-on-chill.html",
+        "https://glitchkitty-official.github.io/ru/night-rider-coming.html",
+    }
+    if len(urls) != 12 or len(set(urls)) != 12 or set(urls) != expected_urls:
+        failed("sitemap.xml must contain exactly the 12 approved unique English/Russian URLs")
+    else:
+        passed("sitemap.xml contains exactly the 12 approved unique English/Russian URLs")
     if SITE_URL not in urls:
         failed("sitemap.xml must include the canonical homepage URL")
     else:
@@ -275,6 +293,10 @@ def check_ru_placeholders():
         except ET.ParseError:
             pass
 
+    public_ru_pages = {
+        "index.html", "music.html", "matritsa-na-chile.html",
+        "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider-coming.html"
+    }
     for path in ru_pages:
         source = path.read_text(encoding="utf-8")
         relative_name = path.relative_to(ROOT).as_posix()
@@ -282,11 +304,6 @@ def check_ru_placeholders():
             failed(f"Russian page must declare lang=ru: {relative_name}")
         else:
             passed(f"Russian language attribute is present: {relative_name}")
-
-        if not re.search(r"""<meta\s+name=["']robots["']\s+content=["']noindex,\s*follow["']""", source, re.IGNORECASE):
-            failed(f"Unfinished Russian placeholder must remain noindex,follow: {relative_name}")
-        else:
-            passed(f"Unfinished Russian placeholder is protected from indexing: {relative_name}")
 
         expected_url = SITE_URL + ("ru/" if path.name == "index.html" else "ru/" + path.name)
         canonical = re.search(
@@ -296,11 +313,65 @@ def check_ru_placeholders():
         )
         if not canonical or canonical.group(1).strip() != expected_url:
             failed(f"Russian page must use its own canonical URL: {relative_name}")
-        if expected_url in sitemap_urls:
-            failed(f"Noindex Russian placeholder must not appear in sitemap.xml: {relative_name}")
 
-    if ru_pages and not any(url.startswith(SITE_URL + "ru/") for url in sitemap_urls):
-        passed("Noindex Russian placeholder pages are excluded from sitemap.xml")
+        robots_tags = re.findall(
+            r"""<meta\s+name=["']robots["']\s+content=["']([^"']+)["']""",
+            source,
+            re.IGNORECASE
+        )
+        if path.name in public_ru_pages:
+            if robots_tags:
+                failed(f"Public Russian page must not contain a restrictive robots directive: {relative_name}")
+            else:
+                passed(f"Public Russian page is indexable: {relative_name}")
+            if expected_url not in sitemap_urls:
+                failed(f"Public Russian page is missing from sitemap.xml: {relative_name}")
+        else:
+            if len(robots_tags) != 1 or robots_tags[0].lower().replace(" ", "") != "noindex,follow":
+                failed(f"Russian NIGHT RIDER album must retain exactly one noindex,follow directive: {relative_name}")
+            else:
+                passed("Russian NIGHT RIDER full album remains excluded from indexing")
+            if expected_url in sitemap_urls:
+                failed("Noindex Russian NIGHT RIDER full album must not appear in sitemap.xml")
+
+
+def check_hreflang():
+    pairs = {
+        "index.html": ("https://glitchkitty-official.github.io/", "https://glitchkitty-official.github.io/ru/"),
+        "music.html": ("https://glitchkitty-official.github.io/music.html", "https://glitchkitty-official.github.io/ru/music.html"),
+        "matritsa-na-chile.html": ("https://glitchkitty-official.github.io/matritsa-na-chile.html", "https://glitchkitty-official.github.io/ru/matritsa-na-chile.html"),
+        "polunochnyy-drift.html": ("https://glitchkitty-official.github.io/polunochnyy-drift.html", "https://glitchkitty-official.github.io/ru/polunochnyy-drift.html"),
+        "matrix-on-chill.html": ("https://glitchkitty-official.github.io/matrix-on-chill.html", "https://glitchkitty-official.github.io/ru/matrix-on-chill.html"),
+        "night-rider-coming.html": ("https://glitchkitty-official.github.io/night-rider-coming.html", "https://glitchkitty-official.github.io/ru/night-rider-coming.html"),
+    }
+    for english, (en_url, ru_url) in pairs.items():
+        russian = "ru/" + ("index.html" if english == "index.html" else english)
+        for relative_name in (english, russian):
+            path = ROOT / relative_name
+            if not path.is_file():
+                failed(f"hreflang page is missing: {relative_name}")
+                continue
+            source = path.read_text(encoding="utf-8")
+            links = re.findall(
+                r"""<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["'](?:en|ru)["'])[^>]*>""",
+                source,
+                re.IGNORECASE
+            )
+            expected = {
+                f'<link rel="alternate" hreflang="en" href="{en_url}">',
+                f'<link rel="alternate" hreflang="ru" href="{ru_url}">',
+            }
+            if len(links) != 2 or set(links) != expected:
+                failed(f"Expected exactly one reciprocal en/ru hreflang pair: {relative_name}")
+            else:
+                passed(f"Reciprocal hreflang annotations are correct: {relative_name}")
+
+    for excluded in ("night-rider.html", "ru/night-rider.html"):
+        source = (ROOT / excluded).read_text(encoding="utf-8")
+        if re.search(r"""<link\b[^>]*\bhreflang=["']""", source, re.IGNORECASE):
+            failed(f"Excluded NIGHT RIDER album must not have hreflang annotations: {excluded}")
+        else:
+            passed(f"Excluded NIGHT RIDER album has no hreflang annotations: {excluded}")
 
 
 def check_night_rider_campaign():
@@ -308,7 +379,7 @@ def check_night_rider_campaign():
         "night-rider.html": (True, 1),
         "ru/night-rider.html": (True, 1),
         "night-rider-coming.html": (False, 0),
-        "ru/night-rider-coming.html": (True, 1),
+        "ru/night-rider-coming.html": (False, 0),
     }
     for name, (must_be_noindex, expected_count) in pages.items():
         path = ROOT / name
@@ -326,23 +397,27 @@ def check_night_rider_campaign():
         elif must_be_noindex:
             passed(f"NIGHT RIDER page is protected by exactly one noindex,follow directive: {name}")
         else:
-            passed(f"NIGHT RIDER English announcement remains indexable: {name}")
+            passed(f"NIGHT RIDER announcement remains indexable: {name}")
 
     sitemap_path = ROOT / "sitemap.xml"
     if sitemap_path.is_file():
         source = sitemap_path.read_text(encoding="utf-8")
-        if "https://glitchkitty-official.github.io/night-rider-coming.html" in source:
-            passed("English NIGHT RIDER announcement is included in sitemap.xml")
-        else:
-            failed("English NIGHT RIDER announcement is missing from sitemap.xml")
-        if "https://glitchkitty-official.github.io/night-rider.html" not in source:
-            passed("Noindex English full album page is excluded from sitemap.xml")
-        else:
-            failed("Noindex English full album page must be excluded from sitemap.xml")
-        if "https://glitchkitty-official.github.io/ru/night-rider-coming.html" not in source:
-            passed("Noindex Russian NIGHT RIDER announcement is excluded from sitemap.xml")
-        else:
-            failed("Noindex Russian NIGHT RIDER announcement must be excluded from sitemap.xml")
+        for url, label in (
+            ("https://glitchkitty-official.github.io/night-rider-coming.html", "English"),
+            ("https://glitchkitty-official.github.io/ru/night-rider-coming.html", "Russian"),
+        ):
+            if url in source:
+                passed(f"{label} NIGHT RIDER announcement is included in sitemap.xml")
+            else:
+                failed(f"{label} NIGHT RIDER announcement is missing from sitemap.xml")
+        for url, label in (
+            ("https://glitchkitty-official.github.io/night-rider.html", "English"),
+            ("https://glitchkitty-official.github.io/ru/night-rider.html", "Russian"),
+        ):
+            if url not in source:
+                passed(f"Noindex {label} full album page is excluded from sitemap.xml")
+            else:
+                failed(f"Noindex {label} full album page must be excluded from sitemap.xml")
 
 def main():
     print("Glitch Kitty — read-only technical SEO validation")
@@ -351,6 +426,7 @@ def main():
     check_robots()
     check_sitemap()
     check_ru_placeholders()
+    check_hreflang()
     check_night_rider_campaign()
     if ERRORS:
         print(f"\n{len(ERRORS)} error(s), {len(CHECKS)} check(s) passed.")
