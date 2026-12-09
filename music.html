@@ -429,29 +429,6 @@
         let expanded = false;
         let hasToggle = false;
 
-        function update() {
-          if (!hasToggle) {
-            description.classList.remove("is-collapsed");
-            button.remove();
-            return;
-          }
-
-          if (expanded) {
-            description.classList.remove("is-collapsed");
-          } else {
-            description.classList.remove("is-collapsed");
-            const fullHeight = description.scrollHeight;
-            description.classList.add("is-collapsed");
-            const collapsedHeight = description.clientHeight;
-            if (fullHeight <= collapsedHeight + 1) {
-              hasToggle = false;
-              button.remove();
-              description.classList.remove("is-collapsed");
-              return;
-            }
-          }
-        }
-
         function refresh() {
           const wasExpanded = expanded;
           description.classList.remove("is-collapsed");
