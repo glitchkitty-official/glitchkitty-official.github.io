@@ -131,12 +131,16 @@
     .card-copy h3 { margin: 8px 0 12px; font: 800 clamp(1.65rem,3vw,2.35rem)/.96 "Barlow Condensed",sans-serif; text-transform: uppercase; overflow-wrap: anywhere; }
     .single-grid .release-card.russian-single .card-copy h3 { font-size: clamp(1.35rem,1.6vw,1.6rem); line-height: 1.08; overflow-wrap: normal; }
     .card-copy p { color: var(--muted); font-size: .9rem; margin-bottom: 14px; }
-    .release-description.is-collapsed {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 3;
-      line-clamp: 3;
+    .release-description {
       overflow: hidden;
+      max-height: none;
+      transition: max-height .24s cubic-bezier(.22,.61,.36,1);
+    }
+    .release-description.is-collapsed {
+      max-height: var(--description-collapsed-height, 4.5em);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .release-description { transition: none; }
     }
     .description-toggle {
       display: inline-flex;
@@ -465,7 +469,13 @@
         function setExpanded(nextState) {
           if (!hasToggle) return;
           expanded = nextState;
-          description.classList.toggle("is-collapsed", !expanded);
+          if (expanded) {
+            description.classList.remove("is-collapsed");
+            description.style.maxHeight = `${description.scrollHeight}px`;
+          } else {
+            description.classList.add("is-collapsed");
+            description.style.maxHeight = "";
+          }
           button.setAttribute("aria-expanded", String(expanded));
           button.querySelector(".description-toggle-label").textContent =
             expanded ? "Show less" : "Read full description";
@@ -474,21 +484,40 @@
         function refresh() {
           const wasExpanded = expanded;
           description.classList.remove("is-collapsed");
+          description.style.maxHeight = "none";
           const fullHeight = description.scrollHeight;
-          description.classList.add("is-collapsed");
-          const collapsedHeight = description.clientHeight;
+          const styles = window.getComputedStyle(description);
+          const fontSize = parseFloat(styles.fontSize) || 16;
+          const lineHeight = styles.lineHeight === "normal"
+            ? fontSize * 1.5
+            : (parseFloat(styles.lineHeight) || fontSize * 1.5);
+          const collapsedHeight = lineHeight * 3;
+          description.style.setProperty(
+            "--description-collapsed-height",
+            `${collapsedHeight}px`
+          );
           hasToggle = fullHeight > collapsedHeight + 1;
 
           if (!hasToggle) {
             expanded = false;
             description.classList.remove("is-collapsed");
+            description.style.maxHeight = "";
             button.remove();
             return;
           }
 
           if (!button.isConnected) control.append(button);
           expanded = wasExpanded;
-          setExpanded(expanded);
+          if (expanded) {
+            description.classList.remove("is-collapsed");
+            description.style.maxHeight = `${fullHeight}px`;
+          } else {
+            description.classList.add("is-collapsed");
+            description.style.maxHeight = "";
+          }
+          button.setAttribute("aria-expanded", String(expanded));
+          button.querySelector(".description-toggle-label").textContent =
+            expanded ? "Show less" : "Read full description";
         }
 
         button.addEventListener("click", () => {
