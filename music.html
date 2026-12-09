@@ -153,9 +153,14 @@
       .single-grid .card-copy { display: flex; flex: 1; flex-direction: column; }
       .single-grid .card-copy h3 { min-height: 4.6rem; }
       .single-grid .card-copy p { min-height: 4.35rem; }
-      .single-grid .single-genres { min-height: 5.4rem; }
-      .single-grid .single-bpm { min-height: 1.1rem; }
-      .single-grid .links { margin-top: auto; }
+      /* Keep genre pills tightly grouped; use their container as flexible space. */
+      .single-grid .single-genres {
+        flex: 1 0 auto;
+        align-content: flex-start;
+      }
+      /* BPM sits at the bottom of the flexible genre area, just above the links. */
+      .single-grid .single-bpm { flex: 0 0 auto; }
+      .single-grid .links { margin-top: 0; }
     }
     @media (max-width: 900px) { .album-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .single-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
     @media (max-width: 600px) {
