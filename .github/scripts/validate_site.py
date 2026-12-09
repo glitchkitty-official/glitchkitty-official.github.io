@@ -317,7 +317,7 @@ def check_night_rider_campaign():
             continue
         source = path.read_text(encoding="utf-8")
         tags = re.findall(
-            r"""<meta\\s+name=["']robots["']\\s+content=["']noindex,\\s*follow["']""",
+            r"""<meta\s+name=["']robots["']\s+content=["']noindex,\s*follow["']""",
             source,
             re.IGNORECASE
         )
