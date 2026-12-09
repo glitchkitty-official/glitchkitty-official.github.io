@@ -227,6 +227,24 @@ def check_sitemap():
     if not urls:
         failed("sitemap.xml contains no canonical URLs")
         return
+    expected_urls = {
+        "https://glitchkitty-official.github.io/",
+        "https://glitchkitty-official.github.io/music.html",
+        "https://glitchkitty-official.github.io/matritsa-na-chile.html",
+        "https://glitchkitty-official.github.io/polunochnyy-drift.html",
+        "https://glitchkitty-official.github.io/matrix-on-chill.html",
+        "https://glitchkitty-official.github.io/night-rider-coming.html",
+        "https://glitchkitty-official.github.io/ru/",
+        "https://glitchkitty-official.github.io/ru/music.html",
+        "https://glitchkitty-official.github.io/ru/matritsa-na-chile.html",
+        "https://glitchkitty-official.github.io/ru/polunochnyy-drift.html",
+        "https://glitchkitty-official.github.io/ru/matrix-on-chill.html",
+        "https://glitchkitty-official.github.io/ru/night-rider-coming.html",
+    }
+    if len(urls) != 12 or len(set(urls)) != 12 or set(urls) != expected_urls:
+        failed("sitemap.xml must contain exactly the 12 approved unique English/Russian URLs")
+    else:
+        passed("sitemap.xml contains exactly the 12 approved unique English/Russian URLs")
     if SITE_URL not in urls:
         failed("sitemap.xml must include the canonical homepage URL")
     else:
