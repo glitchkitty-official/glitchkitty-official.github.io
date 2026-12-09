@@ -113,12 +113,12 @@ def check_html():
 
         title_match = re.search(r"<title>(.*?)</title>", source, re.IGNORECASE | re.DOTALL)
         description_match = re.search(
-            r'<meta\\s+name=["\\']description["\\']\\s+content=["\\']([^"\\']+)["\\']',
+            r"""<meta\s+name=["']description["']\s+content=["']([^"']+)["']""",
             source,
             re.IGNORECASE
         )
         canonical_match = re.search(
-            r'<link\\s+rel=["\\']canonical["\\']\\s+href=["\\']([^"\\']+)["\\']',
+            r"""<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']""",
             source,
             re.IGNORECASE
         )
