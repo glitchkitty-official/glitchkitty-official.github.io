@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 SITE_URL = "https://glitchkitty-official.github.io/"
 SITEMAP_URL = SITE_URL + "sitemap.xml"
-REQUIRED_FILES = ("index.html", "music.html", "matritsa-na-chile.html", "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider.html", "language.css", "ru/index.html", "ru/music.html", "ru/matritsa-na-chile.html", "ru/polunochnyy-drift.html", "ru/matrix-on-chill.html", "ru/night-rider.html", "album.css", "favicon.png", "robots.txt", "sitemap.xml")
+REQUIRED_FILES = ("index.html", "music.html", "matritsa-na-chile.html", "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider.html", "night-rider-coming.html", "language.css", "ru/index.html", "ru/music.html", "ru/matritsa-na-chile.html", "ru/polunochnyy-drift.html", "ru/matrix-on-chill.html", "ru/night-rider.html", "ru/night-rider-coming.html", "album.css", "favicon.png", "robots.txt", "sitemap.xml")
 ERRORS = []
 CHECKS = []
 
@@ -252,13 +252,14 @@ def check_ru_placeholders():
     ru_pages = sorted(ru_dir.glob("*.html")) if ru_dir.is_dir() else []
     expected_pages = {
         "index.html", "music.html", "matritsa-na-chile.html",
-        "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider.html"
+        "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider.html",
+        "night-rider-coming.html"
     }
     actual_pages = {path.name for path in ru_pages}
     if actual_pages != expected_pages:
-        failed("Russian localization scaffold must contain exactly the six mirrored page files")
+        failed("Russian site must contain exactly the seven localized page files")
     else:
-        passed("Russian localization scaffold contains all six mirrored page files")
+        passed("Russian site contains all seven localized page files")
 
     sitemap_path = ROOT / "sitemap.xml"
     sitemap_urls = set()
@@ -301,6 +302,48 @@ def check_ru_placeholders():
     if ru_pages and not any(url.startswith(SITE_URL + "ru/") for url in sitemap_urls):
         passed("Noindex Russian placeholder pages are excluded from sitemap.xml")
 
+
+def check_night_rider_campaign():
+    pages = {
+        "night-rider.html": (True, 1),
+        "ru/night-rider.html": (True, 1),
+        "night-rider-coming.html": (False, 0),
+        "ru/night-rider-coming.html": (True, 1),
+    }
+    for name, (must_be_noindex, expected_count) in pages.items():
+        path = ROOT / name
+        if not path.is_file():
+            failed(f"NIGHT RIDER campaign page is missing: {name}")
+            continue
+        source = path.read_text(encoding="utf-8")
+        tags = re.findall(
+            r"""<meta\s+name=["']robots["']\s+content=["']noindex,\s*follow["']""",
+            source,
+            re.IGNORECASE
+        )
+        if len(tags) != expected_count:
+            failed(f"Unexpected noindex,follow directive count in {name}: {len(tags)}")
+        elif must_be_noindex:
+            passed(f"NIGHT RIDER page is protected by exactly one noindex,follow directive: {name}")
+        else:
+            passed(f"NIGHT RIDER English announcement remains indexable: {name}")
+
+    sitemap_path = ROOT / "sitemap.xml"
+    if sitemap_path.is_file():
+        source = sitemap_path.read_text(encoding="utf-8")
+        if "https://glitchkitty-official.github.io/night-rider-coming.html" in source:
+            passed("English NIGHT RIDER announcement is included in sitemap.xml")
+        else:
+            failed("English NIGHT RIDER announcement is missing from sitemap.xml")
+        if "https://glitchkitty-official.github.io/night-rider.html" not in source:
+            passed("Noindex English full album page is excluded from sitemap.xml")
+        else:
+            failed("Noindex English full album page must be excluded from sitemap.xml")
+        if "https://glitchkitty-official.github.io/ru/night-rider-coming.html" not in source:
+            passed("Noindex Russian NIGHT RIDER announcement is excluded from sitemap.xml")
+        else:
+            failed("Noindex Russian NIGHT RIDER announcement must be excluded from sitemap.xml")
+
 def main():
     print("Glitch Kitty — read-only technical SEO validation")
     check_required_files()
@@ -308,6 +351,7 @@ def main():
     check_robots()
     check_sitemap()
     check_ru_placeholders()
+    check_night_rider_campaign()
     if ERRORS:
         print(f"\n{len(ERRORS)} error(s), {len(CHECKS)} check(s) passed.")
         sys.exit(1)
