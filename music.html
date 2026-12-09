@@ -263,9 +263,18 @@
     .socials a:hover { border-color: var(--cyan); color: var(--cyan); }
     footer { padding: 30px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
     .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    /* Desktop singles: keep each card's content on a shared vertical rhythm. */
+    /* Desktop album and single cards share the same vertical rhythm. */
     @media (min-width: 901px) {
+      .album-grid .release-card,
       .single-grid .release-card { display: flex; flex-direction: column; }
+      .album-grid .card-copy,
+      .single-grid .card-copy { display: flex; flex: 1; flex-direction: column; }
+      /* Keep album labels and titles aligned just like single track headings. */
+      .album-grid .album-heading { min-height: 7.6rem; }
+      .album-grid .album-heading h3 { min-height: 0; }
+      .album-grid .card-copy > p { min-height: 4.35rem; }
+      .album-grid .facts { flex: 1 0 auto; align-content: flex-start; }
+      .album-grid .links { margin-top: 0; }
       .single-grid .card-copy { display: flex; flex: 1; flex-direction: column; }
       /* Reserve one shared heading area for release type + track title. */
       /* Give every single the same clearly visible heading area before its description. */
@@ -326,8 +335,10 @@
         <article class="release-card" id="matritsa-na-chile">
           <div class="artwork"><img src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/album-artwork/matritsa-na-chile-cover.webp" alt="МАТРИЦА НА ЧИЛЕ official album cover" width="1200" height="1200" loading="lazy" decoding="async"></div>
           <div class="card-copy">
+            <div class="album-heading">
             <div class="release-type">Russian-language standalone album</div>
             <h3>МАТРИЦА НА ЧИЛЕ</h3>
+            </div>
             <p class="release-description">A standalone Russian-language release shaped by bubblegum-focused hyperpop, synth-punk and heavy 808 energy. Digital glamour, everyday technology and system failures form its conceptual world.</p>
             <div class="facts"><span class="fact">15 tracks</span><span class="fact">Hyperpop</span><span class="fact">Synth-Punk</span><span class="fact">Heavy 808</span></div>
             <div class="links">
@@ -340,8 +351,10 @@
         <article class="release-card" id="polunochnyy-drift">
           <div class="artwork"><img src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/album-artwork/polunochnyy-drift-cover.webp" alt="ПОЛУНОЧНЫЙ ДРИФТ official album cover" width="1200" height="1200" loading="lazy" decoding="async"></div>
           <div class="card-copy">
+            <div class="album-heading">
             <div class="release-type">Russian-language standalone album</div>
             <h3>ПОЛУНОЧНЫЙ ДРИФТ</h3>
+            </div>
             <p class="release-description">A night-road rush through speed, adrenaline and neon reflections on wet asphalt. Phonk, rage, breakbeat, cyberpunk phonk and electronic rock drive this independent release.</p>
             <div class="facts"><span class="fact">16 tracks</span><span class="fact">Phonk</span><span class="fact">Rage</span><span class="fact">Breakbeat</span></div>
             <div class="links">
@@ -354,8 +367,10 @@
         <article class="release-card" id="matrix-on-chill">
           <div class="artwork"><img src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/album-artwork/matrix-on-chill-cover.webp" alt="MATRIX ON CHILL official album cover" width="1200" height="1200" loading="lazy" decoding="async"></div>
           <div class="card-copy">
+            <div class="album-heading">
             <div class="release-type">English-language standalone album</div>
             <h3>MATRIX ON CHILL</h3>
+            </div>
             <p class="release-description">A standalone English-language album built from adapted material, with its own voice and release identity. Neon synth-punk, hyperpop and electronic rock frame its digital architecture of reality.</p>
             <div class="facts"><span class="fact">15 tracks</span><span class="fact">Synth-Punk</span><span class="fact">Hyperpop</span><span class="fact">Electronic Rock</span></div>
             <div class="links">
@@ -368,8 +383,10 @@
         <article class="release-card" id="night-rider">
           <div class="artwork"><div class="artwork-placeholder"><div><span>NIGHT RIDER</span><small>Official artwork pending</small></div></div></div>
           <div class="card-copy">
+            <div class="album-heading">
             <div class="release-type">English-language standalone album</div>
             <h3>NIGHT RIDER</h3>
+            </div>
             <p class="release-description">An independent night-drive release shaped by phonk, rage, breakbeat and electronic rock — speed, wet asphalt and the fusion of human instinct with machine power.</p>
             <div class="facts"><span class="fact">16 tracks</span><span class="fact">Phonk</span><span class="fact">Rage</span><span class="fact">Breakbeat</span></div>
             <div class="links">
