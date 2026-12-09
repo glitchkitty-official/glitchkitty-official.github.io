@@ -170,6 +170,8 @@
     .release-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
     .artwork { aspect-ratio: 1 / 1; width: 100%; overflow: hidden; background: linear-gradient(145deg,#171722,#09090f); display: grid; place-items: center; position: relative; }
     .artwork img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .album-artwork-link { display: block; color: inherit; text-decoration: none; }
+    .album-heading-link { display: block; color: inherit; text-decoration: none; }
     .artwork-placeholder { width: 100%; height: 100%; display: grid; place-items: center; padding: 22px; text-align: center; color: rgba(255,255,255,.42); background: linear-gradient(135deg,rgba(255,0,127,.08),transparent 48%,rgba(0,240,255,.08)); }
     .artwork-placeholder span { font: 800 clamp(1.2rem,3vw,2rem)/1 "Barlow Condensed",sans-serif; letter-spacing: .08em; text-transform: uppercase; }
     .card-copy { padding: 22px; }
@@ -327,20 +329,16 @@
       <div class="shell">
         <div class="eyebrow">Official release archive // Albums &amp; singles</div>
         <h1>Glitch Kitty <span>— Music</span></h1>
-        <p class="intro">Step into the sound archive. Explore released albums and singles, discover the artwork, and follow the signal to official listening platforms. Synth-punk attitude, hyperpop energy and electronic disruption — no background noise.</p>
-      </div>
-    </header>
-
-    <section class="section shell" id="albums" aria-labelledby="albums-title">
+        <p class="intro">Step into the sound archive. Explore released albums and singles, discover the artwork, and follow <section class="section shell" id="albums" aria-labelledby="albums-title">
       <div class="section-head">
         <div><div class="section-kicker">Four independent releases</div><h2 id="albums-title">Albums</h2></div>
       </div>
       <div class="album-grid">
         <article class="release-card russian-album" id="matritsa-na-chile">
-          <div class="artwork"><img src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/album-artwork/matritsa-na-chile-cover.webp" alt="МАТРИЦА НА ЧИЛЕ official album cover" width="1200" height="1200" loading="lazy" decoding="async"></div>
+          <a class="album-artwork-link" href="matritsa-na-chile.html" aria-label="Open matritsa-na-chile album page"><div class="artwork"><img src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/album-artwork/matritsa-na-chile-cover.webp" alt="МАТРИЦА НА ЧИЛЕ official album cover" width="1200" height="1200" loading="lazy" decoding="async"></div></a>
           <div class="card-copy">
-            <div class="album-heading">
-            <div class="release-type">Russian-language standalone album</div>
+            <a class="album-heading-link" href="matritsa-na-chile.html"><div class="album-heading">
+            <div class="release-type">Russian-language standalone album</div></a>
             <h3>МАТРИЦА НА ЧИЛЕ</h3>
             </div>
             <p class="release-description">A standalone Russian-language release shaped by bubblegum-focused hyperpop, synth-punk and heavy 808 energy. Digital glamour, everyday technology and system failures form its conceptual world.</p>
@@ -353,10 +351,10 @@
           </div>
         </article>
         <article class="release-card russian-album" id="polunochnyy-drift">
-          <div class="artwork"><img src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/album-artwork/polunochnyy-drift-cover.webp" alt="ПОЛУНОЧНЫЙ ДРИФТ official album cover" width="1200" height="1200" loading="lazy" decoding="async"></div>
+          <a class="album-artwork-link" href="polunochnyy-drift.html" aria-label="Open polunochnyy-drift album page"><div class="artwork"><img src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/album-artwork/polunochnyy-drift-cover.webp" alt="ПОЛУНОЧНЫЙ ДРИФТ official album cover" width="1200" height="1200" loading="lazy" decoding="async"></div></a>
           <div class="card-copy">
-            <div class="album-heading">
-            <div class="release-type">Russian-language standalone album</div>
+            <a class="album-heading-link" href="polunochnyy-drift.html"><div class="album-heading">
+            <div class="release-type">Russian-language standalone album</div></a>
             <h3>ПОЛУНОЧНЫЙ ДРИФТ</h3>
             </div>
             <p class="release-description">A night-road rush through speed, adrenaline and neon reflections on wet asphalt. Phonk, rage, breakbeat, cyberpunk phonk and electronic rock drive this independent release.</p>
@@ -369,10 +367,10 @@
           </div>
         </article>
         <article class="release-card" id="matrix-on-chill">
-          <div class="artwork"><img src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/album-artwork/matrix-on-chill-cover.webp" alt="MATRIX ON CHILL official album cover" width="1200" height="1200" loading="lazy" decoding="async"></div>
+          <a class="album-artwork-link" href="matrix-on-chill.html" aria-label="Open matrix-on-chill album page"><div class="artwork"><img src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/album-artwork/matrix-on-chill-cover.webp" alt="MATRIX ON CHILL official album cover" width="1200" height="1200" loading="lazy" decoding="async"></div></a>
           <div class="card-copy">
-            <div class="album-heading">
-            <div class="release-type">English-language standalone album</div>
+            <a class="album-heading-link" href="matrix-on-chill.html"><div class="album-heading">
+            <div class="release-type">English-language standalone album</div></a>
             <h3>MATRIX ON CHILL</h3>
             </div>
             <p class="release-description">A standalone English-language album built from adapted material, with its own voice and release identity. Neon synth-punk, hyperpop and electronic rock frame its digital architecture of reality.</p>
@@ -385,10 +383,10 @@
           </div>
         </article>
         <article class="release-card" id="night-rider">
-          <div class="artwork"><img src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/album-artwork/night-rider-cover.webp" alt="NIGHT RIDER official album cover" width="1200" height="1200" loading="lazy" decoding="async"></div>
+          <a class="album-artwork-link" href="night-rider.html" aria-label="Open night-rider album page"><div class="artwork"><img src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/album-artwork/night-rider-cover.webp" alt="NIGHT RIDER official album cover" width="1200" height="1200" loading="lazy" decoding="async"></div></a>
           <div class="card-copy">
-            <div class="album-heading">
-            <div class="release-type">English-language standalone album</div>
+            <a class="album-heading-link" href="night-rider.html"><div class="album-heading">
+            <div class="release-type">English-language standalone album</div></a>
             <h3>NIGHT RIDER</h3>
             </div>
             <p class="release-description">An independent night-drive release shaped by phonk, rage, breakbeat and electronic rock — speed, wet asphalt and the fusion of human instinct with machine power.</p>
@@ -396,6 +394,13 @@
             <div class="links">
               <a class="text-link" href="night-rider.html">Album details ↗</a>
               <span class="pending">Album-specific listening links to be confirmed.</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+     <span class="pending">Album-specific listening links to be confirmed.</span>
             </div>
           </div>
         </article>
