@@ -1,0 +1,91 @@
+/* Shared language switch and localization placeholder styles. */
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 34px;
+  padding: 6px 11px;
+  border: 1px solid rgba(0,240,255,.45);
+  color: var(--cyan, #00f0ff);
+  text-decoration: none;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  line-height: 1;
+  transition: color .18s ease, border-color .18s ease, background .18s ease;
+}
+.navlinks .language-switch { white-space: nowrap; }
+.language-switch:hover {
+  color: #fff;
+  border-color: var(--pink, #ff007f);
+  background: rgba(255,0,127,.08);
+}
+.language-switch:focus-visible {
+  outline: 2px solid var(--cyan, #00f0ff);
+  outline-offset: 4px;
+}
+.placeholder-hero {
+  padding: clamp(76px,11vw,132px) 0;
+  border-bottom: 1px solid var(--line, rgba(255,255,255,.12));
+  background:
+    radial-gradient(ellipse at 82% 15%,rgba(255,0,127,.13),transparent 42%),
+    radial-gradient(ellipse at 12% 75%,rgba(0,240,255,.08),transparent 38%);
+}
+.placeholder-hero-inner { max-width: 1160px; }
+.placeholder-kicker {
+  color: var(--cyan, #00f0ff);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+.placeholder-hero h1 {
+  margin: 16px 0 20px;
+  font: 900 clamp(3.8rem,10vw,7.8rem)/.88 "Barlow Condensed",sans-serif;
+  text-transform: uppercase;
+}
+.placeholder-copy {
+  max-width: 720px;
+  color: var(--muted, #aaa7b8);
+  font-size: clamp(1rem,2vw,1.12rem);
+}
+.placeholder-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+}
+.placeholder-card,.placeholder-slot {
+  min-width: 0;
+  min-height: 132px;
+  padding: 22px;
+  border: 1px dashed rgba(0,240,255,.28);
+  background: linear-gradient(145deg,rgba(23,23,34,.78),rgba(17,17,26,.72));
+}
+.placeholder-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  color: var(--text, #f7f5fa);
+  text-decoration: none;
+  transition: border-color .18s ease, transform .18s ease;
+}
+.placeholder-card:hover { border-color: var(--pink, #ff007f); transform: translateY(-2px); }
+.placeholder-card small {
+  color: var(--cyan, #00f0ff);
+  font-size: .65rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+.placeholder-card strong {
+  font: 800 1.5rem/1.05 "Barlow Condensed",sans-serif;
+  text-transform: uppercase;
+}
+.placeholder-slot { min-height: 110px; }
+@media(max-width:600px) {
+  .placeholder-grid { grid-template-columns: 1fr; }
+  .placeholder-card,.placeholder-slot { min-height: 108px; padding: 18px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .language-switch,.placeholder-card { transition: none; }
+}
