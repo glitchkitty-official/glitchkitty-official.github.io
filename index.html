@@ -125,13 +125,11 @@
       border: 1px solid var(--line); background: var(--panel); overflow: hidden;
     }
     .feature-art {
-      min-height: 330px; display: grid; place-items: center; position: relative; overflow: hidden;
-      background: radial-gradient(circle at 50% 48%, rgba(255,0,127,.32), transparent 36%), linear-gradient(140deg,#17101e,#090d17 70%);
+      aspect-ratio: 1 / 1; min-height: 0; overflow: hidden; background: #090d17;
     }
-    .feature-art:before,.feature-art:after { content: ""; position: absolute; width: 70%; aspect-ratio: 1; border: 1px solid rgba(0,240,255,.35); transform: rotate(35deg); }
-    .feature-art:after { width: 52%; border-color: rgba(255,0,127,.55); transform: rotate(-28deg); }
-    .art-type { position: relative; z-index: 1; text-align: center; font: 900 clamp(3.5rem,8vw,6.5rem)/.78 "Barlow Condensed",sans-serif; letter-spacing: -.03em; text-shadow: 0 0 30px rgba(255,0,127,.45); }
-    .art-type span { display: block; color: var(--cyan); font-size: .25em; letter-spacing: .32em; margin-bottom: 18px; }
+    .feature-cover {
+      display: block; width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+    }
     .feature-copy { padding: clamp(28px,5vw,58px); align-self: center; }
     .feature-copy h3 { font: 800 clamp(2.4rem,5vw,4rem)/.9 "Barlow Condensed",sans-serif; margin: 12px 0 18px; text-transform: uppercase; }
     .feature-copy p { color: var(--muted); max-width: 520px; }
@@ -163,7 +161,6 @@
       .hero-inner { padding-block: 82px 92px; }
       .hero:after { right: -4vw; top: 62%; font-size: 54vw; }
       .feature { grid-template-columns: 1fr; }
-      .feature-art { min-height: 250px; }
       .tiles { grid-template-columns: 1fr; }
       .tile { min-height: 170px; }
       .about { grid-template-columns: 1fr; gap: 22px; }
@@ -211,8 +208,8 @@
         <div><div class="section-kicker">Featured release</div><h2>Turn it up.</h2></div>
       </div>
       <article class="feature">
-        <div class="feature-art" role="img" aria-label="Abstract neon artwork for Matrix on Chill">
-          <div class="art-type"><span>GLITCH KITTY</span>MATRIX<br>ON CHILL</div>
+        <div class="feature-art">
+          <img class="feature-cover" src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/album-artwork/matrix-on-chill-cover.webp" alt="MATRIX ON CHILL album cover by Glitch Kitty" width="1200" height="1200" loading="lazy" decoding="async">
         </div>
         <div class="feature-copy">
           <div class="section-kicker">The album universe</div>
