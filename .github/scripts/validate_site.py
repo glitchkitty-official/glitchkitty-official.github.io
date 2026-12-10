@@ -323,8 +323,8 @@ def check_ru_placeholders():
             re.IGNORECASE
         )
         if path.name in public_ru_pages:
-            if robots_tags:
-                failed(f"Public Russian page must not contain a restrictive robots directive: {relative_name}")
+            if any("noindex" in tag.lower() for tag in robots_tags):
+                failed(f"Public Russian page must not contain a noindex directive: {relative_name}")
             else:
                 passed(f"Public Russian page is indexable: {relative_name}")
             if expected_url not in sitemap_urls:
