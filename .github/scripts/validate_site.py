@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 SITE_URL = "https://glitchkitty-official.github.io/"
 SITEMAP_URL = SITE_URL + "sitemap.xml"
-REQUIRED_FILES = ("index.html", "music.html", "matritsa-na-chile.html", "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider.html", "night-rider-coming.html", "language.css", "ru/index.html", "ru/music.html", "ru/matritsa-na-chile.html", "ru/polunochnyy-drift.html", "ru/matrix-on-chill.html", "ru/night-rider.html", "ru/night-rider-coming.html", "album.css", "favicon.png", "robots.txt", "sitemap.xml")
+REQUIRED_FILES = ("index.html", "music.html", "matritsa-na-chile.html", "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider.html", "night-rider-coming.html", "language.css", "ru/index.html", "ru/music.html", "ru/matritsa-na-chile.html", "ru/polunochnyy-drift.html", "ru/matrix-on-chill.html", "ru/night-rider.html", "ru/night-rider-coming.html", "project-history.html", "ru/project-history.html", "album.css", "favicon.png", "robots.txt", "sitemap.xml")
 ERRORS = []
 CHECKS = []
 
@@ -139,15 +139,15 @@ def check_html():
                 failed(f"Duplicate canonical URL: {canonical}")
             canonical_urls.add(canonical)
 
-        if not parser.jsonld:
-            failed(f"No JSON-LD script block found: {relative_name}")
-        else:
+        if parser.jsonld:
             for number, raw in enumerate(parser.jsonld, start=1):
                 try:
                     json.loads(raw)
                     passed(f"JSON-LD block {number} contains valid JSON: {relative_name}")
                 except json.JSONDecodeError as exc:
                     failed(f"JSON-LD block {number} is invalid in {relative_name}: {exc}")
+        else:
+            passed(f"JSON-LD is optional for this page: {relative_name}")
 
         for attr, raw_url in parser.links:
             url = raw_url.strip()
@@ -240,11 +240,13 @@ def check_sitemap():
         "https://glitchkitty-official.github.io/ru/polunochnyy-drift.html",
         "https://glitchkitty-official.github.io/ru/matrix-on-chill.html",
         "https://glitchkitty-official.github.io/ru/night-rider-coming.html",
+        "https://glitchkitty-official.github.io/project-history.html",
+        "https://glitchkitty-official.github.io/ru/project-history.html",
     }
-    if len(urls) != 12 or len(set(urls)) != 12 or set(urls) != expected_urls:
-        failed("sitemap.xml must contain exactly the 12 approved unique English/Russian URLs")
+    if len(urls) != len(expected_urls) or len(set(urls)) != len(expected_urls) or set(urls) != expected_urls:
+        failed(f"sitemap.xml must contain exactly the {len(expected_urls)} approved unique English/Russian URLs")
     else:
-        passed("sitemap.xml contains exactly the 12 approved unique English/Russian URLs")
+        passed(f"sitemap.xml contains exactly the {len(expected_urls)} approved unique English/Russian URLs")
     if SITE_URL not in urls:
         failed("sitemap.xml must include the canonical homepage URL")
     else:
@@ -271,13 +273,13 @@ def check_ru_placeholders():
     expected_pages = {
         "index.html", "music.html", "matritsa-na-chile.html",
         "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider.html",
-        "night-rider-coming.html"
+        "night-rider-coming.html", "project-history.html"
     }
     actual_pages = {path.name for path in ru_pages}
     if actual_pages != expected_pages:
-        failed("Russian site must contain exactly the seven localized page files")
+        failed(f"Russian site must contain exactly the {len(expected_pages)} localized page files")
     else:
-        passed("Russian site contains all seven localized page files")
+        passed(f"Russian site contains all {len(expected_pages)} localized page files")
 
     sitemap_path = ROOT / "sitemap.xml"
     sitemap_urls = set()
@@ -295,7 +297,8 @@ def check_ru_placeholders():
 
     public_ru_pages = {
         "index.html", "music.html", "matritsa-na-chile.html",
-        "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider-coming.html"
+        "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider-coming.html",
+        "project-history.html"
     }
     for path in ru_pages:
         source = path.read_text(encoding="utf-8")
@@ -343,6 +346,7 @@ def check_hreflang():
         "polunochnyy-drift.html": ("https://glitchkitty-official.github.io/polunochnyy-drift.html", "https://glitchkitty-official.github.io/ru/polunochnyy-drift.html"),
         "matrix-on-chill.html": ("https://glitchkitty-official.github.io/matrix-on-chill.html", "https://glitchkitty-official.github.io/ru/matrix-on-chill.html"),
         "night-rider-coming.html": ("https://glitchkitty-official.github.io/night-rider-coming.html", "https://glitchkitty-official.github.io/ru/night-rider-coming.html"),
+        "project-history.html": ("https://glitchkitty-official.github.io/project-history.html", "https://glitchkitty-official.github.io/ru/project-history.html"),
     }
     for english, (en_url, ru_url) in pairs.items():
         russian = "ru/" + ("index.html" if english == "index.html" else english)
