@@ -6,19 +6,19 @@
   <meta name="theme-color" content="#08080d">
   <meta name="robots" content="index,follow">
   <title>История проекта Glitch Kitty | Хроника развития</title>
-  <meta name="description" content="История Glitch Kitty: запуск на YouTube 1 июля 2026 года, первый альбомный цикл и формирование системы музыкальных релизов.">
+  <meta name="description" content="История Glitch Kitty и творческие основы проекта: четыре концепции, формирующие его музыкальное звучание, тематику и художественную идентичность.">
   <link rel="canonical" href="https://glitchkitty-official.github.io/ru/project-history.html">
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:url" content="https://glitchkitty-official.github.io/ru/project-history.html">
   <meta property="og:title" content="История проекта Glitch Kitty | Хроника развития">
-  <meta property="og:description" content="История Glitch Kitty: запуск на YouTube 1 июля 2026 года, первый альбомный цикл и формирование системы музыкальных релизов.">
+  <meta property="og:description" content="История Glitch Kitty и творческие основы проекта: четыре концепции, формирующие его музыкальное звучание, тематику и художественную идентичность.">
   <meta property="og:image" content="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/banners/glitch-kitty-main-banner.webp">
   <meta property="og:image:alt" content="Glitch Kitty official neon banner artwork">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="История проекта Glitch Kitty | Хроника развития">
-  <meta name="twitter:description" content="История Glitch Kitty: запуск на YouTube 1 июля 2026 года, первый альбомный цикл и формирование системы музыкальных релизов.">
+  <meta name="twitter:description" content="История Glitch Kitty и творческие основы проекта: четыре концепции, формирующие его музыкальное звучание, тематику и художественную идентичность.">
   <meta name="twitter:image" content="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/banners/glitch-kitty-main-banner.webp">
   <link rel="alternate" hreflang="en" href="https://glitchkitty-official.github.io/project-history.html">
   <link rel="alternate" hreflang="ru" href="https://glitchkitty-official.github.io/ru/project-history.html">
@@ -190,6 +190,20 @@
     .history-image figcaption {
       margin-top: 7px; color: var(--muted); font-size: .65rem; line-height: 1.35; text-align: center;
     }
+
+    .concept-art { position:relative; display:grid; place-items:center; overflow:hidden; isolation:isolate; margin:30px 0 34px; border:1px solid rgba(255,255,255,.16); background:radial-gradient(ellipse at 18% 82%,rgba(255,0,127,.28),transparent 38%),radial-gradient(ellipse at 82% 18%,rgba(0,240,255,.22),transparent 42%),linear-gradient(135deg,#17111f 0%,#090d17 52%,#10101b 100%); text-align:center; }
+    .concept-art:before,.concept-art:after { content:""; position:absolute; z-index:-1; border:1px solid rgba(255,255,255,.10); transform:rotate(-18deg); pointer-events:none; }
+    .concept-art:before { width:72%; height:150%; left:-18%; top:-25%; }
+    .concept-art:after { width:58%; height:150%; right:-14%; top:-22%; border-color:rgba(255,0,127,.22); }
+    .concept-art--wide { aspect-ratio:16/6.2; min-height:230px; }
+    .concept-art--side { float:right; width:min(36%,360px); aspect-ratio:1/1; margin:6px 0 22px 30px; }
+    .concept-art-inner { display:grid; justify-items:center; gap:12px; padding:24px; }
+    .concept-art-kicker { color:var(--cyan); font-size:.66rem; font-weight:800; letter-spacing:.24em; text-transform:uppercase; }
+    .concept-art strong { color:var(--text); font:900 clamp(2rem,6vw,4.8rem)/.86 "Barlow Condensed",sans-serif; letter-spacing:.015em; text-shadow:0 0 28px rgba(255,0,127,.18); }
+    .concept-art--side strong { font-size:clamp(1.8rem,4vw,3.1rem); }
+    .concept-art-note { color:var(--muted); font-size:.6rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    @media(max-width:760px) { .concept-art--wide { aspect-ratio:4/3; min-height:210px; } .concept-art--side { float:none; width:min(100%,360px); margin:12px auto 24px; } .concept-art-inner { padding:18px; } }
+
     .entry-body h3 { clear: both; }
     @media (max-width:760px) { .history-entry { padding: 24px 20px; } }
     @media (max-width:600px) {
@@ -221,7 +235,7 @@
       <div class="section-head">
         <div><div class="section-kicker">ХРОНИКА СИГНАЛА</div><h1>История проекта</h1></div>
       </div>
-      <div class="about-copy"><p>История о том, как я начала с YouTube, училась в процессе выпуска первого альбома и постепенно выстроила систему публикаций.</p></div>
+      <div class="about-copy"><p>История Glitch Kitty — от первых шагов на YouTube до творческих концепций, которые формируют звучание, тематику и художественную идентичность проекта.</p></div>
     </section>
 
     <section class="section shell" aria-label="Глава истории проекта">
@@ -247,6 +261,33 @@
         </div>
       </article>
     </section>
+<section class="section shell" aria-label="Глава 2 истории проекта"><article class="history-entry">
+<div class="entry-meta"><span>ГЛАВА 02 / ТВОРЧЕСКИЙ МАНИФЕСТ</span></div>
+<h2>Четыре концепции. Единая творческая идентичность.</h2><div class="entry-body">
+<p>Glitch Kitty — независимый музыкальный проект, построенный вокруг четырёх самостоятельных творческих концепций. Это не просто обозначения жанров или категории альбомов. Каждая концепция представляет собой отдельную творческую систему со своим взглядом на мир, эмоциональным языком и музыкальным характером, который рождается из её основной идеи.</p>
+<p>Вместе эти четыре направления формируют творческую идентичность Glitch Kitty. Они позволяют музыке менять звучание, настроение и темы, оставаясь частью одного художественного мира.</p>
+<figure class="concept-art concept-art--wide" role="img" aria-label="Заглушка для главного изображения, объединяющего все четыре творческие концепции Glitch Kitty"><div class="concept-art-inner"><span class="concept-art-kicker">ТВОРЧЕСКИЙ МАНИФЕСТ</span><strong>ЧЕТЫРЕ КОНЦЕПЦИИ<br>ОДНА АРТИСТКА</strong><span class="concept-art-note">ГЛАВНОЕ ИЗОБРАЖЕНИЕ · ЗАГЛУШКА</span></div></figure>
+<h3>MATRIX ON CHILL — Цифровая архитектура реальности</h3>
+<p>MATRIX ON CHILL исследует мир, в котором технологии стали второй природой человека. Алгоритмы, умные устройства, программное обеспечение, искусственный интеллект и постоянное подключение к сети влияют на то, как люди мыслят, общаются, выстраивают отношения и воспринимают самих себя.</p>
+<p>Истории этой концепции обращаются к технологической повседневности, цифровому эскапизму и контрасту между глянцевой неоновой поверхностью и холодными структурами, скрытыми под ней. Речь не о культуре интернет-знаменитостей, а о том, как цифровая среда меняет человеческий опыт, и о поиске настоящего во всё более искусственном мире.</p>
+<p>В музыкальном плане MATRIX ON CHILL опирается на синт-панк, гиперпоп и игривые электронные эксперименты. Сладкие, энергичные мелодии сочетаются с перенасыщенными битами, глитч-текстурами и намеренно искусственными оттенками звучания. Музыка может быть заразительной и яркой, сохраняя при этом оттенок тревоги и цифрового одиночества.</p>
+<h3>NIGHT RIDER — Свобода за огнями ночного города</h3>
+<p>NIGHT RIDER построен вокруг скорости, ночных дорог и свободы движения. Пустые трассы, мокрый асфальт, далёкий неон, фары, прорезающие туман, промышленные окраины и первые лучи рассвета — естественный пейзаж этой концепции.</p>
+<figure class="concept-art concept-art--side" role="img" aria-label="Заглушка для изображения, объединяющего визуальные миры концепций NIGHT RIDER и STREET RATS"><div class="concept-art-inner"><span class="concept-art-kicker">ДВЕ СТОРОНЫ НОЧИ</span><strong>ДОРОГА<br>И УЛИЦА</strong><span class="concept-art-note">ДОПОЛНИТЕЛЬНОЕ ИЗОБРАЖЕНИЕ · ЗАГЛУШКА</span></div></figure>
+<p>Но эта концепция посвящена не только автомобилям или уличным гонкам. Она рассказывает о желании вырваться из рутины, оставить тяжесть прошлого позади и обрести ясность в движении. Ночная поездка может быть наполнена адреналином, а может превратиться в одиночный ритуал — тихое пространство для размышлений, пока город исчезает за лобовым стеклом.</p>
+<p>Музыкальная палитра NIGHT RIDER включает phonk, rage и breakbeat. Звучание может быть напористым и стремительным, атмосферным и гипнотическим или находиться где-то между этими состояниями. NIGHT RIDER — точка встречи скорости, одиночества и открытой дороги.</p>
+<h3>INTERNAL BLEEDING — Звук внутреннего конфликта</h3>
+<p>INTERNAL BLEEDING обращается внутрь человека, исследуя разбитое сердце, предательство, токсичные отношения, эмоциональное выгорание, психологические шрамы и воспоминания, которые не хотят оставаться в прошлом.</p>
+<p>Язык этой концепции соединяет эмоциональную боль с образами повреждённых технологий: воспоминания превращаются в испорченные файлы, прошлое напоминает сломанную систему, а внутреннюю рану невозможно просто исправить очередным обновлением. Дождь, холодный свет, пустые комнаты, искажённые воспоминания и изоляция — не случайные украшения, а важные элементы эмоционального языка этой концепции.</p>
+<p>В музыкальном плане INTERNAL BLEEDING движется между меланхоличным синт-панком, кибер-гранжем, драматичным гиперпопом и атмосферным альтернативным роком. Песни могут быть хрупкими, сдержанными и интимными или сырыми и надрывными, когда этого требует эмоция. Уязвимость здесь тоже является силой: музыка не пытается любой ценой превратить каждый момент в агрессию.</p>
+<h3>STREET RATS — У бунта нет правил</h3>
+<p>STREET RATS обращается к уличной культуре, скейт- и панк-сцене, подпольным тусовкам, граффити и беспокойной энергии людей, которые не собираются жить по чужому сценарию. Это мир бетона, крыш, заброшенных промышленных пространств, стихийных вечеринок и творческой свободы за пределами стерильных общественных ожиданий.</p>
+<p>Бунтарский дух здесь сочетается с верностью и солидарностью. STREET RATS — это ещё и дружба, готовность прикрыть своих, поделиться тем немногим, что есть, и найти тепло и чувство принадлежности среди тех, кто находится за пределами системы.</p>
+<p>Музыкальное направление STREET RATS опирается на гранж, breakbeat, панк-энергию и грубые электронные текстуры. Звучание прямолинейное, беспокойное, энергичное и бескомпромиссно независимое — музыка о самовыражении, сопротивлении и связях, которые рождаются на улицах.</p>
+<h3>Четыре направления. Один художественный мир.</h3>
+<p>MATRIX ON CHILL исследует цифровую архитектуру современной жизни. NIGHT RIDER ищет свободу в движении и одиночестве. INTERNAL BLEEDING придаёт звучание внутренним конфликтам и уязвимости. STREET RATS прославляет бунт, независимость и верность своим.</p>
+<p>Эти концепции различаются, но не являются отдельными идентичностями. Это четыре творческих взгляда одного артиста — четыре способа исследовать окружающий мир через музыку. Вместе они составляют основу Glitch Kitty.</p>
+<p><strong>Четыре концепции. Одна артистка. Единая творческая идентичность.</strong></p></div></article></section>
   </main>
   <footer id="follow">
     <div class="shell footer-inner">
