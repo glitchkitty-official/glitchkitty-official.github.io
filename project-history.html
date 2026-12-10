@@ -173,25 +173,19 @@
     .entry-body h3:first-child { margin-top: 0; }
     .entry-body p { margin-bottom: 18px; }
     .entry-body p:last-child { margin-bottom: 0; }
-    .history-image-placeholder {
+    .history-image {
       float: right;
       width: min(34%, 340px);
-      aspect-ratio: 1 / 1;
       margin: 4px 0 18px 30px;
-      padding: 10px;
-      border: 1px dashed rgba(0,240,255,.55);
-      background: linear-gradient(145deg, rgba(255,0,127,.10), rgba(0,240,255,.07));
     }
-    .placeholder-frame {
-      width: 100%; height: 100%;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-      border: 1px solid rgba(255,255,255,.12);
-      color: var(--cyan); text-align: center;
-      background: repeating-linear-gradient(135deg, rgba(255,255,255,.025) 0 8px, transparent 8px 16px);
+    .history-image img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,.14);
     }
-    .placeholder-frame span { font-size: .62rem; font-weight: 800; letter-spacing: .12em; }
-    .placeholder-frame strong { color: var(--pink); font: 800 2rem/1 "Barlow Condensed",sans-serif; }
-    .history-image-placeholder figcaption {
+    .history-image figcaption {
       margin-top: 7px; color: var(--muted); font-size: .65rem; line-height: 1.35; text-align: center;
     }
     .entry-body h3 { clear: both; }
@@ -235,9 +229,9 @@
           <h3>The First Signal</h3>
           <p>1 July 2026 marked the beginning of my public journey as an independent music artist. I launched Glitch Kitty on YouTube, starting with one platform and taking my first steps into sharing my music with an audience. I wanted to see how the project would grow and learn through the process rather than pretend that I already had everything figured out.</p>
           <h3>Matrix on Chilla: A First Major Step</h3>
-          <figure class="history-image-placeholder" role="img" aria-label="Square image placeholder showing the planned position of an album-related illustration">
-            <div class="placeholder-frame"><span>IMAGE PLACEHOLDER</span><strong>1:1</strong></div>
-            <figcaption>Square image · text wraps around</figcaption>
+          <figure class="history-image">
+            <img src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/history/glitch-kitty-studio.webp" alt="Glitch Kitty in her music studio, surrounded by recording equipment and neon pink and cyan lighting" width="1200" height="1200" loading="lazy" decoding="async">
+            <figcaption>My creative space · where the sound takes shape</figcaption>
           </figure>
           <p>When I launched my YouTube channel, the Russian-language album “Матрица на чиле” was ready for release. My next album project, “Полуночный дрифт”, was also taking shape: its main material was complete, while the tracks were going through final mastering and finishing.</p>
           <p>The release of “Матрица на чиле” became the first major stage in my creative and organizational development. As the album unfolded track by track, I learned how to manage releases, prepare supporting content and build a presence beyond YouTube. Facebook, VK and SoundCloud joined gradually, along with other platforms. The project expanded step by step, alongside my growing experience.</p>
