@@ -170,6 +170,7 @@
     .socials a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
     .socials img { display: block; width: 30px; height: 30px; object-fit: contain; filter: brightness(0) invert(1); transition: filter .2s; }
     .socials a:hover img { filter: brightness(0) saturate(100%) invert(15%) sepia(100%) saturate(7462%) hue-rotate(318deg) brightness(100%) contrast(106%); }
+    .socials a.soundclick-icon img, .socials a.soundclick-icon:hover img { filter: none; }
     .platform-wordmark { color: var(--text); font: 800 .68rem/1 "DM Sans",system-ui,sans-serif; letter-spacing: -.035em; white-space: nowrap; }
     .socials a:hover .platform-wordmark { color: var(--pink); }
     footer { padding: 30px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
@@ -296,7 +297,7 @@
           <div class="follow-group-label">MUSIC</div>
           <div class="socials">
             <a href="https://soundcloud.com/glitch-kitty-neon" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud"><img src="assets/icons/soundcloud.svg" alt="" aria-hidden="true" width="30" height="30" loading="lazy" decoding="async"></a>
-            <a href="https://www.soundclick.com/GlitchKitty" target="_blank" rel="noopener noreferrer" aria-label="SoundClick" title="SoundClick"><img src="https://static.soundclick.com/images/icons/favIcon.png?v=2022" alt="" aria-hidden="true" width="30" height="30" loading="lazy" decoding="async"></a>
+            <a class="soundclick-icon" href="https://www.soundclick.com/GlitchKitty" target="_blank" rel="noopener noreferrer" aria-label="SoundClick" title="SoundClick"><img src="https://static.soundclick.com/images/icons/favIcon.png?v=2022" alt="" aria-hidden="true" width="30" height="30" loading="lazy" decoding="async"></a>
             <a href="https://open.spotify.com/artist/3Uxngqd4y2qWxHNVhdAXjY" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify"><img src="assets/icons/spotify.svg" alt="" aria-hidden="true" width="30" height="30" loading="lazy" decoding="async"></a>
             <a href="https://link.deezer.com/s/34YfjFsXUhaelXhJNNJAO" target="_blank" rel="noopener noreferrer" aria-label="Deezer" title="Deezer"><img src="assets/icons/deezer.svg" alt="" aria-hidden="true" width="30" height="30" loading="lazy" decoding="async"></a>
             <a href="https://music.indiefy.net/artist/glitch-kitty" target="_blank" rel="noopener noreferrer" aria-label="Indiefy" title="Indiefy"><img src="https://indiefy.net/favicon.ico" alt="" aria-hidden="true" width="30" height="30" loading="lazy" decoding="async"></a>
