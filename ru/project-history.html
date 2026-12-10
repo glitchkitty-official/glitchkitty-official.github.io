@@ -173,25 +173,19 @@
     .entry-body h3:first-child { margin-top: 0; }
     .entry-body p { margin-bottom: 18px; }
     .entry-body p:last-child { margin-bottom: 0; }
-    .history-image-placeholder {
+    .history-image {
       float: right;
       width: min(34%, 340px);
-      aspect-ratio: 1 / 1;
       margin: 4px 0 18px 30px;
-      padding: 10px;
-      border: 1px dashed rgba(0,240,255,.55);
-      background: linear-gradient(145deg, rgba(255,0,127,.10), rgba(0,240,255,.07));
     }
-    .placeholder-frame {
-      width: 100%; height: 100%;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-      border: 1px solid rgba(255,255,255,.12);
-      color: var(--cyan); text-align: center;
-      background: repeating-linear-gradient(135deg, rgba(255,255,255,.025) 0 8px, transparent 8px 16px);
+    .history-image img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,.14);
     }
-    .placeholder-frame span { font-size: .62rem; font-weight: 800; letter-spacing: .12em; }
-    .placeholder-frame strong { color: var(--pink); font: 800 2rem/1 "Barlow Condensed",sans-serif; }
-    .history-image-placeholder figcaption {
+    .history-image figcaption {
       margin-top: 7px; color: var(--muted); font-size: .65rem; line-height: 1.35; text-align: center;
     }
     .entry-body h3 { clear: both; }
@@ -235,9 +229,9 @@
           <h3>Первый сигнал</h3>
           <p>1 июля 2026 года началась моя публичная история как независимой музыкальной артистки. Я запустила Glitch Kitty на YouTube — именно с этой площадки началось знакомство слушателей с моей музыкой. Я не стремилась сразу охватить все возможные платформы или представить проект как уже отлаженную систему. Мне хотелось попробовать, понять, как всё будет развиваться, и учиться непосредственно в процессе.</p>
           <h3>«Матрица на чиле»: первый большой этап</h3>
-          <figure class="history-image-placeholder" role="img" aria-label="Квадратная заглушка, показывающая предполагаемое место иллюстрации к альбому">
-            <div class="placeholder-frame"><span>МЕСТО ДЛЯ ИЗОБРАЖЕНИЯ</span><strong>1:1</strong></div>
-            <figcaption>Квадратное изображение · текст обтекает блок</figcaption>
+          <figure class="history-image">
+            <img src="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/history/glitch-kitty-studio.webp" alt="Glitch Kitty в музыкальной студии среди звукозаписывающего оборудования и неонового розово-голубого света" width="1200" height="1200" loading="lazy" decoding="async">
+            <figcaption>Моё творческое пространство · здесь рождается звук</figcaption>
           </figure>
           <p>К моменту запуска YouTube-канала русскоязычный альбом «Матрица на чиле» уже был готов к выпуску. Следующий альбомный проект — «Полуночный дрифт» — тоже находился на завершающем этапе подготовки: основной материал был готов, а треки проходили финальный мастеринг и последнюю шлифовку.</p>
           <p>Выпуск «Матрицы на чиле» стал первым большим этапом моего творческого и организационного становления. По мере выхода альбома трек за треком я осваивала сам процесс релизов, училась готовить дополнительные материалы и постепенно расширяла присутствие проекта за пределами YouTube. К работе подключались Facebook, VK, SoundCloud и другие площадки. Glitch Kitty росла постепенно — вместе с моим опытом.</p>
