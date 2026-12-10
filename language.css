@@ -89,3 +89,20 @@
 @media(prefers-reduced-motion:reduce) {
   .language-switch,.placeholder-card { transition: none; }
 }
+
+
+/* Compact official platform icons shared by every page footer. */
+.footer-inner{display:flex;flex-direction:column;align-items:center;gap:18px}
+.footer-copy{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;width:100%;flex-wrap:wrap}
+.footer-follow{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:18px 34px;width:100%}
+.footer-follow-group{display:flex;align-items:center;justify-content:center;gap:10px}
+.footer-follow-label{color:var(--muted,#aaa7b8);font-size:.62rem;font-weight:800;letter-spacing:.16em;line-height:1}
+.footer-socials{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}
+.footer-socials a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid transparent;border-radius:50%;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.footer-socials a:hover{transform:translateY(-2px);border-color:rgba(255,0,127,.4);box-shadow:0 0 16px rgba(255,0,127,.18)}
+.footer-socials a:focus-visible{outline:2px solid var(--cyan,#00f0ff);outline-offset:3px}
+.footer-socials img{display:block;width:26px;height:26px;object-fit:contain;filter:brightness(0) invert(1);transition:filter .2s ease}
+.footer-socials a:hover img{filter:brightness(0) saturate(100%) invert(15%) sepia(100%) saturate(7462%) hue-rotate(318deg) brightness(100%) contrast(106%)}
+.footer-socials a.footer-soundclick-icon img,.footer-socials a.footer-soundclick-icon:hover img{filter:none}
+@media(max-width:600px){.footer-copy{justify-content:center;text-align:center}.footer-follow{flex-direction:column;gap:12px}.footer-follow-group{flex-direction:column;gap:5px}}
+@media(prefers-reduced-motion:reduce){.footer-socials a,.footer-socials img{transition:none}}
