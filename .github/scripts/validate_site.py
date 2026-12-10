@@ -273,7 +273,7 @@ def check_ru_placeholders():
     expected_pages = {
         "index.html", "music.html", "matritsa-na-chile.html",
         "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider.html",
-        "night-rider-coming.html", "project-history.html"
+        "night-rider-coming.html", "news.html", "project-history.html"
     }
     actual_pages = {path.name for path in ru_pages}
     if actual_pages != expected_pages:
