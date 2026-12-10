@@ -181,8 +181,10 @@
     .history-image img {
       display: block;
       width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
+      height: 250px;
+      object-fit: contain;
+      object-position: center;
+      background: #090d17;
       border: 1px solid rgba(255,255,255,.14);
     }
     .history-image figcaption {
@@ -195,6 +197,7 @@
         float: none; width: min(100%, 300px);
         margin: 8px auto 22px;
       }
+      .history-image img { height: 225px; }
     }
     @media (max-width:760px) { .page-intro { padding-top: 58px; } }
   </style>
