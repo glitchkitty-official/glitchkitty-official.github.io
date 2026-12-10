@@ -197,14 +197,14 @@
     .page-head { padding: clamp(76px,11vw,132px) 0 64px; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 82% 15%,rgba(255,0,127,.13),transparent 42%),radial-gradient(ellipse at 12% 75%,rgba(0,240,255,.08),transparent 38%); }
     .eyebrow,.section-kicker { color: var(--cyan); font-size: .74rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
     h1,h2,h3,p { margin-top: 0; }
-    h1 { margin: 16px 0 20px; font: 900 clamp(3.5rem,9vw,7.4rem)/.86 "Barlow Condensed",sans-serif; letter-spacing: -.025em; text-transform: uppercase; }
-    html[lang="ru"] h1 { font-size: clamp(2.8rem,7.2vw,5.92rem); }
+    h1 { margin: 16px 0 20px; font: 900 calc((clamp(3.5rem,9vw,7.4rem)) * 0.8)/.86 "Barlow Condensed",sans-serif; letter-spacing: -.025em; text-transform: uppercase; }
+    html[lang="ru"] h1 { font-size: calc((clamp(2.8rem,7.2vw,5.92rem)) * 0.8); }
     h1 span { color: var(--pink); }
     .intro { max-width: 690px; color: var(--muted); font-size: clamp(1rem,2vw,1.12rem); margin: 0; }
     .section { padding: 76px 0; }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
-    h2 { margin: 8px 0 0; font: 800 clamp(2.5rem,6vw,4.3rem)/.95 "Barlow Condensed",sans-serif; text-transform: uppercase; }
-    html[lang="ru"] h2 { font-size: clamp(2rem,4.8vw,3.44rem); }
+    h2 { margin: 8px 0 0; font: 800 calc((clamp(2.5rem,6vw,4.3rem)) * 0.8)/.95 "Barlow Condensed",sans-serif; text-transform: uppercase; }
+    html[lang="ru"] h2 { font-size: calc((clamp(2rem,4.8vw,3.44rem)) * 0.8); }
     .album-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
     .single-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
     .release-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
@@ -216,9 +216,9 @@
     .artwork-placeholder span { font: 800 clamp(1.2rem,3vw,2rem)/1 "Barlow Condensed",sans-serif; letter-spacing: .08em; text-transform: uppercase; }
     .card-copy { padding: 22px; }
     .release-type { color: var(--pink); font-size: .68rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
-    .card-copy h3 { margin: 8px 0 12px; font: 800 clamp(1.65rem,3vw,2.35rem)/.96 "Barlow Condensed",sans-serif; text-transform: uppercase; overflow-wrap: anywhere; }
-    .single-grid .release-card.russian-single .card-copy h3 { font-size: clamp(1.35rem,1.6vw,1.6rem); line-height: 1.08; overflow-wrap: normal; }
-    .album-grid .release-card.russian-album .card-copy h3 { font-size: clamp(1.5rem,2.35vw,1.9rem); line-height: 1.02; }
+    .card-copy h3 { margin: 8px 0 12px; font: 800 calc((clamp(1.65rem,3vw,2.35rem)) * 0.8)/.96 "Barlow Condensed",sans-serif; text-transform: uppercase; overflow-wrap: anywhere; }
+    .single-grid .release-card.russian-single .card-copy h3 { font-size: calc((clamp(1.35rem,1.6vw,1.6rem)) * 0.8); line-height: 1.08; overflow-wrap: normal; }
+    .album-grid .release-card.russian-album .card-copy h3 { font-size: calc((clamp(1.5rem,2.35vw,1.9rem)) * 0.8); line-height: 1.02; }
     .card-copy p { color: var(--muted); font-size: .9rem; margin-bottom: 14px; }
     .release-description {
       overflow: hidden;
@@ -314,7 +314,7 @@
       .single-grid .card-copy { display: flex; flex: 1; flex-direction: column; }
       /* Keep album labels and titles aligned just like single track headings. */
       .album-grid .album-heading { min-height: 7.6rem; }
-      .album-grid .release-card.russian-album .card-copy h3 { font-size: clamp(1.38rem,2.12vw,1.72rem); overflow-wrap: normal; word-break: normal; hyphens: none; }
+      .album-grid .release-card.russian-album .card-copy h3 { font-size: calc((clamp(1.38rem,2.12vw,1.72rem)) * 0.8); overflow-wrap: normal; word-break: normal; hyphens: none; }
       .album-grid .album-heading h3 { min-height: 0; }
       .album-grid .card-copy > p { min-height: 4.35rem; }
       .album-grid .facts { flex: 1 0 auto; align-content: flex-start; }
@@ -343,8 +343,8 @@
       .album-grid,.single-grid { grid-template-columns: 1fr; }
       .section { padding: 60px 0; }
       .section-head { align-items: start; flex-direction: column; }
-      .card-copy h3 { font-size: 2rem; }
-      .single-grid .release-card.russian-single .card-copy h3 { font-size: 2rem; }
+      .card-copy h3 { font-size: calc(2rem * 0.8); }
+      .single-grid .release-card.russian-single .card-copy h3 { font-size: calc(2rem * 0.8); }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
