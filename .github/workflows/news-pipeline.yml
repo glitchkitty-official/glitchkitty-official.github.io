@@ -65,7 +65,9 @@ jobs:
               print(f"[PASS] XML: {name}")
               if name.endswith("feed.xml"):
                   assert root.tag == "rss" and root.attrib.get("version") == "2.0", name
-                  channel = root.find("channel")\n                  atom = "{http://www.w3.org/2005/Atom}link"\n                  assert any(link.attrib.get("rel") == "self" and link.attrib.get("href") == base + ("/ru/feed.xml" if name.startswith("ru/") else "/feed.xml") for link in channel.findall(atom)), name
+                  channel = root.find("channel")
+                  atom = "{http://www.w3.org/2005/Atom}link"
+                  assert any(link.attrib.get("rel") == "self" and link.attrib.get("href") == base + ("/ru/feed.xml" if name.startswith("ru/") else "/feed.xml") for link in channel.findall(atom)), name
                   assert channel is not None and channel.findtext("language"), name
                   items = channel.findall("item")
                   links = [item.findtext("link") for item in items]
