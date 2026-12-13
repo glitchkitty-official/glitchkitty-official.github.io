@@ -50,6 +50,10 @@ class NewsPipelineTests(unittest.TestCase):
         (self.root / "assets/news").mkdir(parents=True)
         (self.root / "assets/news/test-cover.webp").write_bytes(b"test-image-placeholder")
         (self.root / "assets/home-cover.webp").write_bytes(b"home-image-placeholder")
+        (self.root / "assets/icons").mkdir()
+        (self.root / "assets/icons/youtube.svg").write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg"></svg>', encoding="utf-8"
+        )
         published = article("published", "test-story", "2026-12-12", "2026-12-13")
         draft = article("draft", "draft-story", "2027-01-10")
         archived = article("archived", "archived-story", "2026-11-01")
@@ -57,7 +61,7 @@ class NewsPipelineTests(unittest.TestCase):
         BUILD.REGISTRY.write_text(json.dumps({"articles": self.articles}), encoding="utf-8")
         BUILD.STATIC_SITEMAP.write_text(json.dumps({"urls": [BUILD.BASE + "/", BUILD.BASE + "/hidden.html"]}), encoding="utf-8")
         (self.root / "index.html").write_text(
-            '<!doctype html><html><head></head><body><img src="/assets/home-cover.webp" alt="Glitch Kitty homepage visual"></body></html>',
+            '<!doctype html><html><head></head><body><img src="/assets/home-cover.webp" alt="Glitch Kitty homepage visual"><img src="/assets/icons/youtube.svg" alt="YouTube"></body></html>',
             encoding="utf-8"
         )
         (self.root / "hidden.html").write_text(
@@ -116,6 +120,8 @@ class NewsPipelineTests(unittest.TestCase):
             image_locs = [item.findtext("image:loc", namespaces=image_ns) for item in image_nodes]
             if loc == BUILD.BASE + "/":
                 self.assertIn(BUILD.BASE + "/assets/home-cover.webp", image_locs)
+                self.assertNotIn(BUILD.BASE + "/assets/icons/youtube.svg", image_locs)
+            self.assertTrue(all(Path(urlparse(url).path).suffix.lower() in BUILD.IMAGE_EXTENSIONS for url in image_locs))
             if loc == BUILD.BASE + "/news/test-story.html":
                 self.assertIn(BUILD.BASE + "/assets/news/test-cover.webp", image_locs)
                 caption = image_nodes[0].find("image:caption", image_ns)

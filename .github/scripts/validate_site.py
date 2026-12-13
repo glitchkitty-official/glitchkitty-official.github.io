@@ -288,6 +288,9 @@ def check_sitemap():
             if parsed_image.scheme != "https" or parsed_image.netloc != "glitchkitty-official.github.io":
                 failed(f"Image sitemap contains a non-canonical image URL: {image_url}")
                 continue
+            if Path(parsed_image.path).suffix.lower() not in {".avif", ".gif", ".jpeg", ".jpg", ".png", ".webp"}:
+                failed(f"Image sitemap contains a non-raster/interface asset: {image_url}")
+                continue
             image_relative = unquote(parsed_image.path.lstrip("/"))
             if not (ROOT / image_relative).is_file():
                 failed(f"Image sitemap URL does not map to an existing file: {image_url}")
