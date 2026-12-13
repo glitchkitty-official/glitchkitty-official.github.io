@@ -60,13 +60,22 @@ class NewsPipelineTests(unittest.TestCase):
         archived = article("archived", "archived-story", "2026-11-01")
         self.articles = [published, draft, archived]
         BUILD.REGISTRY.write_text(json.dumps({"articles": self.articles}), encoding="utf-8")
-        BUILD.STATIC_SITEMAP.write_text(json.dumps({"urls": [BUILD.BASE + "/", BUILD.BASE + "/hidden.html"]}), encoding="utf-8")
+        BUILD.STATIC_SITEMAP.write_text(json.dumps({"urls": [BUILD.BASE + "/", BUILD.BASE + "/hidden.html", BUILD.BASE + "/news.html", BUILD.BASE + "/ru/news.html"]}), encoding="utf-8")
         (self.root / "index.html").write_text(
             '<!doctype html><html><head></head><body><img src="/assets/home-cover.webp" alt="Glitch Kitty homepage visual"><img src="/assets/icons/youtube.svg" alt="YouTube"></body></html>',
             encoding="utf-8"
         )
         (self.root / "hidden.html").write_text(
             '<!doctype html><html><head><meta name="robots" content="noindex,follow"></head><body><img src="/assets/home-cover.webp" alt="Hidden image"></body></html>',
+            encoding="utf-8"
+        )
+        (self.root / "news.html").write_text(
+            '<!doctype html><html><head><meta name="robots" content="index,follow"></head><body><img src="/assets/news/test-cover.webp" alt="English news archive artwork"></body></html>',
+            encoding="utf-8"
+        )
+        (self.root / "ru").mkdir()
+        (self.root / "ru/news.html").write_text(
+            '<!doctype html><html lang="ru"><head><meta name="robots" content="index,follow"></head><body><img src="/assets/news/test-cover.webp" alt="Иллюстрация архива новостей"></body></html>',
             encoding="utf-8"
         )
         for lang in ("en", "ru"):
@@ -107,6 +116,8 @@ class NewsPipelineTests(unittest.TestCase):
         self.assertIn(BUILD.BASE + "/", locs)
         self.assertIn(BUILD.BASE + "/news/test-story.html", locs)
         self.assertIn(BUILD.BASE + "/ru/news/test-story.html", locs)
+        self.assertIn(BUILD.BASE + "/news.html", locs)
+        self.assertIn(BUILD.BASE + "/ru/news.html", locs)
         self.assertFalse(any("draft-story" in url or "archived-story" in url for url in locs))
         image_ns = {"image": BUILD.NS["image"]}
         for node in root.findall("sm:url", ns):
