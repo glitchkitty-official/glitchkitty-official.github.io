@@ -74,3 +74,6 @@ html[lang="ru"] .news-card h3{font-size:1.52rem}
 .footer-socials img{display:block;width:25px;height:25px;object-fit:contain;filter:brightness(0) invert(1)}
 .footer-socials .footer-soundclick-icon img,.footer-socials a[href*="indiefy"] img{filter:none}
 @media(max-width:700px){.footer-follow{flex-direction:column;gap:14px}}
+
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cyan);color:#050509;padding:10px 14px}
+.skip:focus{left:12px}
