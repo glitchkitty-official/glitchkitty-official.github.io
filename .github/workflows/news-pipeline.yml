@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - "news/**"
+      - "*.html"
+      - "ru/*.html"
+      - "assets/**"
       - "news.html"
       - "ru/news.html"
       - "ru/news/**/*.html"
@@ -19,6 +22,9 @@ on:
       - main
     paths:
       - "news/**"
+      - "*.html"
+      - "ru/*.html"
+      - "assets/**"
       - "news.html"
       - "ru/news.html"
       - "ru/news/**/*.html"
@@ -79,12 +85,23 @@ jobs:
                   assert len(guids) == len(set(guids)), f"duplicate RSS GUIDs: {name}"
                   assert all(link and link.startswith(base + "/") for link in links), name
               else:
-                  ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+                  ns = {
+                      "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
+                      "image": "http://www.google.com/schemas/sitemap-image/1.1",
+                  }
                   locs = [node.text for node in root.findall("sm:url/sm:loc", ns)]
                   assert len(locs) == len(set(locs)), "duplicate sitemap URLs"
                   assert all(url and url.startswith(base + "/") for url in locs)
                   assert base + "/news.html" not in locs and base + "/ru/news.html" not in locs
                   assert not any("/feed.xml" in url for url in locs)
+                  image_locs = [
+                      image.findtext("image:loc", namespaces=ns)
+                      for page in root.findall("sm:url", ns)
+                      for image in page.findall("image:image", ns)
+                  ]
+                  assert image_locs, "no image sitemap entries found"
+                  assert all(url and url.startswith(base + "/") for url in image_locs)
+                  assert all((Path(".") / url.removeprefix(base + "/")).is_file() for url in image_locs)
           print("[PASS] XML namespaces, duplicate URLs/GUIDs and indexability exclusions")
           PY
 

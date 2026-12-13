@@ -8,8 +8,9 @@ import sys
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timezone
 from email.utils import format_datetime
+from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urljoin, urlparse, urlunsplit
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,9 +24,14 @@ LANGS = {
     "en": {"title": "Glitch Kitty News & Updates", "description": "Official Glitch Kitty news, announcements and music updates.", "path": "/feed.xml"},
     "ru": {"title": "Новости и события Glitch Kitty", "description": "Официальные новости, объявления и музыкальные обновления Glitch Kitty.", "path": "/ru/feed.xml"},
 }
-NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9", "xhtml": "http://www.w3.org/1999/xhtml"}
+NS = {
+    "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
+    "xhtml": "http://www.w3.org/1999/xhtml",
+    "image": "http://www.google.com/schemas/sitemap-image/1.1",
+}
 ET.register_namespace("", NS["sm"])
 ET.register_namespace("xhtml", NS["xhtml"])
+ET.register_namespace("image", NS["image"])
 ET.register_namespace("atom", "http://www.w3.org/2005/Atom")
 
 
@@ -183,6 +189,79 @@ def build_rss(articles, lang):
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(rss, encoding="unicode", xml_declaration=False) + "\n"
 
 
+class SitemapImageParser(HTMLParser):
+    """Collect crawlable image sources and detect pages excluded by robots meta."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.images = []
+        self.noindex = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "meta" and (attrs.get("name") or "").lower() == "robots":
+            if "noindex" in (attrs.get("content") or "").lower():
+                self.noindex = True
+        elif tag == "img" and attrs.get("src"):
+            self.images.append((attrs["src"].strip(), (attrs.get("alt") or "").strip()))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+
+
+def image_file_for_url(image_url):
+    parsed = urlparse(image_url)
+    if parsed.scheme not in {"http", "https"} or parsed.netloc.lower() != urlparse(BASE).netloc.lower():
+        return None
+    relative = unquote(parsed.path.lstrip("/"))
+    target = (ROOT / relative).resolve()
+    if ROOT.resolve() not in target.parents or not target.is_file():
+        return None
+    return target
+
+
+def add_image_entries(sitemap_root):
+    """Attach images found in each indexable sitemap page to its URL entry."""
+    image_tag = "{" + NS["image"] + "}image"
+    image_loc_tag = "{" + NS["image"] + "}loc"
+    image_caption_tag = "{" + NS["image"] + "}caption"
+    for page_node in sitemap_root.findall("{" + NS["sm"] + "}url"):
+        page_url = page_node.findtext("{" + NS["sm"] + "}loc")
+        parsed_page = urlparse(page_url or "")
+        relative = unquote(parsed_page.path.lstrip("/"))
+        page_path = (ROOT / relative).resolve()
+        if parsed_page.path.endswith("/") or page_path.is_dir():
+            page_path = page_path / "index.html"
+        if ROOT.resolve() not in page_path.parents or not page_path.is_file():
+            fail(f"Cannot read sitemap page for image discovery: {page_url}")
+        parser = SitemapImageParser()
+        try:
+            parser.feed(page_path.read_text(encoding="utf-8"))
+            parser.close()
+        except Exception as exc:
+            fail(f"Cannot parse sitemap page for images ({page_url}): {exc}")
+        if parser.noindex:
+            continue
+
+        seen_images = set()
+        for source, alt in parser.images:
+            if not source or source.startswith(("data:", "blob:", "javascript:")):
+                continue
+            parsed_image = urlparse(urljoin(page_url, source))
+            if parsed_image.scheme not in {"http", "https"}:
+                continue
+            image_url = urlunsplit((parsed_image.scheme, parsed_image.netloc,
+                                    parsed_image.path, parsed_image.query, ""))
+            if image_url in seen_images or image_file_for_url(image_url) is None:
+                continue
+            seen_images.add(image_url)
+            image_node = ET.SubElement(page_node, image_tag)
+            ET.SubElement(image_node, image_loc_tag).text = image_url
+            if alt:
+                ET.SubElement(image_node, image_caption_tag).text = alt
+        if len(seen_images) > 1000:
+            fail(f"Google Image Sitemap limit exceeded (1000 images per page): {page_url}")
+
+
 def build_sitemap(articles):
     try:
         static_data = json.loads(STATIC_SITEMAP.read_text(encoding="utf-8"))
@@ -219,6 +298,7 @@ def build_sitemap(articles):
                 ET.SubElement(node, "{" + NS["xhtml"] + "}link", {
                     "rel": "alternate", "hreflang": hreflang, "href": href
                 })
+    add_image_entries(root)
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n"
 
 
