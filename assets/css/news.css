@@ -80,3 +80,10 @@ html[lang="ru"] .news-archive h2{font-size:calc(clamp(2.25rem,5vw,3.8rem)*.8)}
 /* Preserve the site's established 80% Cyrillic heading scale. */
 html[lang="ru"] .news-featured h3{font-size:calc(clamp(2.2rem,4.6vw,3.8rem)*.8)}
 html[lang="ru"] .news-card h3{font-size:calc(clamp(1.45rem,2.4vw,1.9rem)*.8)}
+
+
+/* Compact RSS subscription link; intentionally secondary to archive controls. */
+.news-rss-link{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid rgba(0,240,255,.28);color:var(--cyan);font-size:.7rem;font-weight:800;letter-spacing:.09em;text-decoration:none;text-transform:uppercase;white-space:nowrap;transition:border-color .2s ease,color .2s ease,background .2s ease}
+.news-rss-link::before{content:"";display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-radius:50%;mask:linear-gradient(#000 0 0) center/100% 100%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.news-rss-link:hover{border-color:var(--pink);color:#fff;background:rgba(255,0,127,.08)}
+.news-rss-link:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
