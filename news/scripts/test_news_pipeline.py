@@ -49,16 +49,28 @@ class NewsPipelineTests(unittest.TestCase):
         (self.root / "news").mkdir()
         (self.root / "assets/news").mkdir(parents=True)
         (self.root / "assets/news/test-cover.webp").write_bytes(b"test-image-placeholder")
+        (self.root / "assets/home-cover.webp").write_bytes(b"home-image-placeholder")
         published = article("published", "test-story", "2026-12-12", "2026-12-13")
         draft = article("draft", "draft-story", "2027-01-10")
         archived = article("archived", "archived-story", "2026-11-01")
         self.articles = [published, draft, archived]
         BUILD.REGISTRY.write_text(json.dumps({"articles": self.articles}), encoding="utf-8")
-        BUILD.STATIC_SITEMAP.write_text(json.dumps({"urls": [BUILD.BASE + "/"]}), encoding="utf-8")
+        BUILD.STATIC_SITEMAP.write_text(json.dumps({"urls": [BUILD.BASE + "/", BUILD.BASE + "/hidden.html"]}), encoding="utf-8")
+        (self.root / "index.html").write_text(
+            '<!doctype html><html><head></head><body><img src="/assets/home-cover.webp" alt="Glitch Kitty homepage visual"></body></html>',
+            encoding="utf-8"
+        )
+        (self.root / "hidden.html").write_text(
+            '<!doctype html><html><head><meta name="robots" content="noindex,follow"></head><body><img src="/assets/home-cover.webp" alt="Hidden image"></body></html>',
+            encoding="utf-8"
+        )
         for lang in ("en", "ru"):
             page = self.root / self.articles[0][lang]["url"].lstrip("/")
             page.parent.mkdir(parents=True, exist_ok=True)
-            page.write_text('<!doctype html><html><head></head><body>preserved article content</body></html>', encoding="utf-8")
+            page.write_text(
+                '<!doctype html><html><head></head><body><img src="/assets/news/test-cover.webp" alt="Test article cover">preserved article content</body></html>',
+                encoding="utf-8"
+            )
 
     def tearDown(self):
         self.temp.cleanup()
@@ -91,6 +103,7 @@ class NewsPipelineTests(unittest.TestCase):
         self.assertIn(BUILD.BASE + "/news/test-story.html", locs)
         self.assertIn(BUILD.BASE + "/ru/news/test-story.html", locs)
         self.assertFalse(any("draft-story" in url or "archived-story" in url for url in locs))
+        image_ns = {"image": BUILD.NS["image"]}
         for node in root.findall("sm:url", ns):
             loc = node.findtext("sm:loc", namespaces=ns)
             if "test-story" in loc:
@@ -99,6 +112,16 @@ class NewsPipelineTests(unittest.TestCase):
                 self.assertEqual(alternates["ru"], BUILD.BASE + "/ru/news/test-story.html")
                 self.assertEqual(alternates["x-default"], BUILD.BASE + "/news/test-story.html")
                 self.assertEqual(node.findtext("sm:lastmod", namespaces=ns), "2026-12-13")
+            image_nodes = node.findall("image:image", image_ns)
+            image_locs = [item.findtext("image:loc", namespaces=image_ns) for item in image_nodes]
+            if loc == BUILD.BASE + "/":
+                self.assertIn(BUILD.BASE + "/assets/home-cover.webp", image_locs)
+            if loc == BUILD.BASE + "/news/test-story.html":
+                self.assertIn(BUILD.BASE + "/assets/news/test-cover.webp", image_locs)
+                caption = image_nodes[0].find("image:caption", image_ns)
+                self.assertEqual(caption.text, "Test article cover")
+            if loc == BUILD.BASE + "/hidden.html":
+                self.assertEqual(image_nodes, [])
 
     def test_jsonld_injection_is_valid_and_idempotent(self):
         item = self.articles[0]
