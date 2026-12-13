@@ -1,5 +1,4 @@
 /* Glitch Kitty News — readable long-form article layout. */
-.news-article-page{overflow:clip}
 .article-breadcrumbs{padding:24px 0 0;color:var(--muted);font-size:.76rem}
 .article-breadcrumbs ol{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .article-breadcrumbs li+li::before{content:"/";margin-right:8px;color:var(--pink)}
