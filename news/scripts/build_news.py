@@ -34,6 +34,9 @@ ET.register_namespace("xhtml", NS["xhtml"])
 ET.register_namespace("image", NS["image"])
 ET.register_namespace("atom", "http://www.w3.org/2005/Atom")
 
+# Image sitemap is for meaningful uploaded artwork and photography, not interface icons.
+IMAGE_EXTENSIONS = {".avif", ".gif", ".jpeg", ".jpg", ".png", ".webp"}
+
 
 def fail(message: str) -> None:
     raise ValueError(message)
@@ -211,6 +214,8 @@ class SitemapImageParser(HTMLParser):
 def image_file_for_url(image_url):
     parsed = urlparse(image_url)
     if parsed.scheme not in {"http", "https"} or parsed.netloc.lower() != urlparse(BASE).netloc.lower():
+        return None
+    if Path(parsed.path).suffix.lower() not in IMAGE_EXTENSIONS:
         return None
     relative = unquote(parsed.path.lstrip("/"))
     target = (ROOT / relative).resolve()
