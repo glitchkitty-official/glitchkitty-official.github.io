@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&display=swap');
+
 /* Shared language switch and localization placeholder styles. */
 .language-switch {
   display: inline-flex;
@@ -106,3 +108,9 @@
 .footer-socials a.footer-soundclick-icon img,.footer-socials a.footer-soundclick-icon:hover img{filter:none}
 @media(max-width:600px){.footer-copy{justify-content:center;text-align:center}.footer-follow{flex-direction:column;gap:12px}.footer-follow-group{flex-direction:column;gap:5px}}
 @media(prefers-reduced-motion:reduce){.footer-socials a,.footer-socials img{transition:none}}
+
+
+/* Unified bilingual heading typography: one typeface for Latin and Cyrillic. */
+h1,h2,h3,h4,h5,h6 {
+  font-family: "Onest", sans-serif !important;
+}
