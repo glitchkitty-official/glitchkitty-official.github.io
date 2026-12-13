@@ -251,6 +251,8 @@ def main():
             errors.append(f"{aid}: future publication date is allowed only for drafts")
         if mod and pub and mod < pub:
             errors.append(f"{aid}: dateModified precedes datePublished")
+        if mod and mod > today:
+            errors.append(f"{aid}: dateModified cannot be in the future")
         for lang, prefix in (("en", "/news/"), ("ru", "/ru/news/")):
             item = article.get(lang)
             if not isinstance(item, dict):
@@ -276,8 +278,8 @@ def main():
         for lang in ("en", "ru"):
             validate_page(article, lang, page_errors)
     checks = [
-        ("English article metadata", not any("/en:" in e for e in page_errors)),
-        ("Russian article metadata", not any("/ru:" in e for e in page_errors)),
+        ("English article metadata", not any(re.match(r"^[^:]+/en:", e) for e in page_errors)),
+        ("Russian article metadata", not any(re.match(r"^[^:]+/ru:", e) for e in page_errors)),
         ("Canonical URLs", not any("canonical" in e for e in page_errors)),
         ("Hreflang relationships", not any("hreflang" in e for e in page_errors)),
         ("Open Graph metadata", not any("og:" in e for e in page_errors)),
