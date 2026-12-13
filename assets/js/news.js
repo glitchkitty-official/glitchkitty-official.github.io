@@ -89,14 +89,18 @@
     cards.forEach(card=>{card.hidden=!matches(card);});
     const visibleGrid=gridCards.filter(matches);
     const direction=sort.value==="oldest"?1:-1;
-    visibleGrid.sort((a,b)=>(dateOf(a)-dateOf(b))*direction);
-    visibleGrid.forEach(card=>grid.append(card));
+    const sortedGrid=[...gridCards].sort((a,b)=>{
+      const aDate=dateOf(a)?.getTime()??0;
+      const bDate=dateOf(b)?.getTime()??0;
+      return (aDate-bDate)*direction;
+    });
+    sortedGrid.forEach(card=>grid.append(card));
 
     const hasArticles=cards.length>0;
     const hasVisible=visible.length>0;
     if(archiveEmpty)archiveEmpty.hidden=hasArticles;
     if(noResults)noResults.hidden=!hasArticles||hasVisible;
-    if(latestEmpty)latestEmpty.hidden=gridCards.length>0&&visibleGrid.length>0;
+    if(latestEmpty)latestEmpty.hidden=gridCards.length>0||cards.length===0;
     if(featuredSection)featuredSection.hidden=!featured||featured.hidden;
     if(status)status.textContent=hasArticles
       ?(language==="ru"?"Показано публикаций: ":"Publications shown: ")+visible.length
@@ -122,7 +126,7 @@
       event.preventDefault();
       year.value=link.getAttribute("data-year-link");
       applyFilters();
-      root.querySelector("#latest-publications")?.scrollIntoView({behavior:"smooth",block:"start"});
+      root.querySelector("#latest-publications")?.scrollIntoView({block:"start"});
     });
   }
   if(archiveEmpty){
