@@ -75,6 +75,8 @@ def load_registry():
             fail(f"{aid}: future datePublished is allowed only for drafts")
         if modified and published and modified < published:
             fail(f"{aid}: dateModified cannot precede datePublished")
+        if modified and modified > today:
+            fail(f"{aid}: dateModified cannot be in the future")
         if not isinstance(a.get("featured", False), bool):
             fail(f"{aid}: featured must be boolean")
         for lang, prefix in (("en", "/news/"), ("ru", "/ru/news/")):
