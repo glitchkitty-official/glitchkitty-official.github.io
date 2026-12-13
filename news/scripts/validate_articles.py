@@ -135,8 +135,8 @@ def validate_page(article, lang, errors):
         errors.append(f"{label}: exactly one self-referencing canonical required")
     if not parser.title.strip():
         errors.append(f"{label}: title element is empty")
-    elif item["title"].casefold() not in parser.title.casefold():
-        errors.append(f"{label}: title element does not contain the registered title")
+    elif item.get("seoTitle", item["title"]).casefold() not in parser.title.casefold():
+        errors.append(f"{label}: title element does not contain the registered SEO title")
     if not one(parser.metas, "description"):
         errors.append(f"{label}: meta description missing or duplicated")
     elif one(parser.metas, "description") != item["description"]:
