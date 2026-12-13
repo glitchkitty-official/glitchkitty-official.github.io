@@ -243,6 +243,23 @@ def check_sitemap():
         "https://glitchkitty-official.github.io/project-history.html",
         "https://glitchkitty-official.github.io/ru/project-history.html",
     }
+    # Published bilingual News articles are additional indexable URLs.
+    # Keep the approved static-page allowlist strict, then extend it only from
+    # the validated publication registry so arbitrary sitemap URLs stay rejected.
+    registry_path = ROOT / "news" / "articles.json"
+    try:
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        for article in registry.get("articles", []):
+            if article.get("status") != "published":
+                continue
+            for language in ("en", "ru"):
+                item = article.get(language, {})
+                article_path = item.get("url", "")
+                if article_path.startswith(("/news/", "/ru/news/")) and article_path.endswith(".html"):
+                    expected_urls.add(SITE_URL.rstrip("/") + article_path)
+    except Exception as exc:
+        failed(f"Could not extend sitemap allowlist from news/articles.json: {exc}")
+
     if len(urls) != len(expected_urls) or len(set(urls)) != len(expected_urls) or set(urls) != expected_urls:
         failed(f"sitemap.xml must contain exactly the {len(expected_urls)} approved unique English/Russian URLs")
     else:
