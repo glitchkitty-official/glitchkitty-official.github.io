@@ -6,6 +6,7 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from urllib.parse import urlparse
 
 SCRIPT = Path(__file__).with_name("build_news.py")
 SPEC = importlib.util.spec_from_file_location("build_news", SCRIPT)
