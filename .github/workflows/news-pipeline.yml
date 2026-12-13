@@ -51,6 +51,9 @@ jobs:
       - name: Generate RSS, sitemap and JSON-LD
         run: python news/scripts/build_news.py
 
+      - name: Test generation in an isolated temporary workspace
+        run: python news/scripts/test_news_pipeline.py
+
       - name: Validate published articles
         run: python news/scripts/validate_articles.py
 
