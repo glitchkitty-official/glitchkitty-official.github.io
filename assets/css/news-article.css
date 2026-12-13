@@ -50,3 +50,6 @@ html[lang="ru"] .article-header h1{font-size:calc(clamp(2.8rem,7vw,6rem)*.8)}
 @media(max-width:900px){.article-layout{grid-template-columns:minmax(0,1fr)}.article-aside{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.article-share{grid-column:1/-1}}
 @media(max-width:620px){.article-header{padding-top:34px}.article-layout{padding-bottom:48px}.article-aside{grid-template-columns:1fr}.article-share{grid-column:auto}.article-content{font-size:.98rem}}
 @media(prefers-reduced-motion:reduce){.article-share-links a,.article-share-links button{transition:none}}
+
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cyan);color:#050509;padding:10px 14px}
+.skip:focus{left:12px}
