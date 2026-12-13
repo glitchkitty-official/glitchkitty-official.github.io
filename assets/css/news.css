@@ -1,5 +1,4 @@
 /* Glitch Kitty News archive. Shared navigation/footer styles are inherited from album.css. */
-.news-archive{overflow:clip}
 .news-archive .news-intro{padding:clamp(64px,9vw,104px) 0 52px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 84% 12%,rgba(255,0,127,.14),transparent 42%),radial-gradient(ellipse at 12% 82%,rgba(0,240,255,.08),transparent 40%)}
 .news-archive .eyebrow,.news-archive .section-kicker{color:var(--cyan);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
 .news-archive h1{max-width:900px;margin:14px 0 18px;color:var(--text);font:900 clamp(3.1rem,8vw,6.8rem)/.9 "Barlow Condensed",sans-serif;letter-spacing:-.025em;text-transform:uppercase;overflow-wrap:anywhere}
