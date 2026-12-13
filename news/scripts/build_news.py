@@ -156,7 +156,7 @@ def write_if_changed(path, content):
 def build_rss(articles, lang):
     channel = LANGS[lang]
     ET.register_namespace("atom", "http://www.w3.org/2005/Atom")
-    rss = ET.Element("rss", {"version": "2.0", "{" + "http://www.w3.org/2000/xmlns/" + "}atom": "http://www.w3.org/2005/Atom"})
+    rss = ET.Element("rss", {"version": "2.0"})
     ch = ET.SubElement(rss, "channel")
     for tag, value in (("title", channel["title"]), ("link", BASE + ("/ru/" if lang == "ru" else "/")),
                        ("description", channel["description"]), ("language", lang)):
