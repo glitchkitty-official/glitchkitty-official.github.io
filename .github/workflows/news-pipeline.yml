@@ -92,7 +92,7 @@ jobs:
                   locs = [node.text for node in root.findall("sm:url/sm:loc", ns)]
                   assert len(locs) == len(set(locs)), "duplicate sitemap URLs"
                   assert all(url and url.startswith(base + "/") for url in locs)
-                  assert base + "/news.html" not in locs and base + "/ru/news.html" not in locs
+                  assert base + "/news.html" in locs and base + "/ru/news.html" in locs
                   assert not any("/feed.xml" in url for url in locs)
                   image_locs = [
                       image.findtext("image:loc", namespaces=ns)
@@ -102,7 +102,7 @@ jobs:
                   assert image_locs, "no image sitemap entries found"
                   assert all(url and url.startswith(base + "/") for url in image_locs)
                   assert all((Path(".") / url.removeprefix(base + "/")).is_file() for url in image_locs)
-          print("[PASS] XML namespaces, duplicate URLs/GUIDs and indexability exclusions")
+          print("[PASS] XML namespaces, duplicate URLs/GUIDs, indexable News archives and feed exclusions")
           PY
 
       - name: Commit generated files on main when changed
