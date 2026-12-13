@@ -69,6 +69,15 @@ class NewsPipelineTests(unittest.TestCase):
             '<!doctype html><html><head><meta name="robots" content="noindex,follow"></head><body><img src="/assets/home-cover.webp" alt="Hidden image"></body></html>',
             encoding="utf-8"
         )
+        (self.root / "news.html").write_text(
+            '<!doctype html><html><head><meta name="robots" content="index,follow"></head><body><img src="/assets/news/test-cover.webp" alt="English news archive artwork"></body></html>',
+            encoding="utf-8"
+        )
+        (self.root / "ru").mkdir()
+        (self.root / "ru/news.html").write_text(
+            '<!doctype html><html lang="ru"><head><meta name="robots" content="index,follow"></head><body><img src="/assets/news/test-cover.webp" alt="Иллюстрация архива новостей"></body></html>',
+            encoding="utf-8"
+        )
         for lang in ("en", "ru"):
             page = self.root / self.articles[0][lang]["url"].lstrip("/")
             page.parent.mkdir(parents=True, exist_ok=True)
