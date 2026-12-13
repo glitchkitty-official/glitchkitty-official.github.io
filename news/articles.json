@@ -1,6 +1,31 @@
 {
   "articles": [
     {
+      "id": "matrix-on-chilla-release-campaign-complete",
+      "status": "published",
+      "category": "albums-releases",
+      "datePublished": "2026-08-14",
+      "dateModified": null,
+      "eventDate": null,
+      "featured": false,
+      "en": {
+        "url": "/news/matrix-on-chilla-release-campaign-complete.html",
+        "title": "MATRIX ON CHILLA: Glitch Kitty Completes Its Debut Album Release Campaign",
+        "seoTitle": "MATRIX ON CHILLA: Debut Album Release Campaign Complete",
+        "description": "Glitch Kitty completes the gradual YouTube release of MATRIX ON CHILLA. All 15 tracks of the debut album are now available.",
+        "image": "/assets/news/matrix-on-chilla-cover-en.webp",
+        "imageAlt": "Official square album artwork for MATRIX ON CHILLA"
+      },
+      "ru": {
+        "url": "/ru/news/matrix-on-chilla-release-campaign-complete.html",
+        "title": "«Матрица на Чиле»: Glitch Kitty завершает релизную кампанию дебютного альбома",
+        "seoTitle": "«Матрица на Чиле»: релизная кампания завершена",
+        "description": "Glitch Kitty завершает постепенный выпуск дебютного альбома «Матрица на Чиле». Все 15 треков теперь доступны на YouTube.",
+        "image": "/assets/news/matritsa-na-chile-cover-ru.webp",
+        "imageAlt": "Официальная квадратная обложка альбома «Матрица на Чиле»"
+      }
+    },
+    {
       "id": "matrix-on-chilla-release-begins",
       "status": "published",
       "category": "albums-releases",
