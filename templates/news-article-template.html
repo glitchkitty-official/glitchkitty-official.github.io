@@ -1,0 +1,203 @@
+<!doctype html>
+<!--
+  GLITCH KITTY NEWS ARTICLE TEMPLATE — NOT A PUBLISHED ARTICLE.
+  Before publishing a copy:
+  - Replace every {{PLACEHOLDER}} with verified article details and remove all instructional comments.
+  - Set the actual language, canonical URL, reciprocal hreflang URLs and localized navigation.
+  - Replace or remove optional event-date, image, embed, related-article and pagination blocks.
+  - Use datePublished for the original article publication date; update dateModified only after a substantial edit.
+  - Event/release dates are separate and must never replace either article date.
+  - Change robots to index,follow only after the article is complete and approved for publication.
+  - Add the real article URL to sitemap.xml only in the later SEO rollout stage.
+  - Use images stored under /assets/news/ and provide meaningful alt text, dimensions and captions.
+-->
+<html lang="{{LANG_CODE}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080d">
+  <meta name="robots" content="noindex,nofollow">
+  <title>{{ARTICLE_TITLE}} | Glitch Kitty News — Template Copy</title>
+  <meta name="description" content="Reusable Glitch Kitty News article template. Replace this description with a unique factual summary before publishing.">
+  <link rel="canonical" href="https://example.invalid/{{CANONICAL_ARTICLE_PATH}}">
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://example.invalid/{{CANONICAL_ARTICLE_PATH}}">
+  <meta property="og:title" content="{{OG_TITLE}}">
+  <meta property="og:description" content="{{OG_DESCRIPTION}}">
+  <meta property="og:image" content="https://example.invalid/{{OG_IMAGE_ABSOLUTE_PATH}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{TWITTER_TITLE}}">
+  <meta name="twitter:description" content="{{TWITTER_DESCRIPTION}}">
+  <meta name="twitter:image" content="https://example.invalid/{{OG_IMAGE_ABSOLUTE_PATH}}">
+  <link rel="alternate" hreflang="en" href="https://example.invalid/{{EN_ARTICLE_PATH}}">
+  <link rel="alternate" hreflang="ru" href="https://example.invalid/{{RU_ARTICLE_PATH}}">
+  <link rel="alternate" hreflang="x-default" href="https://example.invalid/{{EN_ARTICLE_PATH}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/album.css">
+  <link rel="stylesheet" href="/language.css">
+  <link rel="stylesheet" href="/assets/css/news-article.css">
+  <!-- Replace schema values. datePublished and dateModified refer to the article itself, not a release/event. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://example.invalid/{{CANONICAL_ARTICLE_PATH}}"},
+    "headline": "{{ARTICLE_TITLE}}",
+    "description": "{{META_DESCRIPTION}}",
+    "image": ["https://example.invalid/{{OG_IMAGE_ABSOLUTE_PATH}}"],
+    "datePublished": "{{DATE_PUBLISHED_ISO}}",
+    "dateModified": "{{DATE_MODIFIED_ISO}}",
+    "inLanguage": "{{LANG_CODE}}",
+    "author": {"@type": "Organization", "name": "{{AUTHOR_NAME}}"},
+    "publisher": {"@type": "Organization", "name": "{{PUBLISHER_NAME}}"}
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "{{HOME_LABEL}}", "item": "https://example.invalid/{{HOME_PATH}}"},
+      {"@type": "ListItem", "position": 2, "name": "{{NEWS_LABEL}}", "item": "https://example.invalid/{{NEWS_PATH}}"},
+      {"@type": "ListItem", "position": 3, "name": "{{ARTICLE_TITLE}}", "item": "https://example.invalid/{{CANONICAL_ARTICLE_PATH}}"}
+    ]
+  }
+  </script>
+</head>
+<body class="news-article-page">
+  <a class="skip" href="#article-main">{{SKIP_TO_CONTENT_LABEL}}</a>
+  <!-- Use the existing site header. Localize labels and point the Russian version to /ru/ paths. -->
+  <header class="topbar">
+    <nav class="nav shell" aria-label="{{NAVIGATION_LABEL}}">
+      <a class="brand" href="/" aria-label="Glitch Kitty home">GLITCH <span>KITTY</span></a>
+      <div class="navlinks">
+        <a href="/music.html">Music</a>
+        <a href="/project-history.html">Project History</a>
+        <a href="/news.html" aria-current="page">News &amp; Updates</a>
+        <a href="/#discover">Explore</a>
+        <a href="/#about">About</a>
+        <a href="/#follow">Follow</a>
+        <a class="language-switch" href="{{OTHER_LANGUAGE_ARTICLE_URL}}" lang="{{OTHER_LANG_CODE}}" hreflang="{{OTHER_LANG_CODE}}">{{LANGUAGE_SWITCH_LABEL}}</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="article-main" class="shell">
+    <nav class="article-breadcrumbs" aria-label="{{BREADCRUMB_LABEL}}">
+      <ol>
+        <li><a href="/">{{HOME_LABEL}}</a></li>
+        <li><a href="/news.html">{{NEWS_LABEL}}</a></li>
+        <li aria-current="page">{{ARTICLE_TITLE}}</li>
+      </ol>
+    </nav>
+
+    <article>
+      <header class="article-header">
+        <span class="article-category">{{ARTICLE_CATEGORY}}</span>
+        <h1>{{ARTICLE_TITLE}}</h1>
+        <p class="article-subtitle">{{ARTICLE_SUBTITLE}}</p>
+        <div class="article-dates">
+          <span><strong>{{PUBLISHED_LABEL}}</strong> <time datetime="{{DATE_PUBLISHED_ISO}}">{{DATE_PUBLISHED_DISPLAY}}</time></span>
+          <!-- OPTIONAL: Remove the modification date when the article has not been substantially updated. -->
+          <span><strong>{{UPDATED_LABEL}}</strong> <time datetime="{{DATE_MODIFIED_ISO}}">{{DATE_MODIFIED_DISPLAY}}</time></span>
+          <!-- OPTIONAL EVENT/RELEASE DATE: This is not the publication date. Remove if not applicable. -->
+          <span class="article-event-date"><strong>{{EVENT_DATE_LABEL}}</strong> <time datetime="{{EVENT_DATE_ISO}}">{{EVENT_DATE_DISPLAY}}</time></span>
+        </div>
+      </header>
+
+      <!-- OPTIONAL COVER IMAGE. When publishing, replace src with /assets/news/your-cover.webp and provide real dimensions/alt text. -->
+      <figure class="article-cover">
+        <img src="https://example.invalid/{{COVER_IMAGE_URL}}" alt="{{COVER_IMAGE_ALT}}" width="{{COVER_IMAGE_WIDTH}}" height="{{COVER_IMAGE_HEIGHT}}" fetchpriority="high">
+        <figcaption>{{COVER_IMAGE_CAPTION}}</figcaption>
+      </figure>
+
+      <div class="article-layout">
+        <div class="article-content">
+          <p>{{ARTICLE_OPENING_PARAGRAPH}}</p>
+          <!-- Add semantic headings, paragraphs, lists, quotes, images, captions, inline links and callouts as required. -->
+          <h2>{{SECTION_HEADING}}</h2>
+          <p>{{ARTICLE_PARAGRAPH}}</p>
+          <blockquote>{{ARTICLE_QUOTE}}</blockquote>
+          <div class="article-callout"><p>{{HIGHLIGHTED_INFORMATION}}</p></div>
+
+          <!-- OPTIONAL ADDITIONAL IMAGE: Duplicate as needed; replace src with a real /assets/news/ path. -->
+          <figure class="article-figure">
+            <img src="https://example.invalid/{{ADDITIONAL_IMAGE_URL}}" alt="{{ADDITIONAL_IMAGE_ALT}}" width="{{ADDITIONAL_IMAGE_WIDTH}}" height="{{ADDITIONAL_IMAGE_HEIGHT}}" loading="lazy" decoding="async">
+            <figcaption>{{ADDITIONAL_IMAGE_CAPTION}}</figcaption>
+          </figure>
+
+          <!-- OPTIONAL EMBED: Use a real official embed URL, title it, lazy-load it and never autoplay. -->
+          <div class="article-embed">
+            <iframe src="https://example.invalid/{{OFFICIAL_EMBED_URL}}" title="{{EMBED_TITLE}}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <aside class="article-aside" aria-label="{{ARTICLE_TOOLS_LABEL}}">
+          <section class="article-share" aria-labelledby="share-heading">
+            <h2 id="share-heading">{{SHARE_LABEL}}</h2>
+            <div class="article-share-links">
+              <a href="https://www.facebook.com/sharer/sharer.php" data-share="facebook">Facebook</a>
+              <a href="https://vk.com/share.php" data-share="vk">VK</a>
+              <a href="https://t.me/share/url" data-share="telegram">Telegram</a>
+              <a href="https://api.whatsapp.com/send" data-share="whatsapp">WhatsApp</a>
+              <a href="https://twitter.com/intent/tweet" data-share="x">X</a>
+              <button type="button" data-share-native>{{NATIVE_SHARE_LABEL}}</button>
+              <button type="button" data-copy-link>{{COPY_LINK_LABEL}}</button>
+            </div>
+            <p class="article-share-status" data-share-status role="status" aria-live="polite"></p>
+          </section>
+
+          <!-- OPTIONAL RELATED ARTICLES: Replace with real article URLs or remove the section. -->
+          <section class="article-related" aria-labelledby="related-heading">
+            <h2 id="related-heading">{{RELATED_ARTICLES_LABEL}}</h2>
+            <ul><li><a href="https://example.invalid/{{RELATED_ARTICLE_PATH}}">{{RELATED_ARTICLE_TITLE}}</a></li></ul>
+          </section>
+
+          <!-- OPTIONAL PREVIOUS/NEXT LINKS: Use only real published URLs; remove unavailable links. -->
+          <nav class="article-pagination" aria-label="{{ARTICLE_PAGINATION_LABEL}}">
+            <h2>{{MORE_STORIES_LABEL}}</h2>
+            <a href="https://example.invalid/{{PREVIOUS_ARTICLE_PATH}}"><span>{{PREVIOUS_ARTICLE_LABEL}}</span>{{PREVIOUS_ARTICLE_TITLE}}</a>
+            <a href="https://example.invalid/{{NEXT_ARTICLE_PATH}}"><span>{{NEXT_ARTICLE_LABEL}}</span>{{NEXT_ARTICLE_TITLE}}</a>
+          </nav>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer id="follow">
+    <div class="shell footer-inner">
+      <div class="footer-copy">
+        <span>© <span id="year">2026</span> Glitch Kitty. All rights reserved.</span>
+      <span>Independent sound. Unfiltered signal.</span>
+      </div>
+      <div class="footer-follow" aria-label="Official platforms">
+        <div class="footer-follow-group" aria-label="Social platforms">
+          <span class="footer-follow-label">SOCIAL</span>
+          <div class="footer-socials">
+          <a href="https://www.youtube.com/@GlitchKittyNeon" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><img src="/assets/icons/youtube.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a href="https://www.instagram.com/glitch_kitty_neon/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><img src="/assets/icons/instagram.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a href="https://www.facebook.com/glitch.kitty.neon/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><img src="/assets/icons/facebook.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a href="https://vk.ru/glitch_kitty_neon" target="_blank" rel="noopener noreferrer" aria-label="VK" title="VK"><img src="/assets/icons/vk.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          </div>
+        </div>
+        <div class="footer-follow-group" aria-label="Music platforms">
+          <span class="footer-follow-label">MUSIC</span>
+          <div class="footer-socials">
+          <a href="https://soundcloud.com/glitch-kitty-neon" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud"><img src="/assets/icons/soundcloud.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a class="footer-soundclick-icon" href="https://www.soundclick.com/GlitchKitty" target="_blank" rel="noopener noreferrer" aria-label="SoundClick" title="SoundClick"><img src="https://static.soundclick.com/images/icons/favIcon.png?v=2022" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a href="https://open.spotify.com/artist/3Uxngqd4y2qWxHNVhdAXjY" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify"><img src="/assets/icons/spotify.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a href="https://link.deezer.com/s/34YfjFsXUhaelXhJNNJAO" target="_blank" rel="noopener noreferrer" aria-label="Deezer" title="Deezer"><img src="/assets/icons/deezer.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a href="https://music.indiefy.net/artist/glitch-kitty" target="_blank" rel="noopener noreferrer" aria-label="Indiefy" title="Indiefy"><img src="https://indiefy.net/favicon.ico" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a href="https://genius.com/artists/Glitch-kitty" target="_blank" rel="noopener noreferrer" aria-label="Genius" title="Genius"><img src="/assets/icons/genius.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a href="https://musicbrainz.org/artist/44ab9257-fbdc-4b95-a648-80dde99e5fc6" target="_blank" rel="noopener noreferrer" aria-label="MusicBrainz" title="MusicBrainz"><img src="/assets/icons/musicbrainz.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/news-share.js" defer></script>
+</body>
+</html>
