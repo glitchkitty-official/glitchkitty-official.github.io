@@ -107,6 +107,7 @@
       :"";
   }
 
+  form.addEventListener("submit",event=>event.preventDefault());
   form.addEventListener("input",applyFilters);
   form.addEventListener("change",applyFilters);
   if(clear){
