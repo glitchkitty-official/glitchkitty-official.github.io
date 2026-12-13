@@ -56,3 +56,17 @@ html[lang="ru"] .article-header h1{font-size:calc(clamp(2.8rem,7vw,6rem)*.8)}
 html[lang="ru"] .article-content h2{font-size:calc(clamp(1.8rem,3.5vw,2.6rem)*.8)}
 html[lang="ru"] .article-content h3{font-size:calc(clamp(1.4rem,2.8vw,1.9rem)*.8)}
 html[lang="ru"] .article-aside h2,html[lang="ru"] .article-related h2,html[lang="ru"] .article-pagination h2{font-size:1.08rem}
+
+/* First MATRIX ON CHILLA announcement: preserve the square album cover and a distinct 16:9 visualizer placeholder. */
+.article-cover--square{width:min(100%,680px);margin-left:auto;margin-right:auto}
+.article-cover--square img{aspect-ratio:1/1;object-fit:contain;background:#08080d}
+.article-visualizer-placeholder{width:min(100%,1040px);margin:0 auto clamp(38px,6vw,68px);border:1px solid var(--line);background:#090910}
+.article-visualizer-placeholder__screen{position:relative;display:flex;aspect-ratio:16/9;min-height:150px;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,rgba(255,0,127,.16),transparent 38%),radial-gradient(ellipse at 50% 50%,rgba(0,240,255,.12),transparent 65%),linear-gradient(135deg,#10101a,#050509)}
+.article-visualizer-placeholder__screen::before,.article-visualizer-placeholder__screen::after{position:absolute;inset:0;content:"";pointer-events:none}
+.article-visualizer-placeholder__screen::before{background:repeating-linear-gradient(0deg,transparent 0 4px,rgba(255,255,255,.025) 5px 6px)}
+.article-visualizer-placeholder__screen::after{border:1px solid rgba(0,240,255,.14);inset:12px}
+.article-visualizer-placeholder__screen strong{z-index:1;color:var(--cyan);font:800 clamp(.8rem,2vw,1.05rem)/1 "Barlow Condensed",sans-serif;letter-spacing:.2em}
+.article-visualizer-placeholder__screen>span:last-child{z-index:1;color:var(--muted);font-size:.68rem;font-weight:700;letter-spacing:.16em}
+.article-visualizer-placeholder__pulse{z-index:1;width:34px;height:34px;border:1px solid var(--pink);border-radius:50%;box-shadow:0 0 24px rgba(255,0,127,.28),inset 0 0 18px rgba(0,240,255,.12)}
+.article-visualizer-placeholder figcaption{padding:10px 14px;color:var(--muted);font-size:.78rem}
+html[lang="ru"] .article-visualizer-placeholder__screen strong{font-size:calc(clamp(.8rem,2vw,1.05rem)*.9)}
