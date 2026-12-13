@@ -8,7 +8,9 @@
   - Use datePublished for the original article publication date; update dateModified only after a substantial edit.
   - Event/release dates are separate and must never replace either article date.
   - Change robots to index,follow only after the article is complete and approved for publication.
-  - Add the real article URL to sitemap.xml only in the later SEO rollout stage.
+  - Register both language pages in news/articles.json. The pipeline generates RSS, sitemap entries and NewsArticle JSON-LD; never edit generated output manually.
+  - Add reciprocal en/ru/x-default hreflang links, Open Graph and Twitter metadata for the real page.
+  - Keep the original publication date stable; dateModified is optional and only changes after a substantial editorial update.
   - Use images stored under /assets/news/ and provide meaningful alt text, dimensions and captions.
 -->
 <html lang="{{LANG_CODE}}">
@@ -39,33 +41,18 @@
   <link rel="stylesheet" href="/album.css">
   <link rel="stylesheet" href="/language.css">
   <link rel="stylesheet" href="/assets/css/news-article.css">
-  <!-- Replace schema values. datePublished and dateModified refer to the article itself, not a release/event. -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "NewsArticle",
-    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://example.invalid/{{CANONICAL_ARTICLE_PATH}}"},
-    "headline": "{{ARTICLE_TITLE}}",
-    "description": "{{META_DESCRIPTION}}",
-    "image": ["https://example.invalid/{{OG_IMAGE_ABSOLUTE_PATH}}"],
-    "datePublished": "{{DATE_PUBLISHED_ISO}}",
-    "dateModified": "{{DATE_MODIFIED_ISO}}",
-    "inLanguage": "{{LANG_CODE}}",
-    "author": {"@type": "Organization", "name": "{{AUTHOR_NAME}}"},
-    "publisher": {"@type": "Organization", "name": "{{PUBLISHER_NAME}}"}
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "{{HOME_LABEL}}", "item": "https://example.invalid/{{HOME_PATH}}"},
-      {"@type": "ListItem", "position": 2, "name": "{{NEWS_LABEL}}", "item": "https://example.invalid/{{NEWS_PATH}}"},
-      {"@type": "ListItem", "position": 3, "name": "{{ARTICLE_TITLE}}", "item": "https://example.invalid/{{CANONICAL_ARTICLE_PATH}}"}
-    ]
-  }
-  </script>
+  <!--
+    NEWS:GENERATED-JSONLD markers are maintained by news/scripts/build_news.py.
+    Do not write or edit NewsArticle JSON-LD here. Once a copied article is registered
+    as published, the pipeline inserts one complete NewsArticle block inside these markers.
+    Required page metadata: unique title/description, self-canonical, reciprocal en/ru/x-default
+    hreflang, Open Graph title/description/url/absolute HTTPS image, Twitter card/title/description/image.
+    datePublished is the article's actual first-publication date. dateModified is optional and
+    only used after a substantial editorial change. eventDate is optional and remains separate.
+  -->
+  <!-- NEWS:GENERATED-JSONLD:START -->
+  <!-- Generated NewsArticle JSON-LD is inserted here by the publication pipeline. -->
+  <!-- NEWS:GENERATED-JSONLD:END -->
 </head>
 <body class="news-article-page">
   <a class="skip" href="#article-main">{{SKIP_TO_CONTENT_LABEL}}</a>

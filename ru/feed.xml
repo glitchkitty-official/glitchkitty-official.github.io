@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Новости и события Glitch Kitty</title>
+    <link>https://glitchkitty-official.github.io/ru/</link>
+    <description>Официальные новости, объявления и музыкальные обновления Glitch Kitty.</description>
+    <language>ru</language>
+    <atom:link href="https://glitchkitty-official.github.io/ru/feed.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>

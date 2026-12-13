@@ -1,0 +1,104 @@
+name: News publication pipeline
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "news/**"
+      - "news.html"
+      - "ru/news.html"
+      - "ru/news/**/*.html"
+      - "templates/news-article-template.html"
+      - "feed.xml"
+      - "ru/feed.xml"
+      - "sitemap.xml"
+      - ".github/workflows/news-pipeline.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "news/**"
+      - "news.html"
+      - "ru/news.html"
+      - "ru/news/**/*.html"
+      - "templates/news-article-template.html"
+      - "feed.xml"
+      - "ru/feed.xml"
+      - "sitemap.xml"
+      - ".github/workflows/news-pipeline.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-validate:
+    name: Generate and validate News infrastructure
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate registry JSON syntax
+        run: python -m json.tool news/articles.json > /dev/null
+
+      - name: Generate RSS, sitemap and JSON-LD
+        run: python news/scripts/build_news.py
+
+      - name: Test generation in an isolated temporary workspace
+        run: python news/scripts/test_news_pipeline.py
+
+      - name: Validate published articles
+        run: python news/scripts/validate_articles.py
+
+      - name: Validate generated XML and feed/sitemap integrity
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          base = "https://glitchkitty-official.github.io"
+          for name in ("feed.xml", "ru/feed.xml", "sitemap.xml"):
+              root = ET.parse(name).getroot()
+              print(f"[PASS] XML: {name}")
+              if name.endswith("feed.xml"):
+                  assert root.tag == "rss" and root.attrib.get("version") == "2.0", name
+                  channel = root.find("channel")
+                  atom = "{http://www.w3.org/2005/Atom}link"
+                  assert any(link.attrib.get("rel") == "self" and link.attrib.get("href") == base + ("/ru/feed.xml" if name.startswith("ru/") else "/feed.xml") for link in channel.findall(atom)), name
+                  assert channel is not None and channel.findtext("language"), name
+                  items = channel.findall("item")
+                  links = [item.findtext("link") for item in items]
+                  guids = [item.findtext("guid") for item in items]
+                  assert len(links) == len(set(links)), f"duplicate RSS links: {name}"
+                  assert len(guids) == len(set(guids)), f"duplicate RSS GUIDs: {name}"
+                  assert all(link and link.startswith(base + "/") for link in links), name
+              else:
+                  ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+                  locs = [node.text for node in root.findall("sm:url/sm:loc", ns)]
+                  assert len(locs) == len(set(locs)), "duplicate sitemap URLs"
+                  assert all(url and url.startswith(base + "/") for url in locs)
+                  assert base + "/news.html" not in locs and base + "/ru/news.html" not in locs
+                  assert not any("/feed.xml" in url for url in locs)
+          print("[PASS] XML namespaces, duplicate URLs/GUIDs and indexability exclusions")
+          PY
+
+      - name: Commit generated files on main when changed
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if [ -n "$(git status --porcelain -- feed.xml ru/feed.xml sitemap.xml news ru/news)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add feed.xml ru/feed.xml sitemap.xml news ru/news
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(news): update generated feeds and sitemap"
+              git push
+            fi
+          else
+            echo "Generated files are already up to date."
+          fi
