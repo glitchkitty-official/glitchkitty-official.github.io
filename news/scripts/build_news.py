@@ -281,8 +281,6 @@ def build_sitemap(articles):
         if url in seen:
             fail(f"Duplicate static sitemap URL: {url}")
         seen.add(url)
-        if url in {BASE + "/news.html", BASE + "/ru/news.html"}:
-            continue
         node = ET.SubElement(root, "{" + NS["sm"] + "}url")
         ET.SubElement(node, "{" + NS["sm"] + "}loc").text = url
     for a in articles:

@@ -250,16 +250,20 @@ def main():
     archive_errors = []
     for archive, feed in (("news.html", "/feed.xml"), ("ru/news.html", "/ru/feed.xml")):
         content = (ROOT / archive).read_text(encoding="utf-8")
-        if 'content="noindex,follow"' not in content:
-            archive_errors.append(f"{archive}: expected noindex,follow")
+        if 'content="index,follow"' not in content or 'content="noindex' in content:
+            archive_errors.append(f"{archive}: archive must be indexable with index,follow")
         if feed not in content or 'application/rss+xml' not in content:
             archive_errors.append(f"{archive}: RSS discovery link missing")
+    sitemap_content = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    for archive_url in (BASE + "/news.html", BASE + "/ru/news.html"):
+        if archive_url not in sitemap_content:
+            archive_errors.append(f"{archive_url}: indexable archive missing from sitemap.xml")
     template = (ROOT / "templates/news-article-template.html").read_text(encoding="utf-8")
     if 'content="noindex,nofollow"' not in template:
         archive_errors.append("article template must remain noindex,nofollow")
     if "NEWS:GENERATED-JSONLD:START" not in template or "NEWS:GENERATED-JSONLD:END" not in template:
         archive_errors.append("article template generated JSON-LD markers missing")
-    report(not archive_errors, "Archive/template indexation and RSS discovery", "; ".join(archive_errors))
+    report(not archive_errors, "Archive indexation, sitemap, template exclusion and RSS discovery", "; ".join(archive_errors))
     ids, urls = set(), set()
     today = date.today()
     for article in data["articles"]:

@@ -60,7 +60,7 @@ class NewsPipelineTests(unittest.TestCase):
         archived = article("archived", "archived-story", "2026-11-01")
         self.articles = [published, draft, archived]
         BUILD.REGISTRY.write_text(json.dumps({"articles": self.articles}), encoding="utf-8")
-        BUILD.STATIC_SITEMAP.write_text(json.dumps({"urls": [BUILD.BASE + "/", BUILD.BASE + "/hidden.html"]}), encoding="utf-8")
+        BUILD.STATIC_SITEMAP.write_text(json.dumps({"urls": [BUILD.BASE + "/", BUILD.BASE + "/hidden.html", BUILD.BASE + "/news.html", BUILD.BASE + "/ru/news.html"]}), encoding="utf-8")
         (self.root / "index.html").write_text(
             '<!doctype html><html><head></head><body><img src="/assets/home-cover.webp" alt="Glitch Kitty homepage visual"><img src="/assets/icons/youtube.svg" alt="YouTube"></body></html>',
             encoding="utf-8"
@@ -107,6 +107,8 @@ class NewsPipelineTests(unittest.TestCase):
         self.assertIn(BUILD.BASE + "/", locs)
         self.assertIn(BUILD.BASE + "/news/test-story.html", locs)
         self.assertIn(BUILD.BASE + "/ru/news/test-story.html", locs)
+        self.assertIn(BUILD.BASE + "/news.html", locs)
+        self.assertIn(BUILD.BASE + "/ru/news.html", locs)
         self.assertFalse(any("draft-story" in url or "archived-story" in url for url in locs))
         image_ns = {"image": BUILD.NS["image"]}
         for node in root.findall("sm:url", ns):

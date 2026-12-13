@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 SITE_URL = "https://glitchkitty-official.github.io/"
 SITEMAP_URL = SITE_URL + "sitemap.xml"
-REQUIRED_FILES = ("index.html", "music.html", "matritsa-na-chile.html", "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider.html", "night-rider-coming.html", "language.css", "ru/index.html", "ru/music.html", "ru/matritsa-na-chile.html", "ru/polunochnyy-drift.html", "ru/matrix-on-chill.html", "ru/night-rider.html", "ru/night-rider-coming.html", "project-history.html", "ru/project-history.html", "album.css", "favicon.png", "robots.txt", "sitemap.xml")
+REQUIRED_FILES = ("index.html", "news.html", "music.html", "matritsa-na-chile.html", "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider.html", "night-rider-coming.html", "language.css", "ru/index.html", "ru/music.html", "ru/matritsa-na-chile.html", "ru/polunochnyy-drift.html", "ru/matrix-on-chill.html", "ru/night-rider.html", "ru/night-rider-coming.html", "project-history.html", "ru/project-history.html", "album.css", "favicon.png", "robots.txt", "sitemap.xml")
 ERRORS = []
 CHECKS = []
 
@@ -230,12 +230,14 @@ def check_sitemap():
     expected_urls = {
         "https://glitchkitty-official.github.io/",
         "https://glitchkitty-official.github.io/music.html",
+        "https://glitchkitty-official.github.io/news.html",
         "https://glitchkitty-official.github.io/matritsa-na-chile.html",
         "https://glitchkitty-official.github.io/polunochnyy-drift.html",
         "https://glitchkitty-official.github.io/matrix-on-chill.html",
         "https://glitchkitty-official.github.io/night-rider-coming.html",
         "https://glitchkitty-official.github.io/ru/",
         "https://glitchkitty-official.github.io/ru/music.html",
+        "https://glitchkitty-official.github.io/ru/news.html",
         "https://glitchkitty-official.github.io/ru/matritsa-na-chile.html",
         "https://glitchkitty-official.github.io/ru/polunochnyy-drift.html",
         "https://glitchkitty-official.github.io/ru/matrix-on-chill.html",
@@ -349,7 +351,7 @@ def check_ru_placeholders():
 
     public_ru_pages = {
         "index.html", "music.html", "matritsa-na-chile.html",
-        "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider-coming.html",
+        "polunochnyy-drift.html", "matrix-on-chill.html", "night-rider-coming.html", "news.html",
         "project-history.html"
     }
     for path in ru_pages:
