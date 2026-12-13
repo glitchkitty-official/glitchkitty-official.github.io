@@ -60,7 +60,7 @@
 @media(prefers-reduced-motion:reduce){.news-card,.news-card__media img{transition:none}}
 html[lang="ru"] .news-archive h1{font-size:calc(clamp(3.1rem,8vw,6.8rem)*.8)}
 html[lang="ru"] .news-archive h2{font-size:calc(clamp(2.25rem,5vw,3.8rem)*.8)}
-html[lang="ru"] .news-card h3{font-size:1.52rem}
+
 
 /* Existing News footer markup, preserved from the current bilingual pages. */
 .footer-copy{display:grid;gap:7px}
@@ -76,3 +76,7 @@ html[lang="ru"] .news-card h3{font-size:1.52rem}
 
 .skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--cyan);color:#050509;padding:10px 14px}
 .skip:focus{left:12px}
+
+/* Preserve the site's established 80% Cyrillic heading scale. */
+html[lang="ru"] .news-featured h3{font-size:calc(clamp(2.2rem,4.6vw,3.8rem)*.8)}
+html[lang="ru"] .news-card h3{font-size:calc(clamp(1.45rem,2.4vw,1.9rem)*.8)}
