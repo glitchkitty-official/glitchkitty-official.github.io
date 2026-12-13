@@ -135,17 +135,36 @@ def validate_page(article, lang, errors):
         errors.append(f"{label}: exactly one self-referencing canonical required")
     if not parser.title.strip():
         errors.append(f"{label}: title element is empty")
+    elif item["title"].casefold() not in parser.title.casefold():
+        errors.append(f"{label}: title element does not contain the registered title")
     if not one(parser.metas, "description"):
         errors.append(f"{label}: meta description missing or duplicated")
+    elif one(parser.metas, "description") != item["description"]:
+        errors.append(f"{label}: meta description does not match the registry")
     for key in ("og:title", "og:description", "og:url", "og:image", "twitter:card", "twitter:title",
                 "twitter:description", "twitter:image"):
         if not one(parser.metas, key):
             errors.append(f"{label}: {key} missing or duplicated")
     if one(parser.metas, "og:url") != canonical:
         errors.append(f"{label}: og:url must match canonical")
+    if one(parser.metas, "og:title") != item["title"]:
+        errors.append(f"{label}: og:title does not match the registry")
+    if one(parser.metas, "og:description") != item["description"]:
+        errors.append(f"{label}: og:description does not match the registry")
+    if one(parser.metas, "twitter:title") != item["title"]:
+        errors.append(f"{label}: twitter:title does not match the registry")
+    if one(parser.metas, "twitter:description") != item["description"]:
+        errors.append(f"{label}: twitter:description does not match the registry")
     og_image = one(parser.metas, "og:image")
     if not og_image or not og_image.startswith("https://"):
         errors.append(f"{label}: og:image must be an absolute HTTPS URL")
+    if not one(parser.metas, "twitter:image") or not one(parser.metas, "twitter:image").startswith("https://"):
+        errors.append(f"{label}: twitter:image must be an absolute HTTPS URL")
+    expected_image = BASE + item["image"]
+    if og_image != expected_image or one(parser.metas, "twitter:image") != expected_image:
+        errors.append(f"{label}: social image URLs must match the registry cover image")
+    if not (ROOT / item["image"].lstrip("/")).is_file():
+        errors.append(f"{label}: registry cover image does not exist: {item['image']}")
     if not one(parser.metas, "twitter:card"):
         errors.append(f"{label}: Twitter card metadata missing")
     robots = " ".join(parser.metas.get("robots", [])).lower()
