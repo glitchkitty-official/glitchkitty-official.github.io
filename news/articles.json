@@ -1,6 +1,37 @@
 {
   "articles": [
     {
+      "id": "matrix-on-chill-international-album-sampler",
+      "status": "published",
+      "category": "albums-releases",
+      "datePublished": "2026-10-06",
+      "dateModified": "2026-12-14",
+      "eventDate": null,
+      "featured": false,
+      "en": {
+        "url": "/news/matrix-on-chill-international-album-sampler.html",
+        "title": "MATRIX ON CHILL (International Edition): Official Album Sampler Released",
+        "seoTitle": "MATRIX ON CHILL (International Edition): Official Album Sampler Released | Glitch Kitty News",
+        "socialTitle": "MATRIX ON CHILL (International Edition) — Official Album Sampler",
+        "socialDescription": "Glitch Kitty presents the official MATRIX ON CHILL (International Edition) album sampler, featuring short excerpts from seven selected tracks. This is a promotional preview, not the complete album.",
+        "description": "Glitch Kitty presents the official MATRIX ON CHILL (International Edition) album sampler, featuring short excerpts from seven selected tracks. This is a promotional preview, not the complete album.",
+        "image": "/assets/news/matrix-on-chilla-cover-en.webp",
+        "imageAlt": "Official artwork for MATRIX ON CHILL (International Edition) by Glitch Kitty",
+        "articleImage": "/assets/news/matrix-on-chilla-cover-en.webp"
+      },
+      "ru": {
+        "url": "/ru/news/matrix-on-chill-international-album-sampler.html",
+        "title": "MATRIX ON CHILL (International Edition): представлен официальный альбомный семплер",
+        "seoTitle": "MATRIX ON CHILL (International Edition): представлен официальный альбомный семплер | Новости Glitch Kitty",
+        "socialTitle": "MATRIX ON CHILL (International Edition) — официальный альбомный семплер",
+        "socialDescription": "Glitch Kitty представляет официальный семплер MATRIX ON CHILL (International Edition): семь коротких фрагментов композиций англоязычного альбома. Это промо-превью, а не полный альбом.",
+        "description": "Glitch Kitty представляет официальный семплер MATRIX ON CHILL (International Edition): семь коротких фрагментов композиций англоязычного альбома. Это промо-превью, а не полный альбом.",
+        "image": "/assets/news/matrix-on-chilla-cover-en.webp",
+        "imageAlt": "Официальный визуал англоязычного альбома Glitch Kitty MATRIX ON CHILL (International Edition)",
+        "articleImage": "/assets/news/matrix-on-chilla-cover-en.webp"
+      }
+    },
+    {
       "id": "midnight-drift-release-complete",
       "status": "published",
       "category": "albums-releases",
