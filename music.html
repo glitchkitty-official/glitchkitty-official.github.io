@@ -369,37 +369,54 @@
       }
     }
 
-    /* Compact action capsules on the Music catalog only. */
+    /* Full-width, extra-compact action capsules on the Music catalog only. */
     #main .action-links {
+      width: 100%;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-      margin-top: 18px;
+      align-items: stretch;
+      gap: 6px;
+      margin-top: 14px;
     }
     #main .action-link {
-      min-height: 42px;
-      gap: 9px;
-      padding: 6px 10px 6px 7px;
+      width: 100%;
+      min-height: 34px;
+      justify-content: flex-start;
+      gap: 7px;
+      padding: 4px 8px 4px 6px;
+      border-radius: 999px;
     }
     #main .action-link__icon {
-      flex-basis: 27px;
-      width: 27px;
-      height: 27px;
-      font-size: .66rem;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      font-size: .58rem;
     }
     #main .action-link__label {
-      font-size: .66rem;
-      letter-spacing: .06em;
+      font-size: .58rem;
+      letter-spacing: .045em;
+      line-height: 1.1;
     }
     #main .action-link__arrow {
-      width: 20px;
-      height: 20px;
-      font-size: .78rem;
+      flex: 0 0 16px;
+      width: 16px;
+      height: 16px;
+      margin-left: auto;
+      font-size: .66rem;
     }
     @media (max-width: 760px) {
-      #main .action-links { gap: 7px; margin-top: 16px; }
-      #main .action-link { min-height: 40px; padding-right: 9px; }
-      #main .action-link__label { font-size: .63rem; }
+      #main .action-links { gap: 5px; margin-top: 12px; }
+      #main .action-link { min-height: 32px; padding: 3px 7px 3px 5px; }
+      #main .action-link__icon {
+        flex-basis: 21px;
+        width: 21px;
+        height: 21px;
+      }
+      #main .action-link__label { font-size: .56rem; }
+      #main .action-link__arrow {
+        flex-basis: 15px;
+        width: 15px;
+        height: 15px;
+      }
     }
   </style>
   <link rel="stylesheet" href="language.css">
