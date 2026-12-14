@@ -717,13 +717,20 @@
 
         let expanded = false;
         let hasToggle = false;
+        let expansionFrame = 0;
 
         function setExpanded(nextState) {
           if (!hasToggle) return;
+          window.cancelAnimationFrame(expansionFrame);
           expanded = nextState;
           if (expanded) {
+            const currentHeight = description.getBoundingClientRect().height;
+            description.style.maxHeight = `${currentHeight}px`;
             description.classList.remove("is-collapsed");
-            description.style.maxHeight = `${description.scrollHeight}px`;
+            expansionFrame = window.requestAnimationFrame(() => {
+              if (!expanded) return;
+              description.style.maxHeight = `${description.scrollHeight}px`;
+            });
           } else {
             description.classList.add("is-collapsed");
             description.style.maxHeight = "";
