@@ -1,6 +1,37 @@
 {
   "articles": [
     {
+      "id": "midnight-drift-release-complete",
+      "status": "published",
+      "category": "albums-releases",
+      "datePublished": "2026-10-04",
+      "dateModified": null,
+      "eventDate": "2026-10-04",
+      "featured": false,
+      "en": {
+        "url": "/news/midnight-drift-release-complete.html",
+        "title": "MIDNIGHT DRIFT: Glitch Kitty Completes the Gradual Album Release",
+        "seoTitle": "MIDNIGHT DRIFT: Glitch Kitty Completes the Gradual Album Release",
+        "socialTitle": "MIDNIGHT DRIFT — The Complete 16-Track Journey",
+        "socialDescription": "The gradual release is complete. All 16 tracks of Glitch Kitty's Russian-language album «Полуночный дрифт» are now available in the official YouTube playlist.",
+        "description": "Glitch Kitty completes the gradual release of the 16-track Russian-language album Полуночный дрифт on October 4, 2026. Explore the full tracklist and official YouTube playlist.",
+        "image": "/assets/news/polunochnyj-drift-album-cover.webp",
+        "imageAlt": "Official square album cover for Glitch Kitty's Russian-language album «Полуночный дрифт»",
+        "articleImage": "/assets/news/polunochnyj-drift-visualizer-preview.webp"
+      },
+      "ru": {
+        "url": "/ru/news/midnight-drift-release-complete.html",
+        "title": "«Полуночный дрифт»: Glitch Kitty завершила поэтапный выпуск альбома",
+        "seoTitle": "«Полуночный дрифт»: Glitch Kitty завершила поэтапный выпуск альбома",
+        "socialTitle": "«Полуночный дрифт» — все 16 треков уже доступны",
+        "socialDescription": "Поэтапный выпуск завершён. Все 16 композиций альбома Glitch Kitty «Полуночный дрифт» теперь доступны в официальном плейлисте YouTube.",
+        "description": "4 октября 2026 года Glitch Kitty завершила поэтапный выпуск альбома «Полуночный дрифт». Все 16 треков доступны в официальном плейлисте YouTube.",
+        "image": "/assets/news/polunochnyj-drift-album-cover.webp",
+        "imageAlt": "Официальная квадратная обложка альбома Glitch Kitty «Полуночный дрифт»",
+        "articleImage": "/assets/news/polunochnyj-drift-visualizer-preview.webp"
+      }
+    },
+    {
       "id": "midnight-drift-release-begins",
       "status": "published",
       "category": "albums-releases",
