@@ -103,6 +103,12 @@ def load_registry():
             seen_urls.add(path)
             if not item["image"].startswith("/") or item["image"].startswith("//"):
                 fail(f"{aid}/{lang}: image must be a site-root-relative path")
+            if "articleImage" in item and (
+                not isinstance(item["articleImage"], str)
+                or not item["articleImage"].startswith("/")
+                or item["articleImage"].startswith("//")
+            ):
+                fail(f"{aid}/{lang}: articleImage must be a site-root-relative path")
     return data["articles"]
 
 
@@ -120,7 +126,7 @@ def jsonld_for(article, lang):
         "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
         "headline": item["title"],
         "description": item["description"],
-        "image": [absolute(item["image"])],
+        "image": [absolute(item.get("articleImage", item["image"]))],
         "datePublished": article["datePublished"],
         "inLanguage": lang,
         "author": {"@type": "Organization", "name": "Glitch Kitty"},
