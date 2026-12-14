@@ -80,3 +80,9 @@
 .news-rss-link::before{content:"";display:inline-block;width:13px;height:13px;border:2px solid currentColor;border-radius:50%;mask:linear-gradient(#000 0 0) center/100% 100%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 .news-rss-link:hover{border-color:var(--pink);color:#fff;background:rgba(255,0,127,.08)}
 .news-rss-link:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+/* News archive headings: slightly more compact than the site-wide heading scale. */
+.news-archive h1,
+.news-archive h2 {
+  zoom: 0.58;
+}
