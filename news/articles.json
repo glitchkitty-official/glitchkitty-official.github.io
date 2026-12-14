@@ -1,6 +1,37 @@
 {
   "articles": [
     {
+      "id": "midnight-drift-release-begins",
+      "status": "published",
+      "category": "albums-releases",
+      "datePublished": "2026-12-14",
+      "dateModified": null,
+      "eventDate": "2026-09-04",
+      "featured": false,
+      "en": {
+        "url": "/news/midnight-drift-release-begins.html",
+        "title": "MIDNIGHT DRIFT: Glitch Kitty Begins the Gradual Release of Its Second Album",
+        "seoTitle": "MIDNIGHT DRIFT: Glitch Kitty Begins the Gradual Release of Its Second Album",
+        "socialTitle": "MIDNIGHT DRIFT — The Gradual Album Release Begins",
+        "socialDescription": "The night drive begins. Glitch Kitty starts the gradual YouTube release of MIDNIGHT DRIFT, a 16-track journey through Phonk, Rage, Breakbeat and dark electronic energy.",
+        "description": "Glitch Kitty begins the gradual YouTube release of MIDNIGHT DRIFT, a 16-track conceptual album blending Phonk, Rage, Breakbeat, Cyberpunk Phonk and Electronic Rock.",
+        "image": "/assets/news/midnight-drift-release-campaign.webp",
+        "imageAlt": "Official 16:9 release campaign artwork for Glitch Kitty's MIDNIGHT DRIFT album",
+        "articleImage": "/assets/news/midnight-drift-release-campaign.webp"
+      },
+      "ru": {
+        "url": "/ru/news/midnight-drift-release-begins.html",
+        "title": "«Полуночный дрифт»: Glitch Kitty начинает поэтапный выпуск второго альбома",
+        "seoTitle": "«Полуночный дрифт»: Glitch Kitty начинает поэтапный выпуск второго альбома",
+        "socialTitle": "«Полуночный дрифт» — начало релизной кампании Glitch Kitty",
+        "socialDescription": "Ночная трасса открыта. Glitch Kitty начинает поэтапный выпуск 16 треков альбома «Полуночный дрифт» — мрачный Phonk, Rage, Breakbeat и энергия ночного движения.",
+        "description": "4 сентября 2026 года Glitch Kitty начала поэтапную публикацию альбома «Полуночный дрифт» на YouTube. 16 треков на стыке Phonk, Rage, Breakbeat и Electronic Rock.",
+        "image": "/assets/news/midnight-drift-release-campaign.webp",
+        "imageAlt": "Официальный широкоформатный визуал релизной кампании альбома Glitch Kitty «Полуночный дрифт»",
+        "articleImage": "/assets/news/midnight-drift-release-campaign.webp"
+      }
+    },
+    {
       "id": "class-overridden",
       "status": "published",
       "category": "albums-releases",
