@@ -4,7 +4,7 @@
       "id": "class-overridden",
       "status": "published",
       "category": "albums-releases",
-      "datePublished": "2026-08-26",
+      "datePublished": "2026-08-28",
       "dateModified": null,
       "eventDate": null,
       "featured": false,
@@ -17,7 +17,8 @@
         "description": "Glitch Kitty unleashes Class Overridden, an aggressive breakbeat and hyperpop punk Back-to-School anthem and a sound concept teaser for the upcoming 2027 album STREET RATS.",
         "image": "/assets/news/singles.webp",
         "imageAlt": "Glitch Kitty Singles & Thematic Releases category artwork",
-        "articleImage": "/assets/news/class-overridden.webp"
+        "articleImage": "/assets/news/class-overridden.webp",
+        "datePublished": "2026-08-28"
       },
       "ru": {
         "url": "/ru/news/class-overridden.html",
@@ -28,7 +29,8 @@
         "description": "Class Overridden — дерзкий Back to School гимн Glitch Kitty на стыке агрессивного Breakbeat, Hyperpop Rage и Street Punk. Звуковой тизер будущего альбома STREET RATS.",
         "image": "/assets/news/singles.webp",
         "imageAlt": "Иллюстрация раздела синглов и тематических релизов Glitch Kitty",
-        "articleImage": "/assets/news/class-overridden.webp"
+        "articleImage": "/assets/news/class-overridden.webp",
+        "datePublished": "2026-08-28"
       }
     },
     {
