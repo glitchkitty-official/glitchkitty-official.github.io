@@ -147,13 +147,13 @@ def validate_page(article, lang, errors):
             errors.append(f"{label}: {key} missing or duplicated")
     if one(parser.metas, "og:url") != canonical:
         errors.append(f"{label}: og:url must match canonical")
-    if one(parser.metas, "og:title") != item["title"]:
+    if one(parser.metas, "og:title") != item.get("socialTitle", item["title"]):
         errors.append(f"{label}: og:title does not match the registry")
-    if one(parser.metas, "og:description") != item["description"]:
+    if one(parser.metas, "og:description") != item.get("socialDescription", item["description"]):
         errors.append(f"{label}: og:description does not match the registry")
-    if one(parser.metas, "twitter:title") != item["title"]:
+    if one(parser.metas, "twitter:title") != item.get("socialTitle", item["title"]):
         errors.append(f"{label}: twitter:title does not match the registry")
-    if one(parser.metas, "twitter:description") != item["description"]:
+    if one(parser.metas, "twitter:description") != item.get("socialDescription", item["description"]):
         errors.append(f"{label}: twitter:description does not match the registry")
     og_image = one(parser.metas, "og:image")
     if not og_image or not og_image.startswith("https://"):

@@ -1,6 +1,35 @@
 {
   "articles": [
     {
+      "id": "matrix-on-chilla-full-album-megamix",
+      "status": "published",
+      "category": "albums-releases",
+      "datePublished": "2026-08-22",
+      "dateModified": null,
+      "eventDate": null,
+      "featured": false,
+      "en": {
+        "url": "/news/matrix-on-chilla-full-album-megamix.html",
+        "title": "MATRIX ON CHILLA: Glitch Kitty Brings All 15 Tracks Together in a Full Album Megamix",
+        "seoTitle": "MATRIX ON CHILLA: Glitch Kitty Brings All 15 Tracks Together in a Full Album Megamix | Glitch Kitty News",
+        "socialTitle": "MATRIX ON CHILLA: All 15 Tracks in One Continuous Full Album Megamix",
+        "socialDescription": "Glitch Kitty brings all 15 tracks of MATRIX ON CHILLA together in a continuous 44:19 full-album megamix with musical transitions and a unified visualizer.",
+        "description": "Glitch Kitty releases the MATRIX ON CHILLA full album megamix: all 15 tracks combined into one continuous 44:19 audiovisual experience.",
+        "image": "/assets/news/matritsa-na-chile-cover-ru.webp",
+        "imageAlt": "Official cover artwork for the Russian-language album «Матрица на Чиле» (MATRIX ON CHILLA)"
+      },
+      "ru": {
+        "url": "/ru/news/matrix-on-chilla-full-album-megamix.html",
+        "title": "«Матрица на Чиле»: Glitch Kitty объединяет все 15 треков в непрерывный альбомный мегамикс",
+        "seoTitle": "«Матрица на Чиле»: Glitch Kitty выпустила полноформатный мегамикс из 15 треков | Новости Glitch Kitty",
+        "socialTitle": "«Матрица на Чиле»: все 15 треков в едином альбомном мегамиксе",
+        "socialDescription": "Glitch Kitty объединила все 15 композиций «Матрицы на Чиле» в непрерывный аудиовизуальный мегамикс продолжительностью 44:19.",
+        "description": "Glitch Kitty объединила все 15 треков альбома «Матрица на Чиле» в непрерывный 44-минутный мегамикс с музыкальными переходами и единым визуализатором.",
+        "image": "/assets/news/matritsa-na-chile-cover-ru.webp",
+        "imageAlt": "Официальная квадратная обложка альбома «Матрица на Чиле»"
+      }
+    },
+    {
       "id": "midnight-drift-album-sampler-announcement",
       "status": "published",
       "category": "albums-releases",
