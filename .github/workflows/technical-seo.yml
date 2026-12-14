@@ -25,5 +25,8 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Generate current News sitemap and metadata
+        run: python news/scripts/build_news.py
+
       - name: Run technical SEO checks
         run: python .github/scripts/validate_site.py
