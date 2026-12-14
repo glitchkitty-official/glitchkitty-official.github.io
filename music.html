@@ -368,6 +368,39 @@
         font-size: .72rem;
       }
     }
+
+    /* Compact action capsules on the Music catalog only. */
+    #main .action-links {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    #main .action-link {
+      min-height: 42px;
+      gap: 9px;
+      padding: 6px 10px 6px 7px;
+    }
+    #main .action-link__icon {
+      flex-basis: 27px;
+      width: 27px;
+      height: 27px;
+      font-size: .66rem;
+    }
+    #main .action-link__label {
+      font-size: .66rem;
+      letter-spacing: .06em;
+    }
+    #main .action-link__arrow {
+      width: 20px;
+      height: 20px;
+      font-size: .78rem;
+    }
+    @media (max-width: 760px) {
+      #main .action-links { gap: 7px; margin-top: 16px; }
+      #main .action-link { min-height: 40px; padding-right: 9px; }
+      #main .action-link__label { font-size: .63rem; }
+    }
   </style>
   <link rel="stylesheet" href="language.css">
   <link rel="stylesheet" href="action-links.css">
