@@ -1,0 +1,114 @@
+/* Glitch Kitty — reusable standalone action-link capsules.
+   Apply .action-link only to standalone links; navigation, footer and inline text links stay untouched. */
+
+.action-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.action-link {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 13px 8px 9px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 999px;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255,0,127,.17), transparent 58%),
+    linear-gradient(110deg, rgba(255,255,255,.075), rgba(255,255,255,.018) 58%, rgba(0,240,255,.055));
+  color: var(--text, #f7f5fa);
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 5px 18px rgba(0,0,0,.2);
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease, background .24s ease;
+}
+
+.action-link::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, rgba(255,0,127,.13), transparent 48%, rgba(0,240,255,.12));
+  opacity: .45;
+  transition: opacity .24s ease;
+}
+
+.action-link:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0,240,255,.62);
+  box-shadow: 0 0 0 1px rgba(0,240,255,.08), 0 0 22px rgba(0,240,255,.13), 0 8px 24px rgba(0,0,0,.28);
+}
+
+.action-link:hover::before { opacity: 1; }
+
+.action-link__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255,0,127,.48);
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(255,0,127,.24), rgba(255,0,127,.045));
+  color: #ff72b8;
+  font-size: .76rem;
+  font-weight: 900;
+  box-shadow: inset 0 0 12px rgba(255,0,127,.12), 0 0 12px rgba(255,0,127,.1);
+}
+
+.action-link--soundclick .action-link__icon {
+  border-color: rgba(0,240,255,.48);
+  background: linear-gradient(145deg, rgba(0,240,255,.2), rgba(0,240,255,.035));
+  color: var(--cyan, #00f0ff);
+  box-shadow: inset 0 0 12px rgba(0,240,255,.1), 0 0 12px rgba(0,240,255,.08);
+}
+
+.action-link__label {
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .075em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.action-link__arrow {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  margin-left: 2px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 50%;
+  color: var(--cyan, #00f0ff);
+  font-size: .9rem;
+  line-height: 1;
+  transition: transform .24s ease, color .24s ease, border-color .24s ease;
+}
+
+.action-link:hover .action-link__arrow {
+  transform: translate(2px,-2px);
+  color: white;
+  border-color: rgba(0,240,255,.55);
+}
+
+.action-link:focus-visible {
+  outline: 2px solid var(--cyan, #00f0ff);
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .action-links { gap: 10px; margin-top: 24px; }
+  .action-link { min-height: 50px; padding-right: 11px; }
+  .action-link__label { font-size: .7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-link, .action-link::before, .action-link__arrow { transition: none; }
+}
