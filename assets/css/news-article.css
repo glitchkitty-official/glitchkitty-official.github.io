@@ -66,3 +66,9 @@
 .article-visualizer-placeholder__pulse{z-index:1;width:34px;height:34px;border:1px solid var(--pink);border-radius:50%;box-shadow:0 0 24px rgba(255,0,127,.28),inset 0 0 18px rgba(0,240,255,.12)}
 .article-visualizer-placeholder figcaption{padding:10px 14px;color:var(--muted);font-size:.78rem}
 html[lang="ru"] .article-visualizer-placeholder__screen strong{font-size:calc(clamp(.8rem,2vw,1.05rem)*.9)}
+
+/* News article headings: keep the page title and in-article sections compact. */
+.news-article-page .article-header h1,
+.news-article-page .article-content h2 {
+  zoom: 0.58;
+}
