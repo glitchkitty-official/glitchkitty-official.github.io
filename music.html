@@ -369,6 +369,47 @@
       }
     }
 
+    /* Album artwork and titles clearly signal their own navigation. */
+    .album-artwork-link {
+      position: relative;
+      overflow: hidden;
+    }
+    .album-artwork-link img {
+      transition: transform .42s cubic-bezier(.2,.7,.2,1), filter .42s ease;
+      will-change: transform;
+    }
+    .album-artwork-link:hover img,
+    .album-artwork-link:focus-visible img {
+      transform: scale(1.045);
+      filter: brightness(1.08) saturate(1.08);
+    }
+    .album-artwork-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(255,0,127,.12), transparent 48%, rgba(0,240,255,.12));
+      opacity: 0;
+      transition: opacity .32s ease;
+    }
+    .album-artwork-link:hover::after,
+    .album-artwork-link:focus-visible::after { opacity: 1; }
+    .album-heading-link {
+      display: inline-block;
+      transition: color .2s ease, text-shadow .2s ease, transform .2s ease;
+    }
+    .album-heading-link:hover,
+    .album-heading-link:focus-visible {
+      color: var(--cyan);
+      text-shadow: 0 0 14px rgba(0,240,255,.28);
+      transform: translateX(3px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .album-artwork-link img,
+      .album-artwork-link::after,
+      .album-heading-link { transition: none; }
+    }
+
     /* Full-width, extra-compact action capsules on the Music catalog only. */
     #main .action-links {
       width: 100%;
@@ -465,7 +506,6 @@
             <p class="release-description">A standalone Russian-language release shaped by bubblegum-focused hyperpop, synth-punk and heavy 808 energy. Digital glamour, everyday technology and system failures form its conceptual world.</p>
             <div class="facts"><span class="fact">15 tracks</span><span class="fact">Hyperpop</span><span class="fact">Synth-Punk</span><span class="fact">Heavy 808</span></div>
             <div class="action-links">
-              <a class="action-link" href="matritsa-na-chile.html"><span class="action-link__icon" aria-hidden="true">↗</span><span class="action-link__label">Album details</span><span class="action-link__arrow" aria-hidden="true">↗</span></a>
               <a class="action-link action-link--youtube" href="https://www.youtube.com/playlist?list=PLGQTjx6dIQEo" target="_blank" rel="noopener noreferrer"><span class="action-link__icon" aria-hidden="true">YT</span><span class="action-link__label">YouTube album playlist</span><span class="action-link__arrow" aria-hidden="true">↗</span></a>
               <a class="action-link action-link--soundclick" href="https://www.soundclick.com/GlitchKitty/?albumid=47605&amp;content=albuminfo" target="_blank" rel="noopener noreferrer"><span class="action-link__icon" aria-hidden="true">SC</span><span class="action-link__label">SoundClick album</span><span class="action-link__arrow" aria-hidden="true">↗</span></a>
             </div>
@@ -481,7 +521,6 @@
             <p class="release-description">A night-road rush through speed, adrenaline and neon reflections on wet asphalt. Phonk, rage, breakbeat, cyberpunk phonk and electronic rock drive this independent release.</p>
             <div class="facts"><span class="fact">16 tracks</span><span class="fact">Phonk</span><span class="fact">Rage</span><span class="fact">Breakbeat</span></div>
             <div class="action-links">
-              <a class="action-link" href="polunochnyy-drift.html"><span class="action-link__icon" aria-hidden="true">↗</span><span class="action-link__label">Album details</span><span class="action-link__arrow" aria-hidden="true">↗</span></a>
               <a class="action-link action-link--youtube" href="https://www.youtube.com/playlist?list=PLLZxsqxvY1Mo" target="_blank" rel="noopener noreferrer"><span class="action-link__icon" aria-hidden="true">YT</span><span class="action-link__label">YouTube album playlist</span><span class="action-link__arrow" aria-hidden="true">↗</span></a>
               <a class="action-link action-link--soundclick" href="https://www.soundclick.com/GlitchKitty/?albumid=47607&amp;content=albuminfo" target="_blank" rel="noopener noreferrer"><span class="action-link__icon" aria-hidden="true">SC</span><span class="action-link__label">SoundClick album</span><span class="action-link__arrow" aria-hidden="true">↗</span></a>
             </div>
@@ -497,7 +536,6 @@
             <p class="release-description">A standalone English-language album built from adapted material, with its own voice and release identity. Neon synth-punk, hyperpop and electronic rock frame its digital architecture of reality.</p>
             <div class="facts"><span class="fact">15 tracks</span><span class="fact">Synth-Punk</span><span class="fact">Hyperpop</span><span class="fact">Electronic Rock</span></div>
             <div class="action-links">
-              <a class="action-link" href="matrix-on-chill.html"><span class="action-link__icon" aria-hidden="true">↗</span><span class="action-link__label">Album details</span><span class="action-link__arrow" aria-hidden="true">↗</span></a>
               <a class="action-link action-link--youtube" href="https://www.youtube.com/playlist?list=PLI8XlSaCth34" target="_blank" rel="noopener noreferrer"><span class="action-link__icon" aria-hidden="true">YT</span><span class="action-link__label">YouTube album playlist</span><span class="action-link__arrow" aria-hidden="true">↗</span></a>
               <a class="action-link action-link--soundclick" href="https://www.soundclick.com/GlitchKitty/?albumid=47690&amp;content=albuminfo" target="_blank" rel="noopener noreferrer"><span class="action-link__icon" aria-hidden="true">SC</span><span class="action-link__label">SoundClick album</span><span class="action-link__arrow" aria-hidden="true">↗</span></a>
             </div>
@@ -513,7 +551,6 @@
             <p class="release-description">An upcoming standalone English-language release shaped by Phonk, Rage, Breakbeat and Electronic Rock. Track releases begin February 2, 2027.</p>
             <div class="facts"><span class="fact">16 tracks</span><span class="fact">Phonk</span><span class="fact">Rage</span><span class="fact">Breakbeat</span></div>
             <div class="action-links">
-              <a class="action-link" href="night-rider-coming.html"><span class="action-link__icon" aria-hidden="true">↗</span><span class="action-link__label">Album details</span><span class="action-link__arrow" aria-hidden="true">↗</span></a>
               <span class="pending">Album-specific listening links to be confirmed.</span>
             </div>
           </div>
