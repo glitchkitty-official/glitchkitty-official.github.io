@@ -92,3 +92,10 @@
 .news-card__link[href="/ru/news/polunochnyj-drift-anons-albomnogo-semplera.html"] .news-card__media img {
   object-position: center top;
 }
+
+
+/* Keep the album title visible on the MIDNIGHT DRIFT completion cards. */
+.news-card__link[href="/news/midnight-drift-release-complete.html"] .news-card__media img,
+.news-card__link[href="/ru/news/midnight-drift-release-complete.html"] .news-card__media img {
+  object-position: center top;
+}
