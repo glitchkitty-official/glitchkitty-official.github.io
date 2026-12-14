@@ -86,3 +86,9 @@
 .news-archive h2 {
   zoom: 0.58;
 }
+
+/* Keep the MIDNIGHT DRIFT cover title fully visible in both language versions. */
+.news-card__link[href="/news/midnight-drift-album-sampler-announcement.html"] .news-card__media img,
+.news-card__link[href="/ru/news/polunochnyj-drift-anons-albomnogo-semplera.html"] .news-card__media img {
+  object-position: center top;
+}
