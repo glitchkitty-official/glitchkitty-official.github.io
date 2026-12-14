@@ -1,6 +1,35 @@
 {
   "articles": [
     {
+      "id": "first-bell-short-circuited",
+      "status": "published",
+      "category": "albums-releases",
+      "datePublished": "2026-08-26",
+      "dateModified": null,
+      "eventDate": null,
+      "featured": false,
+      "en": {
+        "url": "/news/first-bell-short-circuited.html",
+        "title": "First Bell Short-Circuited — Glitch Kitty's Back-to-School Thematic Single",
+        "seoTitle": "First Bell Short-Circuited — Glitch Kitty's Back-to-School Thematic Single | Glitch Kitty News",
+        "socialTitle": "First Bell Short-Circuited — Glitch Kitty’s Back-to-School Single",
+        "socialDescription": "Glitch Kitty’s standalone Back-to-School single brings aggressive breakbeat, street-punk attitude and rebellious energy to the broader Street Rats musical concept.",
+        "description": "Glitch Kitty’s standalone Back-to-School single brings aggressive breakbeat, street-punk attitude and rebellious energy to the broader Street Rats musical concept.",
+        "image": "/assets/news/singles.webp",
+        "imageAlt": "Glitch Kitty Singles & Thematic Releases category artwork"
+      },
+      "ru": {
+        "url": "/ru/news/first-bell-short-circuited.html",
+        "title": "Первый звонок закоротило — тематический сингл Glitch Kitty к 1 сентября",
+        "seoTitle": "Первый звонок закоротило — тематический сингл Glitch Kitty к 1 сентября | Новости Glitch Kitty",
+        "socialTitle": "«Первый звонок закоротило» — тематический сингл Glitch Kitty к 1 сентября",
+        "socialDescription": "Самостоятельный тематический сингл Glitch Kitty к 1 сентября: агрессивный брейкбит, уличный панк и бунтарская энергия в рамках музыкального концепта Street Rats.",
+        "description": "Самостоятельный тематический сингл Glitch Kitty к 1 сентября: агрессивный брейкбит, уличный панк и бунтарская энергия в рамках музыкального концепта Street Rats.",
+        "image": "/assets/news/singles.webp",
+        "imageAlt": "Иллюстрация раздела синглов и тематических релизов Glitch Kitty"
+      }
+    },
+    {
       "id": "matrix-on-chilla-full-album-megamix",
       "status": "published",
       "category": "albums-releases",
