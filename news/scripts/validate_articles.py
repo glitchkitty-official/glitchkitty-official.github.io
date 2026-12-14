@@ -160,7 +160,7 @@ def validate_page(article, lang, errors):
         errors.append(f"{label}: og:image must be an absolute HTTPS URL")
     if not one(parser.metas, "twitter:image") or not one(parser.metas, "twitter:image").startswith("https://"):
         errors.append(f"{label}: twitter:image must be an absolute HTTPS URL")
-    expected_image = BASE + item["image"]
+    expected_image = BASE + item.get("articleImage", item["image"])
     if og_image != expected_image or one(parser.metas, "twitter:image") != expected_image:
         errors.append(f"{label}: social image URLs must match the registry cover image")
     if not (ROOT / item["image"].lstrip("/")).is_file():
@@ -201,7 +201,7 @@ def validate_page(article, lang, errors):
                     "@type": "NewsArticle", "@id": canonical + "#newsarticle",
                     "headline": item["title"], "description": item["description"],
                     "datePublished": article["datePublished"], "inLanguage": lang,
-                    "image": [BASE + item["image"]],
+                    "image": [BASE + item.get("articleImage", item["image"])],
                 }
                 for key, value in expected.items():
                     if schema.get(key) != value:
