@@ -9,7 +9,9 @@
 .article-content .article-tracklist th,.article-content .article-tracklist td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.075);text-align:left}
 .article-content .article-tracklist thead th{background:rgba(255,255,255,.025);color:var(--muted,#aaa7b8);font-size:.64rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
 .article-content .article-tracklist tbody tr:last-child td{border-bottom:0}.article-content .article-tracklist tbody tr:hover{background:rgba(0,240,255,.04)}
-.article-content .article-tracklist td:first-child{width:86px}
+.article-content .article-tracklist th:first-child,.article-content .article-tracklist td:first-child{width:112px;white-space:nowrap}
+.article-content .article-tracklist thead th{white-space:nowrap;letter-spacing:.07em}
+.article-content .article-tracklist th:first-child{font-size:.62rem}
 .article-content .article-tracklist time{display:inline-flex;min-width:54px;justify-content:center;padding:4px 7px;border:1px solid rgba(0,240,255,.2);border-radius:6px;background:rgba(0,240,255,.055);color:var(--cyan,#00f0ff);font-size:.72rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
 .article-content ol.article-tracklist-list{width:min(100%,760px);margin:18px auto 28px;padding:8px 14px;border:1px solid rgba(0,240,255,.2);border-radius:16px;background:radial-gradient(ellipse at 0% 0%,rgba(255,0,127,.065),transparent 48%),linear-gradient(145deg,rgba(20,20,31,.96),rgba(10,10,17,.98));list-style:none}
 .article-content ol.article-tracklist-list li{margin:0;min-width:0;min-height:40px;padding:8px 5px;border-bottom:1px solid rgba(255,255,255,.075);color:#f3f1f7;font-size:.88rem;line-height:1.4;overflow-wrap:anywhere}
@@ -19,5 +21,7 @@
 .article-content ol.article-tracklist-list--numbered{counter-reset:track}
 .article-content ol.article-tracklist-list--numbered li{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:12px;counter-increment:track}
 .article-content ol.article-tracklist-list--numbered li::before{content:counter(track,decimal-leading-zero);display:inline-grid;width:26px;min-height:23px;place-items:center;border:1px solid rgba(255,0,127,.28);border-radius:6px;background:rgba(255,0,127,.075);color:#ff70b5;font:800 .72rem/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
-@media(max-width:600px){.tracklist{padding:6px 10px;border-radius:13px}.track-row{grid-template-columns:29px minmax(0,1fr) auto;gap:8px;min-height:40px;padding:7px 2px}.track-number{width:26px;min-height:22px}.track-title{font-size:.82rem}.track-bpm{padding:4px 6px;font-size:.61rem}.article-content .article-tracklist{border-radius:13px}.article-content .article-tracklist th,.article-content .article-tracklist td{padding:9px 10px}.article-content ol.article-tracklist-list{padding:6px 10px;border-radius:13px}.article-content ol.article-tracklist-list li{font-size:.82rem}}
+@media(max-width:600px){.tracklist{padding:6px 10px;border-radius:13px}.track-row{grid-template-columns:29px minmax(0,1fr) auto;gap:8px;min-height:40px;padding:7px 2px}.track-number{width:26px;min-height:22px}.track-title{font-size:.82rem}.track-bpm{padding:4px 6px;font-size:.61rem}.article-content .article-tracklist{border-radius:13px}.article-content .article-tracklist th,.article-content .article-tracklist td{padding:8px 9px}
+.article-content .article-tracklist th:first-child,.article-content .article-tracklist td:first-child{width:96px}
+.article-content .article-tracklist thead th{font-size:.58rem;letter-spacing:.035em}.article-content ol.article-tracklist-list{padding:6px 10px;border-radius:13px}.article-content ol.article-tracklist-list li{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.track-row{transition:none}}
