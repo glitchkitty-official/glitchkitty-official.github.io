@@ -9,7 +9,7 @@ body {
 .site-backdrop {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   background-color: #08080d;
   background-image:
@@ -38,6 +38,11 @@ body {
 
 /* Full-width translucent section surfaces preserve contrast while allowing
    a restrained amount of the fixed artwork to remain visible while scrolling. */
+main {
+  position: relative;
+  z-index: 1;
+}
+
 main > .section {
   position: relative;
   isolation: isolate;
@@ -47,7 +52,11 @@ main > .section:before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0 calc((100vw - 100%) / -2);
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
   background: rgba(8,8,13,.88);
   border-top: 1px solid rgba(255,255,255,.045);
   pointer-events: none;
@@ -69,6 +78,7 @@ main > .section:before {
 
 footer {
   position: relative;
+  z-index: 1;
   background: rgba(8,8,13,.94);
   backdrop-filter: blur(10px);
 }
