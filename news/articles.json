@@ -1,6 +1,37 @@
 {
   "articles": [
     {
+      "id": "night-rider-album-announcement",
+      "status": "published",
+      "category": "albums-releases",
+      "datePublished": "2026-12-15",
+      "dateModified": null,
+      "eventDate": "2027-02-02",
+      "featured": false,
+      "en": {
+        "url": "/news/night-rider-album-announcement.html",
+        "title": "NIGHT RIDER — The Night Is Calling",
+        "seoTitle": "Glitch Kitty Announces NIGHT RIDER — New Album Track Releases Begin February 2, 2027",
+        "socialTitle": "NIGHT RIDER — THE NIGHT IS CALLING",
+        "socialDescription": "NIGHT RIDER — THE NIGHT IS CALLING. Glitch Kitty’s upcoming 16-track concept album enters the night highway on February 2, 2027, when the gradual track release campaign begins.",
+        "description": "Glitch Kitty announces NIGHT RIDER, an upcoming 16-track concept album blending Phonk, Rage, Breakbeat, Cyberpunk Phonk and Electronic Rock. The first track releases begin February 2, 2027.",
+        "image": "/assets/news/glitch-kitty-night-rider-album-announcement-2027.webp",
+        "imageAlt": "Glitch Kitty NIGHT RIDER album announcement — neon night highway promotional artwork",
+        "articleImage": "/assets/news/glitch-kitty-night-rider-album-announcement-2027.webp"
+      },
+      "ru": {
+        "url": "/ru/news/night-rider-album-announcement.html",
+        "title": "NIGHT RIDER — THE NIGHT IS CALLING",
+        "seoTitle": "Glitch Kitty представляет NIGHT RIDER — выпуск треков начнётся 2 февраля 2027 года",
+        "socialTitle": "NIGHT RIDER — THE NIGHT IS CALLING",
+        "socialDescription": "NIGHT RIDER — THE NIGHT IS CALLING. Новый концептуальный альбом Glitch Kitty из 16 треков: постепенный выпуск композиций начнётся 2 февраля 2027 года.",
+        "description": "Glitch Kitty анонсирует NIGHT RIDER — концептуальный альбом из 16 треков на стыке фонка, Rage, Breakbeat, Cyberpunk Phonk и Electronic Rock. Выпуск первых композиций начнётся 2 февраля 2027 года.",
+        "image": "/assets/news/glitch-kitty-night-rider-album-announcement-2027.webp",
+        "imageAlt": "Анонс альбома NIGHT RIDER от Glitch Kitty — неоновая ночная трасса",
+        "articleImage": "/assets/news/glitch-kitty-night-rider-album-announcement-2027.webp"
+      }
+    },
+    {
       "id": "matrix-on-chill-international-album-sampler",
       "status": "published",
       "category": "albums-releases",
