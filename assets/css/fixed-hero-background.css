@@ -91,6 +91,14 @@ footer {
 }
 
 @media (max-width: 760px) {
+  /* Use the large viewport height so Chrome toolbar show/hide does not
+     resize the fixed backdrop and visibly change the image crop. */
+  .site-backdrop {
+    inset: 0 0 auto;
+    height: 100vh;
+    height: 100lvh;
+  }
+
   .site-backdrop__image {
     object-position: 58% 50%;
   }
