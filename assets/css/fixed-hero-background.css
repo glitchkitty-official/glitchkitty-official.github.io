@@ -1,0 +1,112 @@
+/* Homepage-only fixed banner backdrop experiment.
+   The image stays anchored to the viewport while the page content scrolls. */
+body {
+  position: relative;
+  isolation: isolate;
+  background: #08080d;
+}
+
+.site-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #08080d;
+  background-image:
+    linear-gradient(90deg, rgba(8,8,13,.88) 0%, rgba(8,8,13,.70) 43%, rgba(8,8,13,.34) 100%),
+    linear-gradient(0deg, rgba(8,8,13,.62), rgba(8,8,13,.34)),
+    url("https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/banners/glitch-kitty-main-banner.webp");
+  background-position: center, center, 50% 42%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.hero {
+  background: transparent;
+  border-bottom-color: rgba(255,255,255,.16);
+}
+
+.hero:before {
+  background:
+    linear-gradient(90deg, rgba(8,8,13,.42) 0%, rgba(8,8,13,.24) 48%, rgba(8,8,13,.06) 100%),
+    linear-gradient(0deg, rgba(8,8,13,.22), rgba(8,8,13,.08));
+}
+
+.hero:after {
+  text-shadow: 0 0 70px rgba(255,0,127,.12);
+}
+
+/* Full-width translucent section surfaces preserve contrast while allowing
+   a restrained amount of the fixed artwork to remain visible while scrolling. */
+main > .section {
+  position: relative;
+  isolation: isolate;
+}
+
+main > .section:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc((100vw - 100%) / -2);
+  background: rgba(8,8,13,.88);
+  border-top: 1px solid rgba(255,255,255,.045);
+  pointer-events: none;
+}
+
+.feature {
+  background: rgba(17,17,26,.96);
+  backdrop-filter: blur(8px);
+}
+
+.tile {
+  background: linear-gradient(145deg, rgba(23,23,34,.94), rgba(17,17,26,.94));
+  backdrop-filter: blur(7px);
+}
+
+.about {
+  background: transparent;
+}
+
+footer {
+  position: relative;
+  background: rgba(8,8,13,.94);
+  backdrop-filter: blur(10px);
+}
+
+@media (max-width: 760px) {
+  .site-backdrop {
+    /* Avoid mobile background-attachment quirks: the fixed layer itself
+       remains viewport-bound, with a portrait-friendly crop and stronger veil. */
+    background-image:
+      linear-gradient(180deg, rgba(8,8,13,.48) 0%, rgba(8,8,13,.66) 48%, rgba(8,8,13,.82) 100%),
+      linear-gradient(90deg, rgba(8,8,13,.30), rgba(8,8,13,.30)),
+      url("https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/banners/glitch-kitty-main-banner.webp");
+    background-position: center, center, 58% 50%;
+    background-size: cover;
+  }
+
+  .hero {
+    min-height: 570px;
+    background: transparent;
+  }
+
+  .hero:before {
+    background:
+      linear-gradient(180deg, rgba(8,8,13,.18) 0%, rgba(8,8,13,.34) 52%, rgba(8,8,13,.58) 100%);
+  }
+
+  main > .section:before {
+    background: rgba(8,8,13,.91);
+  }
+
+  .feature,
+  .tile {
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-backdrop {
+    background-attachment: scroll;
+  }
+}
