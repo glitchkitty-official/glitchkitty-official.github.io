@@ -129,3 +129,13 @@ h1,h2,h3,h4,h5,h6 {
 h1,h2,h3,h4 {
   zoom: 0.7;
 }
+
+
+/* Keep the current page visible in the shared bilingual navigation. */
+.navlinks a[aria-current="page"] {
+  color: var(--cyan, #00f0ff) !important;
+  text-shadow: 0 0 12px rgba(0, 240, 255, .28);
+}
+.navlinks a[aria-current="page"]:hover {
+  color: #fff !important;
+}
