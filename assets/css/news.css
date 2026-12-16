@@ -94,6 +94,12 @@
 }
 
 
+/* Keep the full top edge of the MIDNIGHT DRIFT megamix cover visible in both News archives. */
+.news-card__link[href="/news/midnight-drift-full-album-megamix.html"] .news-card__media img,
+.news-card__link[href="/ru/news/midnight-drift-full-album-megamix.html"] .news-card__media img {
+  object-position: center top;
+}
+
 /* Keep the album title visible on the MIDNIGHT DRIFT completion cards. */
 .news-card__link[href="/news/midnight-drift-release-complete.html"] .news-card__media img,
 .news-card__link[href="/ru/news/midnight-drift-release-complete.html"] .news-card__media img {
