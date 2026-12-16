@@ -289,6 +289,37 @@
         "image": "/assets/news/matritsa-na-chile-cover-ru.webp",
         "imageAlt": "Официальная квадратная обложка альбома «Матрица на Чиле»"
       }
+    },
+    {
+      "id": "midnight-drift-full-album-megamix",
+      "status": "published",
+      "category": "albums-releases",
+      "datePublished": "2026-10-08",
+      "dateModified": null,
+      "eventDate": null,
+      "featured": false,
+      "en": {
+        "url": "/news/midnight-drift-full-album-megamix.html",
+        "title": "MIDNIGHT DRIFT — The Complete 16-Track Album Megamix Is Out Now",
+        "seoTitle": "MIDNIGHT DRIFT — The Complete 16-Track Album Megamix Is Out Now | Glitch Kitty News",
+        "socialTitle": "MIDNIGHT DRIFT — The Complete 16-Track Album Megamix Is Out Now",
+        "socialDescription": "Glitch Kitty presents the complete 16-track «ПОЛУНОЧНЫЙ ДРИФТ» album megamix: 53 minutes and 8 seconds of Drift Phonk, Breakbeat, Synth-Punk and heavy 808 bass.",
+        "description": "Glitch Kitty presents the complete 16-track «ПОЛУНОЧНЫЙ ДРИФТ» album megamix: 53 minutes and 8 seconds of Drift Phonk, Breakbeat, Synth-Punk and heavy 808 bass.",
+        "image": "/assets/news/polunochnyj-drift-visualizer-preview.webp",
+        "imageAlt": "Related 16:9 visualizer artwork for the independent Russian-language album «Полуночный дрифт»",
+        "articleImage": "/assets/news/polunochnyj-drift-visualizer-preview.webp"
+      },
+      "ru": {
+        "url": "/ru/news/midnight-drift-full-album-megamix.html",
+        "title": "«ПОЛУНОЧНЫЙ ДРИФТ» — вышел полный мегамикс из 16 треков",
+        "seoTitle": "«ПОЛУНОЧНЫЙ ДРИФТ» — вышел полный мегамикс из 16 треков | Новости Glitch Kitty",
+        "socialTitle": "«ПОЛУНОЧНЫЙ ДРИФТ» — вышел полный мегамикс из 16 треков",
+        "socialDescription": "Glitch Kitty представляет полный мегамикс альбома «ПОЛУНОЧНЫЙ ДРИФТ»: все 16 треков в непрерывном музыкальном путешествии продолжительностью 53 минуты и 8 секунд.",
+        "description": "Glitch Kitty представляет полный мегамикс альбома «ПОЛУНОЧНЫЙ ДРИФТ»: все 16 треков в непрерывном музыкальном путешествии продолжительностью 53 минуты и 8 секунд.",
+        "image": "/assets/news/polunochnyj-drift-visualizer-preview.webp",
+        "imageAlt": "Широкоформатный визуал независимого русскоязычного альбома «Полуночный дрифт»",
+        "articleImage": "/assets/news/polunochnyj-drift-visualizer-preview.webp"
+      }
     }
   ]
 }

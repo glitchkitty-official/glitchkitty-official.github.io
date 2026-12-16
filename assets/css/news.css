@@ -99,3 +99,6 @@
 .news-card__link[href="/ru/news/midnight-drift-release-complete.html"] .news-card__media img {
   object-position: center top;
 }
+
+.news-card--16x9 .news-card__media{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 22% 25%,rgba(255,0,127,.25),transparent 48%),radial-gradient(circle at 78% 75%,rgba(0,240,255,.2),transparent 48%),#0b0b13}
+.news-card__media--placeholder span{padding:12px;color:#dcecff;font:800 clamp(.8rem,2vw,1.15rem)/1.1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-align:center;text-transform:uppercase}
