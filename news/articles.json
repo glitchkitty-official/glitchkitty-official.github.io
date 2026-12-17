@@ -94,68 +94,6 @@
       }
     },
     {
-      "id": "my-ai-abuser-full-track-preview",
-      "status": "published",
-      "category": "albums-releases",
-      "datePublished": "2026-10-24",
-      "dateModified": null,
-      "eventDate": "2026-10-24",
-      "featured": false,
-      "en": {
-        "url": "/news/my-ai-abuser-full-track-preview.html",
-        "title": "My AI Abuser — A Full-Track Preview Ahead of the MATRIX ON CHILL Rollout",
-        "seoTitle": "My AI Abuser — Full-Track Preview of MATRIX ON CHILL | Glitch Kitty",
-        "socialTitle": "My AI Abuser — Full-Track Preview | Glitch Kitty",
-        "socialDescription": "A complete MATRIX ON CHILL track released ahead of the gradual album rollout. My AI Abuser arrived on October 24, 2026.",
-        "description": "Glitch Kitty releases My AI Abuser in full on October 24, 2026 — an early preview from MATRIX ON CHILL ahead of the album's gradual release campaign.",
-        "image": "/assets/news/my-ai-abuser-full-track-preview-cover.webp",
-        "imageAlt": "Square cover artwork for Glitch Kitty — My AI Abuser full-track preview",
-        "articleImage": "/assets/news/my-ai-abuser-full-track-preview.webp"
-      },
-      "ru": {
-        "url": "/ru/news/my-ai-abuser-full-track-preview.html",
-        "title": "My AI Abuser — полноценный трек-превью перед стартом выпуска Matrix on Chill",
-        "seoTitle": "My AI Abuser — полноценный трек-превью альбома Matrix on Chill | Glitch Kitty",
-        "socialTitle": "My AI Abuser — полноценный трек-превью Matrix on Chill",
-        "socialDescription": "Полноценная композиция из Matrix on Chill, опубликованная 24 октября 2026 года перед стартом постепенного выпуска альбома.",
-        "description": "24 октября 2026 года Glitch Kitty выпустила My AI Abuser целиком — предварительный релиз композиции из альбома Matrix on Chill перед началом постепенного выпуска.",
-        "image": "/assets/news/my-ai-abuser-full-track-preview-cover.webp",
-        "imageAlt": "Квадратная обложка полной версии My AI Abuser от Glitch Kitty",
-        "articleImage": "/assets/news/my-ai-abuser-full-track-preview.webp"
-      }
-    },
-    {
-      "id": "midnight-drift-full-album-megamix",
-      "status": "published",
-      "category": "albums-releases",
-      "datePublished": "2026-10-08",
-      "dateModified": null,
-      "eventDate": null,
-      "featured": false,
-      "en": {
-        "url": "/news/midnight-drift-full-album-megamix.html",
-        "title": "MIDNIGHT DRIFT — The Complete 16-Track Album Megamix Is Out Now",
-        "seoTitle": "MIDNIGHT DRIFT — The Complete 16-Track Album Megamix Is Out Now | Glitch Kitty News",
-        "socialTitle": "MIDNIGHT DRIFT — The Complete 16-Track Album Megamix Is Out Now",
-        "socialDescription": "Glitch Kitty presents the complete 16-track «ПОЛУНОЧНЫЙ ДРИФТ» album megamix: 53 minutes and 8 seconds of Drift Phonk, Breakbeat, Synth-Punk and heavy 808 bass.",
-        "description": "Glitch Kitty presents the complete 16-track «ПОЛУНОЧНЫЙ ДРИФТ» album megamix: 53 minutes and 8 seconds of Drift Phonk, Breakbeat, Synth-Punk and heavy 808 bass.",
-        "image": "/assets/news/midnight-drift-full-album-megamix-cover.webp",
-        "imageAlt": "Square cover artwork for Glitch Kitty’s complete MIDNIGHT DRIFT album megamix",
-        "articleImage": "/assets/news/midnight-drift-full-album-megamix.webp"
-      },
-      "ru": {
-        "url": "/ru/news/midnight-drift-full-album-megamix.html",
-        "title": "«ПОЛУНОЧНЫЙ ДРИФТ» — вышел полный мегамикс из 16 треков",
-        "seoTitle": "«ПОЛУНОЧНЫЙ ДРИФТ» — вышел полный мегамикс из 16 треков | Новости Glitch Kitty",
-        "socialTitle": "«ПОЛУНОЧНЫЙ ДРИФТ» — вышел полный мегамикс из 16 треков",
-        "socialDescription": "Glitch Kitty представляет полный мегамикс альбома «ПОЛУНОЧНЫЙ ДРИФТ»: все 16 треков в непрерывном музыкальном путешествии продолжительностью 53 минуты и 8 секунд.",
-        "description": "Glitch Kitty представляет полный мегамикс альбома «ПОЛУНОЧНЫЙ ДРИФТ»: все 16 треков в непрерывном музыкальном путешествии продолжительностью 53 минуты и 8 секунд.",
-        "image": "/assets/news/midnight-drift-full-album-megamix-cover.webp",
-        "imageAlt": "Квадратная обложка полного альбомного мегамикса «ПОЛУНОЧНЫЙ ДРИФТ» от Glitch Kitty",
-        "articleImage": "/assets/news/midnight-drift-full-album-megamix.webp"
-      }
-    },
-    {
       "id": "matrix-on-chill-international-album-sampler",
       "status": "published",
       "category": "albums-releases",
@@ -412,6 +350,68 @@
         "description": "1 июля 2026 года началась постепенная публикация 15 треков завершённого русскоязычного альбома «Матрица на Чиле» в направлении Hyperpop (Russian Hyperpop, русский hyperpop).",
         "image": "/assets/news/matritsa-na-chile-cover-ru.webp",
         "imageAlt": "Официальная квадратная обложка альбома «Матрица на Чиле»"
+      }
+    },
+    {
+      "id": "midnight-drift-full-album-megamix",
+      "status": "published",
+      "category": "albums-releases",
+      "datePublished": "2026-10-08",
+      "dateModified": null,
+      "eventDate": null,
+      "featured": false,
+      "en": {
+        "url": "/news/midnight-drift-full-album-megamix.html",
+        "title": "MIDNIGHT DRIFT — The Complete 16-Track Album Megamix Is Out Now",
+        "seoTitle": "MIDNIGHT DRIFT — The Complete 16-Track Album Megamix Is Out Now | Glitch Kitty News",
+        "socialTitle": "MIDNIGHT DRIFT — The Complete 16-Track Album Megamix Is Out Now",
+        "socialDescription": "Glitch Kitty presents the complete 16-track «ПОЛУНОЧНЫЙ ДРИФТ» album megamix: 53 minutes and 8 seconds of Drift Phonk, Breakbeat, Synth-Punk and heavy 808 bass.",
+        "description": "Glitch Kitty presents the complete 16-track «ПОЛУНОЧНЫЙ ДРИФТ» album megamix: 53 minutes and 8 seconds of Drift Phonk, Breakbeat, Synth-Punk and heavy 808 bass.",
+        "image": "/assets/news/midnight-drift-full-album-megamix-cover.webp",
+        "imageAlt": "Square cover artwork for Glitch Kitty’s complete MIDNIGHT DRIFT album megamix",
+        "articleImage": "/assets/news/midnight-drift-full-album-megamix.webp"
+      },
+      "ru": {
+        "url": "/ru/news/midnight-drift-full-album-megamix.html",
+        "title": "«ПОЛУНОЧНЫЙ ДРИФТ» — вышел полный мегамикс из 16 треков",
+        "seoTitle": "«ПОЛУНОЧНЫЙ ДРИФТ» — вышел полный мегамикс из 16 треков | Новости Glitch Kitty",
+        "socialTitle": "«ПОЛУНОЧНЫЙ ДРИФТ» — вышел полный мегамикс из 16 треков",
+        "socialDescription": "Glitch Kitty представляет полный мегамикс альбома «ПОЛУНОЧНЫЙ ДРИФТ»: все 16 треков в непрерывном музыкальном путешествии продолжительностью 53 минуты и 8 секунд.",
+        "description": "Glitch Kitty представляет полный мегамикс альбома «ПОЛУНОЧНЫЙ ДРИФТ»: все 16 треков в непрерывном музыкальном путешествии продолжительностью 53 минуты и 8 секунд.",
+        "image": "/assets/news/midnight-drift-full-album-megamix-cover.webp",
+        "imageAlt": "Квадратная обложка полного альбомного мегамикса «ПОЛУНОЧНЫЙ ДРИФТ» от Glitch Kitty",
+        "articleImage": "/assets/news/midnight-drift-full-album-megamix.webp"
+      }
+    },
+    {
+      "id": "my-ai-abuser-full-track-preview",
+      "status": "published",
+      "category": "albums-releases",
+      "datePublished": "2026-10-24",
+      "dateModified": null,
+      "eventDate": "2026-10-24",
+      "featured": false,
+      "en": {
+        "url": "/news/my-ai-abuser-full-track-preview.html",
+        "title": "My AI Abuser — A Full-Track Preview Ahead of the MATRIX ON CHILL Rollout",
+        "seoTitle": "My AI Abuser — Full-Track Preview of MATRIX ON CHILL | Glitch Kitty",
+        "socialTitle": "My AI Abuser — Full-Track Preview | Glitch Kitty",
+        "socialDescription": "A complete MATRIX ON CHILL track released ahead of the gradual album rollout. My AI Abuser arrived on October 24, 2026.",
+        "description": "Glitch Kitty releases My AI Abuser in full on October 24, 2026 — an early preview from MATRIX ON CHILL ahead of the album's gradual release campaign.",
+        "image": "/assets/news/my-ai-abuser-full-track-preview-cover.webp",
+        "imageAlt": "Square cover artwork for Glitch Kitty — My AI Abuser full-track preview",
+        "articleImage": "/assets/news/my-ai-abuser-full-track-preview.webp"
+      },
+      "ru": {
+        "url": "/ru/news/my-ai-abuser-full-track-preview.html",
+        "title": "My AI Abuser — полноценный трек-превью перед стартом выпуска Matrix on Chill",
+        "seoTitle": "My AI Abuser — полноценный трек-превью альбома Matrix on Chill | Glitch Kitty",
+        "socialTitle": "My AI Abuser — полноценный трек-превью Matrix on Chill",
+        "socialDescription": "Полноценная композиция из Matrix on Chill, опубликованная 24 октября 2026 года перед стартом постепенного выпуска альбома.",
+        "description": "24 октября 2026 года Glitch Kitty выпустила My AI Abuser целиком — предварительный релиз композиции из альбома Matrix on Chill перед началом постепенного выпуска.",
+        "image": "/assets/news/my-ai-abuser-full-track-preview-cover.webp",
+        "imageAlt": "Квадратная обложка полной версии My AI Abuser от Glitch Kitty",
+        "articleImage": "/assets/news/my-ai-abuser-full-track-preview.webp"
       }
     }
   ]
