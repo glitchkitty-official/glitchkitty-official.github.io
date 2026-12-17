@@ -63,6 +63,37 @@
       }
     },
     {
+      "id": "matrix-on-chill-staged-release-begins",
+      "status": "published",
+      "category": "albums-releases",
+      "datePublished": "2026-11-04",
+      "dateModified": null,
+      "eventDate": "2026-11-04",
+      "featured": false,
+      "en": {
+        "url": "/news/matrix-on-chill-staged-release-begins.html",
+        "title": "MATRIX ON CHILL: The Digital Chaos Begins",
+        "seoTitle": "MATRIX ON CHILL: Glitch Kitty Launches a 15-Track Release Campaign",
+        "socialTitle": "MATRIX ON CHILL — The Digital Chaos Begins | Glitch Kitty",
+        "socialDescription": "Glitch Kitty begins the staged release of MATRIX ON CHILL on November 4, 2026 — a 15-track English-language album blending Hyperpop, Synth-Punk, Bubblegum Focus and Heavy 808.",
+        "description": "Glitch Kitty begins the staged release of MATRIX ON CHILL on November 4, 2026 — a 15-track English-language Hyperpop and Synth-Punk album.",
+        "image": "/assets/news/glitch-kitty-matrix-on-chill-release-campaign.webp",
+        "imageAlt": "Glitch Kitty — MATRIX ON CHILL staged release campaign artwork",
+        "articleImage": "/assets/news/glitch-kitty-matrix-on-chill-release-campaign.webp"
+      },
+      "ru": {
+        "url": "/ru/news/matrix-on-chill-staged-release-begins.html",
+        "title": "MATRIX ON CHILL: цифровой хаос выходит на свободу",
+        "seoTitle": "MATRIX ON CHILL: Glitch Kitty начала поэтапный выпуск альбома",
+        "socialTitle": "MATRIX ON CHILL — цифровой хаос выходит на свободу | Glitch Kitty",
+        "socialDescription": "4 ноября 2026 года Glitch Kitty запускает поэтапный выпуск MATRIX ON CHILL — самостоятельного англоязычного альбома из 15 треков в стилях Hyperpop и Synth-Punk.",
+        "description": "4 ноября 2026 года Glitch Kitty начинает поэтапный выпуск MATRIX ON CHILL — самостоятельного англоязычного альбома из 15 треков в стилях Hyperpop и Synth-Punk.",
+        "image": "/assets/news/glitch-kitty-matrix-on-chill-release-campaign.webp",
+        "imageAlt": "Glitch Kitty — визуал релизной кампании англоязычного альбома MATRIX ON CHILL",
+        "articleImage": "/assets/news/glitch-kitty-matrix-on-chill-release-campaign.webp"
+      }
+    },
+    {
       "id": "cyber-samhain-halloween-single",
       "status": "published",
       "category": "albums-releases",
