@@ -32,6 +32,37 @@
       }
     },
     {
+      "id": "cyber-samhain-halloween-single",
+      "status": "published",
+      "category": "albums-releases",
+      "datePublished": "2026-10-28",
+      "dateModified": null,
+      "eventDate": "2026-10-28",
+      "featured": false,
+      "en": {
+        "url": "/news/cyber-samhain-halloween-single.html",
+        "title": "Cyber Samhain: A Halloween Night Taken Over by the Glitch",
+        "seoTitle": "Cyber Samhain — Glitch Kitty’s Dark Halloween Rave Arrives",
+        "socialTitle": "Cyber Samhain — Dark Halloween Rave | Glitch Kitty",
+        "socialDescription": "A full-length Russian-language Halloween single: dark synth-punk, witch house, distorted bass and a haunted digital rave. Released October 28, 2026.",
+        "description": "Glitch Kitty unleashed Cyber Samhain on October 28, 2026 — a dark synth-punk and witch house Halloween track packed with distorted bass, glitch effects and neon nightmare energy.",
+        "image": "/assets/news/glitch-kitty-cyber-samhain-card-placeholder.svg",
+        "imageAlt": "Temporary square artwork placeholder for Glitch Kitty — Cyber Samhain",
+        "articleImage": "/assets/news/glitch-kitty-cyber-samhain-article-placeholder.svg"
+      },
+      "ru": {
+        "url": "/ru/news/cyber-samhain-halloween-single.html",
+        "title": "Кибер-Самайн: когда Хэллоуин захватывает цифровой мир",
+        "seoTitle": "Кибер-Самайн — хэллоуинский цифровой рейв от Glitch Kitty",
+        "socialTitle": "Кибер-Самайн — тёмный хэллоуинский рейв | Glitch Kitty",
+        "socialDescription": "Полноценный русскоязычный хэллоуинский сингл: Dark Synth-Punk, Witch House, тяжёлый бас и цифровой рейв. Релиз 28 октября 2026 года.",
+        "description": "28 октября 2026 года Glitch Kitty выпустила «Кибер-Самайн» — полноценный хэллоуинский трек на стыке Dark Synth-Punk, Witch House и агрессивного Hyperpop. Тёмный рейв, тяжёлый бас и цифровая нечисть.",
+        "image": "/assets/news/glitch-kitty-cyber-samhain-card-placeholder.svg",
+        "imageAlt": "Временная квадратная заглушка обложки сингла Glitch Kitty «Кибер-Самайн»",
+        "articleImage": "/assets/news/glitch-kitty-cyber-samhain-article-placeholder.svg"
+      }
+    },
+    {
       "id": "matrix-on-chill-international-album-sampler",
       "status": "published",
       "category": "albums-releases",
