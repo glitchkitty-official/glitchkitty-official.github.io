@@ -323,7 +323,7 @@
     },
     {
       "id": "my-ai-abuser-full-track-preview",
-      "status": "draft",
+      "status": "published",
       "category": "albums-releases",
       "datePublished": "2026-12-17",
       "dateModified": null,
@@ -336,9 +336,9 @@
         "socialTitle": "My AI Abuser — Full-Track Preview | Glitch Kitty",
         "socialDescription": "A complete MATRIX ON CHILL track released ahead of the gradual album rollout. My AI Abuser arrived on October 24, 2026.",
         "description": "Glitch Kitty releases My AI Abuser in full on October 24, 2026 — an early preview from MATRIX ON CHILL ahead of the album's gradual release campaign.",
-        "image": "/assets/news/matrix-on-chill-international-album-sampler-cover.webp",
-        "imageAlt": "Official 16:9 sampler artwork for MATRIX ON CHILL (International Edition) by Glitch Kitty",
-        "articleImage": "/assets/news/matrix-on-chill-international-album-sampler-cover.webp"
+        "image": "/assets/news/my-ai-abuser-full-track-preview-cover.webp",
+        "imageAlt": "Square cover artwork for Glitch Kitty — My AI Abuser full-track preview",
+        "articleImage": "/assets/news/my-ai-abuser-full-track-preview.webp"
       },
       "ru": {
         "url": "/ru/news/my-ai-abuser-full-track-preview.html",
@@ -347,9 +347,9 @@
         "socialTitle": "My AI Abuser — полноценный трек-превью Matrix on Chill",
         "socialDescription": "Полноценная композиция из Matrix on Chill, опубликованная 24 октября 2026 года перед стартом постепенного выпуска альбома.",
         "description": "24 октября 2026 года Glitch Kitty выпустила My AI Abuser целиком — предварительный релиз композиции из альбома Matrix on Chill перед началом постепенного выпуска.",
-        "image": "/assets/news/matrix-on-chill-international-album-sampler-cover.webp",
-        "imageAlt": "Официальная обложка семплера MATRIX ON CHILL (International Edition) от Glitch Kitty",
-        "articleImage": "/assets/news/matrix-on-chill-international-album-sampler-cover.webp"
+        "image": "/assets/news/my-ai-abuser-full-track-preview-cover.webp",
+        "imageAlt": "Квадратная обложка полной версии My AI Abuser от Glitch Kitty",
+        "articleImage": "/assets/news/my-ai-abuser-full-track-preview.webp"
       }
     }
   ]
