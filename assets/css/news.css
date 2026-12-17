@@ -112,3 +112,6 @@
 
 
 /* Cyber Samhain archive cards use the final 16:9 article artwork. */
+
+/* MATRIX ON CHILL campaign archive artwork uses the requested square crop. */
+.news-card--square .news-card__media{aspect-ratio:1/1}
