@@ -46,9 +46,9 @@
         "socialTitle": "Cyber Samhain — English Version | Glitch Kitty",
         "socialDescription": "The standalone English-language version of Cyber Samhain arrived October 30, 2026, with its own lyrics and the same dark Halloween world of digital ghosts, neon pumpkins and underground rave energy.",
         "description": "Released October 30, 2026, the standalone English-language version of Glitch Kitty’s Cyber Samhain brings its own lyrics and expressive identity to the same dark Halloween world of digital ghosts, neon pumpkins and underground rave energy.",
-        "image": "/assets/news/glitch-kitty-cyber-samhain-english-card.svg",
-        "imageAlt": "Temporary 16:9 placeholder for Glitch Kitty — Cyber Samhain English version news card",
-        "articleImage": "/assets/news/glitch-kitty-cyber-samhain-english-article.svg"
+        "image": "/assets/news/glitch-kitty-cyber-samhain-english.webp",
+        "imageAlt": "Official 16:9 artwork for Glitch Kitty — Cyber Samhain (English version)",
+        "articleImage": "/assets/news/glitch-kitty-cyber-samhain-english.webp"
       },
       "ru": {
         "url": "/ru/news/cyber-samhain-english-version.html",
@@ -57,9 +57,9 @@
         "socialTitle": "Cyber Samhain — английская версия | Glitch Kitty",
         "socialDescription": "30 октября 2026 года вышла самостоятельная англоязычная версия Cyber Samhain — со своим текстом и той же тёмной хэллоуинской эстетикой цифровых призраков, неоновых тыкв и ночного рейва.",
         "description": "30 октября 2026 года Glitch Kitty выпустила самостоятельную англоязычную версию Cyber Samhain — с собственным английским текстом и выразительной подачей в рамках той же тёмной хэллоуинской концепции.",
-        "image": "/assets/news/glitch-kitty-cyber-samhain-english-card.svg",
-        "imageAlt": "Временная широкоформатная заглушка 16:9 для карточки англоязычной версии Cyber Samhain",
-        "articleImage": "/assets/news/glitch-kitty-cyber-samhain-english-article.svg"
+        "image": "/assets/news/glitch-kitty-cyber-samhain-english.webp",
+        "imageAlt": "Официальный широкоформатный визуал 16:9 англоязычной версии Cyber Samhain",
+        "articleImage": "/assets/news/glitch-kitty-cyber-samhain-english.webp"
       }
     },
     {
