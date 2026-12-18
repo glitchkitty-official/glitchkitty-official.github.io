@@ -38,9 +38,15 @@ class SiteParser(HTMLParser):
         self.jsonld = []
         self._jsonld_depth = 0
         self._jsonld_parts = []
+        self.meta_description = None
+        self.canonical_href = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "meta" and attrs.get("name", "").lower() == "description":
+            self.meta_description = attrs.get("content", "")
+        if tag == "link" and attrs.get("rel", "").lower() == "canonical":
+            self.canonical_href = attrs.get("href", "")
         if "id" in attrs:
             if attrs["id"] in self.ids:
                 failed(f"Duplicate HTML id: {attrs['id']}")
@@ -112,16 +118,6 @@ def check_html():
             passed(f"HTML tags are structurally balanced: {relative_name}")
 
         title_match = re.search(r"<title>(.*?)</title>", source, re.IGNORECASE | re.DOTALL)
-        description_match = re.search(
-            r"""<meta\s+name=["']description["']\s+content=["']([^"']+)["']""",
-            source,
-            re.IGNORECASE
-        )
-        canonical_match = re.search(
-            r"""<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']""",
-            source,
-            re.IGNORECASE
-        )
         if not title_match or not title_match.group(1).strip():
             failed(f"Missing or empty title: {relative_name}")
         else:
@@ -129,12 +125,12 @@ def check_html():
             if title in page_titles:
                 failed(f"Duplicate page title: {title}")
             page_titles.add(title)
-        if not description_match or not description_match.group(1).strip():
+        if not parser.meta_description or not parser.meta_description.strip():
             failed(f"Missing meta description: {relative_name}")
-        if not canonical_match:
+        if not parser.canonical_href:
             failed(f"Missing canonical URL: {relative_name}")
         else:
-            canonical = canonical_match.group(1).strip()
+            canonical = parser.canonical_href.strip()
             if canonical in canonical_urls:
                 failed(f"Duplicate canonical URL: {canonical}")
             canonical_urls.add(canonical)
