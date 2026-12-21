@@ -93,7 +93,11 @@ class SiteParser(HTMLParser):
             self._jsonld_parts.append(data)
 
 def check_html():
-    html_files = [path for path in sorted(ROOT.rglob("*.html")) if not path.name.startswith("google")]
+    # Search-engine ownership verification documents are tokens, not indexable site pages.
+    html_files = [
+        path for path in sorted(ROOT.rglob("*.html"))
+        if not path.name.startswith(("google", "yandex_"))
+    ]
     canonical_urls = set()
     page_titles = set()
 
