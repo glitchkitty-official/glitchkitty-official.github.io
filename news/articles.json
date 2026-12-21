@@ -32,6 +32,37 @@
       }
     },
     {
+      "id": "night-rider-album-sampler",
+      "status": "published",
+      "category": "albums-releases",
+      "datePublished": "2026-12-12",
+      "dateModified": null,
+      "eventDate": "2026-12-12",
+      "featured": false,
+      "en": {
+        "url": "/news/night-rider-album-sampler.html",
+        "title": "NIGHT RIDER — The Album Sampler Is Out",
+        "seoTitle": "NIGHT RIDER — The Album Sampler Is Out | Glitch Kitty News",
+        "socialTitle": "NIGHT RIDER — The Album Sampler Is Out",
+        "socialDescription": "The NIGHT RIDER album sampler is out. Get a first preview of Glitch Kitty’s upcoming 16-track concept album, blending Phonk, Rage, Breakbeat, Cyberpunk Phonk and Electronic Rock.",
+        "description": "The NIGHT RIDER album sampler is out. This first preview introduces Glitch Kitty’s upcoming 16-track concept album, blending Phonk, Rage, Breakbeat, Cyberpunk Phonk and Electronic Rock. The track-by-track release campaign begins February 2, 2027.",
+        "image": "/assets/news/glitch-kitty-night-rider-album-cover.webp",
+        "imageAlt": "NIGHT RIDER album cover by Glitch Kitty — neon-lit night highway artwork",
+        "articleImage": "/assets/news/glitch-kitty-night-rider-album-cover.webp"
+      },
+      "ru": {
+        "url": "/ru/news/night-rider-album-sampler.html",
+        "title": "NIGHT RIDER — опубликован альбомный sampler",
+        "seoTitle": "NIGHT RIDER — опубликован альбомный sampler | Новости Glitch Kitty",
+        "socialTitle": "NIGHT RIDER — опубликован альбомный sampler",
+        "socialDescription": "Sampler альбома NIGHT RIDER уже опубликован. Первое знакомство с концептуальным альбомом Glitch Kitty из 16 треков на стыке Phonk, Rage, Breakbeat, Cyberpunk Phonk и Electronic Rock.",
+        "description": "12 декабря 2026 года Glitch Kitty представила sampler альбома NIGHT RIDER — первое знакомство с концептуальным альбомом из 16 треков на стыке Phonk, Rage, Breakbeat, Cyberpunk Phonk и Electronic Rock. Поэтапный выпуск композиций начнётся 2 февраля 2027 года.",
+        "image": "/assets/news/glitch-kitty-night-rider-album-cover.webp",
+        "imageAlt": "Обложка альбома NIGHT RIDER от Glitch Kitty — неоновая ночная трасса",
+        "articleImage": "/assets/news/glitch-kitty-night-rider-album-cover.webp"
+      }
+    },
+    {
       "id": "cyber-samhain-english-version",
       "status": "published",
       "category": "albums-releases",
