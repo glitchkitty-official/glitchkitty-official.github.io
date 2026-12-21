@@ -82,7 +82,3 @@ html[lang="ru"] .article-visualizer-placeholder__screen strong{font-size:calc(cl
 .megamix-art-placeholder__inner em{color:#a8a8b8;font-size:.65rem;font-style:normal;letter-spacing:.16em}
 .article-embed.megamix-video{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000;margin:28px 0}
 .article-embed.megamix-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-
-
-/* NIGHT RIDER: use the original 16:9 artwork inside the visualizer placeholder. */
-.article-visualizer-placeholder__image{position:absolute;z-index:0;inset:0;display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.62)}
