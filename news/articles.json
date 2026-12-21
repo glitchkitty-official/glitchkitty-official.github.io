@@ -1,6 +1,35 @@
 {
   "articles": [
     {
+      "id": "matrix-on-chill-megamix-release",
+      "status": "published",
+      "category": "music-videos",
+      "datePublished": "2026-12-16",
+      "dateModified": null,
+      "eventDate": null,
+      "featured": false,
+      "en": {
+        "url": "/news/matrix-on-chill-megamix-release.html",
+        "title": "MATRIX ON CHILL — The Complete 15-Track Megamix Is Here",
+        "seoTitle": "MATRIX ON CHILL — The Complete 15-Track Megamix Is Here | Glitch Kitty News",
+        "socialTitle": "MATRIX ON CHILL — The Complete 15-Track Megamix Is Here",
+        "socialDescription": "All 15 tracks of Glitch Kitty's MATRIX ON CHILL album come together in one uninterrupted 43-minute megamix. Dive into a digital journey of neon synth-punk, hyperpop, pop-punk and electronic rock.",
+        "description": "All 15 tracks of Glitch Kitty's MATRIX ON CHILL album come together in one uninterrupted 43-minute megamix. Dive into a digital journey of neon synth-punk, hyperpop, pop-punk and electronic rock.",
+        "image": "/assets/news/glitch-kitty-matrix-on-chill-megamix-15-tracks-youtube-thumbnail.webp",
+        "imageAlt": "Glitch Kitty — MATRIX ON CHILL official 15-track megamix thumbnail"
+      },
+      "ru": {
+        "url": "/ru/news/matrix-on-chill-megamix-release.html",
+        "title": "MATRIX ON CHILL — вышел полный мегамикс из 15 композиций",
+        "seoTitle": "MATRIX ON CHILL — вышел полный мегамикс из 15 композиций | Новости Glitch Kitty",
+        "socialTitle": "MATRIX ON CHILL — вышел полный мегамикс из 15 композиций",
+        "socialDescription": "Все 15 композиций альбома Glitch Kitty MATRIX ON CHILL собраны в одном непрерывном мегамиксе продолжительностью 43 минуты. Цифровой хаос, неоновые синтезаторы, hyperpop, synth-punk и electronic rock — всё музыкальное путешествие в одном видео.",
+        "description": "Все 15 композиций альбома Glitch Kitty MATRIX ON CHILL собраны в одном непрерывном мегамиксе продолжительностью 43 минуты. Цифровой хаос, неоновые синтезаторы, hyperpop, synth-punk и electronic rock — всё музыкальное путешествие в одном видео.",
+        "image": "/assets/news/glitch-kitty-matrix-on-chill-megamix-15-tracks-youtube-thumbnail.webp",
+        "imageAlt": "Glitch Kitty — официальная обложка мегамикса MATRIX ON CHILL из 15 композиций"
+      }
+    },
+    {
       "id": "night-rider-album-announcement",
       "status": "published",
       "category": "albums-releases",
