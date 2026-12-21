@@ -93,7 +93,11 @@ class SiteParser(HTMLParser):
             self._jsonld_parts.append(data)
 
 def check_html():
-    html_files = [path for path in sorted(ROOT.rglob("*.html")) if not path.name.startswith("google")]
+    # Search-engine ownership verification documents are tokens, not indexable site pages.
+    html_files = [
+        path for path in sorted(ROOT.rglob("*.html"))
+        if not path.name.startswith(("google", "yandex_"))
+    ]
     canonical_urls = set()
     page_titles = set()
 
@@ -419,6 +423,34 @@ def check_hreflang():
                 failed(f"Expected exactly one reciprocal en/ru hreflang pair: {relative_name}")
             else:
                 passed(f"Reciprocal hreflang annotations are correct: {relative_name}")
+
+            switch_tags = [
+                tag for tag in re.findall(r"<a\b[^>]*>", source, re.IGNORECASE)
+                if re.search(r"""\bclass=[\"'][^\"']*\blanguage-switch\b[^\"']*[\"']""", tag, re.IGNORECASE)
+            ]
+            target_lang = "ru" if relative_name == english else "en"
+            if english == "index.html":
+                expected_switch_path = "/ru/index.html" if target_lang == "ru" else "/"
+            else:
+                expected_switch_path = ("/ru/" + english) if target_lang == "ru" else ("/" + english)
+            switch_ok = False
+            if len(switch_tags) == 1:
+                tag = switch_tags[0]
+                href = re.search(r"""\bhref=[\"']([^\"']+)[\"']""", tag, re.IGNORECASE)
+                lang_attr = re.search(r"""\blang=[\"'](en|ru)[\"']""", tag, re.IGNORECASE)
+                hreflang_attr = re.search(r"""\bhreflang=[\"'](en|ru)[\"']""", tag, re.IGNORECASE)
+                href_path = href.group(1) if href else ""
+                if href_path and not href_path.startswith("/"):
+                    href_path = "/" + href_path
+                switch_ok = bool(
+                    href_path == expected_switch_path
+                    and lang_attr and lang_attr.group(1).lower() == target_lang
+                    and hreflang_attr and hreflang_attr.group(1).lower() == target_lang
+                )
+            if switch_ok:
+                passed(f"Visible language switch targets the matching translation: {relative_name}")
+            else:
+                failed(f"Visible language switch must target {expected_switch_path} with lang/hreflang={target_lang}: {relative_name}")
 
     for excluded in ("night-rider.html", "ru/night-rider.html"):
         source = (ROOT / excluded).read_text(encoding="utf-8")

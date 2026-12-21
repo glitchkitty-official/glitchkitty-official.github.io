@@ -29,6 +29,7 @@ class PageParser(HTMLParser):
         self.times = []
         self.images = []
         self.anchors = []
+        self.language_switches = []
         self.jsonld = []
         self.in_jsonld = False
         self.jsonld_text = []
@@ -51,6 +52,8 @@ class PageParser(HTMLParser):
             self.images.append(a["src"])
         elif tag == "a" and a.get("href"):
             self.anchors.append(a["href"])
+            if "language-switch" in (a.get("class") or "").split():
+                self.language_switches.append(a)
         elif tag == "script" and a.get("type") == "application/ld+json":
             self.in_jsonld = True
             self.jsonld_text = []
@@ -179,6 +182,20 @@ def validate_page(article, lang, errors):
         found = [x.get("href") for x in parser.links if x.get("rel", "").lower() == "alternate" and x.get("hreflang") == hreflang]
         if found != [href]:
             errors.append(f"{label}: hreflang {hreflang} must point to {href}")
+
+    target_lang = "ru" if lang == "en" else "en"
+    expected_switch = article[target_lang]["url"]
+    if len(parser.language_switches) != 1:
+        errors.append(f"{label}: exactly one visible language switch is required")
+    else:
+        switch = parser.language_switches[0]
+        if (switch.get("href") != expected_switch or switch.get("lang") != target_lang
+                or switch.get("hreflang") != target_lang):
+            errors.append(
+                f"{label}: visible language switch must target {expected_switch} "
+                f"with lang/hreflang={target_lang}"
+            )
+
     if article["datePublished"] not in parser.times:
         errors.append(f"{label}: visible publication time must use datePublished")
     if "example.invalid" in raw or re.search(r"\{\{[^{}]+\}\}", raw):
