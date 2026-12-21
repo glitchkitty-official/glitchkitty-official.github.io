@@ -425,8 +425,8 @@ def check_hreflang():
                 passed(f"Reciprocal hreflang annotations are correct: {relative_name}")
 
             switch_tags = [
-                tag for tag in re.findall(r"<a\\b[^>]*>", source, re.IGNORECASE)
-                if re.search(r"""\\bclass=[\"'][^\"']*\\blanguage-switch\\b[^\"']*[\"']""", tag, re.IGNORECASE)
+                tag for tag in re.findall(r"<a\b[^>]*>", source, re.IGNORECASE)
+                if re.search(r"""\bclass=[\"'][^\"']*\blanguage-switch\b[^\"']*[\"']""", tag, re.IGNORECASE)
             ]
             target_lang = "ru" if relative_name == english else "en"
             if english == "index.html":
@@ -436,9 +436,9 @@ def check_hreflang():
             switch_ok = False
             if len(switch_tags) == 1:
                 tag = switch_tags[0]
-                href = re.search(r"""\\bhref=[\"']([^\"']+)[\"']""", tag, re.IGNORECASE)
-                lang_attr = re.search(r"""\\blang=[\"'](en|ru)[\"']""", tag, re.IGNORECASE)
-                hreflang_attr = re.search(r"""\\bhreflang=[\"'](en|ru)[\"']""", tag, re.IGNORECASE)
+                href = re.search(r"""\bhref=[\"']([^\"']+)[\"']""", tag, re.IGNORECASE)
+                lang_attr = re.search(r"""\blang=[\"'](en|ru)[\"']""", tag, re.IGNORECASE)
+                hreflang_attr = re.search(r"""\bhreflang=[\"'](en|ru)[\"']""", tag, re.IGNORECASE)
                 href_path = href.group(1) if href else ""
                 if href_path and not href_path.startswith("/"):
                     href_path = "/" + href_path
