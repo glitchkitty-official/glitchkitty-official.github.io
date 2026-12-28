@@ -220,6 +220,42 @@
         font-size: .72rem;
       }
     }
+
+    /* Optional language suggestion; never overlays the page or redirects visitors. */
+    .language-suggestion[hidden] { display: none; }
+    .language-suggestion {
+      display: flex; align-items: center; justify-content: center;
+      gap: 4px 12px; flex-wrap: wrap;
+      width: fit-content; max-width: calc(100% - 24px);
+      margin: 8px auto 0; padding: 3px 6px 3px 12px;
+      background: #11111a; border: 1px solid rgba(0,240,255,.42);
+      border-radius: 8px; color: var(--text); font-size: .84rem; line-height: 1.35;
+    }
+    .language-suggestion__link {
+      display: inline-flex; align-items: center; min-height: 44px;
+      color: var(--cyan); font-weight: 700; text-underline-offset: 3px;
+    }
+    .language-suggestion__close {
+      display: inline-grid; place-items: center; flex: 0 0 44px;
+      width: 44px; height: 44px; padding: 0; border: 0;
+      background: transparent; color: var(--muted); font: inherit;
+      font-size: 1.5rem; cursor: pointer;
+    }
+    .language-suggestion__link:hover, .language-suggestion__close:hover { color: #fff; }
+    .language-suggestion__close:focus-visible {
+      outline: 2px solid var(--cyan); outline-offset: -3px;
+    }
+    @media (max-width: 420px) {
+      .language-suggestion { gap: 2px 8px; padding-left: 8px; font-size: .78rem; }
+    }
+    @media (max-width: 360px) {
+      .language-suggestion:not([hidden]) {
+        display: grid; grid-template-columns: minmax(0, 1fr) 44px;
+        gap: 0 8px; justify-items: start;
+      }
+      .language-suggestion__link { grid-column: 1; grid-row: 2; }
+      .language-suggestion__close { grid-column: 2; grid-row: 1 / span 2; }
+    }
   </style>
   <link rel="stylesheet" href="language.css">
   <link rel="stylesheet" href="/assets/css/night-rider-feature.css">
@@ -248,6 +284,61 @@
   </div>
 
   <main id="main">
+    <aside class="language-suggestion" id="language-suggestion" lang="ru" aria-label="Выбор языка" hidden>
+      <span>На русском удобнее?</span>
+      <a class="language-suggestion__link" href="/ru/" hreflang="ru">Перейти на русский</a>
+      <button class="language-suggestion__close" type="button" aria-label="Закрыть подсказку">×</button>
+    </aside>
+    <script>
+      (() => {
+        const key = 'gk-language-suggestion-v1';
+        const prompt = document.getElementById('language-suggestion');
+        const russianLink = prompt.querySelector('a');
+        const close = prompt.querySelector('button');
+        const navSwitch = document.querySelector('.language-switch');
+        let decided = false;
+
+        function hasChoice() {
+          if (decided) return true;
+          for (const name of ['localStorage', 'sessionStorage']) {
+            try { if (window[name].getItem(key)) return true; } catch {}
+          }
+          return false;
+        }
+
+        function remember(choice) {
+          decided = true;
+          for (const name of ['localStorage', 'sessionStorage']) {
+            try { window[name].setItem(key, choice); } catch {}
+          }
+          prompt.hidden = true;
+        }
+
+        function update() {
+          // Returning from the Russian site signals an intentional language choice.
+          if (document.referrer && !hasChoice()) {
+            try {
+              const ref = new URL(document.referrer);
+              if (ref.origin === location.origin && /^\/ru(?:\/|$)/.test(ref.pathname)) {
+                remember('en');
+              }
+            } catch {}
+          }
+          const language = navigator.languages?.[0] || navigator.language || '';
+          prompt.hidden = hasChoice() || !/^ru(?:-|_|$)/i.test(language);
+        }
+
+        russianLink.addEventListener('click', () => remember('ru'));
+        navSwitch?.addEventListener('click', () => remember('ru'));
+        close.addEventListener('click', () => {
+          const keyboardFocus = close.matches(':focus-visible');
+          remember('dismissed');
+          if (keyboardFocus) navSwitch?.focus({ preventScroll: true });
+        });
+        window.addEventListener('pageshow', update);
+        update();
+      })();
+    </script>
     <section class="hero" id="home">
       <div class="shell">
         <div class="hero-inner">
