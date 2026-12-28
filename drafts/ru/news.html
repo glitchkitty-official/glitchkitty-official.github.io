@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080d">
+  <meta name="robots" content="noindex,nofollow">
+  <title>[Черновик] Новости и события Glitch Kitty | Официальные обновления</title>
+  <meta name="description" content="Официальные новости Glitch Kitty: важные события, объявления, музыкальные релизы и обновления проекта.">
+  <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Новости и события Glitch Kitty | Официальные обновления">
+  <meta property="og:description" content="Официальные новости Glitch Kitty: важные события, объявления, музыкальные релизы и обновления проекта.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/banners/glitch-kitty-main-banner.webp">
+  <meta property="og:image:alt" content="Официальный неоновый визуал Glitch Kitty">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Новости и события Glitch Kitty | Официальные обновления">
+  <meta name="twitter:description" content="Официальные новости Glitch Kitty: важные события, объявления, музыкальные релизы и обновления проекта.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/glitchkitty-official/glitchkitty-assets/main/banners/glitch-kitty-main-banner.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/album.css">
+  <link rel="stylesheet" href="/language.css">
+  <link rel="stylesheet" href="/assets/css/news.css?v=117d67c">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+  <div class="topbar"><nav class="nav shell" aria-label="Основная навигация">
+      <a class="brand" href="/ru/" aria-label="Главная Glitch Kitty">GLITCH <span>KITTY</span></a>
+      <div class="navlinks">
+        <a href="/ru/music.html">Музыка</a>
+        <a href="/ru/project-history.html">История проекта</a>
+        <a href="/drafts/ru/news.html" aria-current="page">Новости и события</a>
+        <a href="/ru/#discover">Обзор</a>
+        <a href="/ru/#about">О проекте</a>
+        <a href="/ru/#follow">Соцсети</a>
+        <a class="language-switch" href="/drafts/news.html" lang="en" hreflang="en" aria-label="English version">EN</a>
+      </div>
+    </nav></div>
+  <main id="main" class="news-archive" data-news-archive>
+    <section class="news-intro">
+      <div class="shell">
+        <span class="eyebrow">НОВЫЕ СИГНАЛЫ</span>
+        <h1>Новости и события</h1>
+        <p class="news-intro-copy">Важные объявления, новости о релизах и значимые обновления Glitch Kitty.</p>
+      </div>
+    </section>
+
+    <!-- Раздел скрыт, пока не появится настоящая избранная публикация. -->
+    <section class="news-section news-featured-section shell" data-featured-section aria-labelledby="featured-heading" hidden>
+      <div class="news-section-heading">
+        <div><span class="section-kicker">В ФОКУСЕ</span><h2 id="featured-heading">Избранная публикация</h2></div>
+      </div>
+      <!-- Добавь сюда реальную статью с data-news-card и data-featured-article. -->
+    </section>
+
+    <section class="news-section shell" id="latest-publications" aria-labelledby="latest-heading">
+      <div class="news-section-heading">
+        <div><span class="section-kicker">СВЕЖИЕ СИГНАЛЫ</span><h2 id="latest-heading">Последние публикации</h2></div>
+        <a class="news-rss-link" href="/ru/feed.xml" type="application/rss+xml">RSS-лента</a>
+      </div>
+
+      <form class="news-controls" data-news-filters role="search" aria-label="Поиск и фильтрация новостей">
+        <div class="news-control news-control--search">
+          <label for="news-search">Поиск по публикациям</label>
+          <input id="news-search" type="search" data-news-search placeholder="Название, описание или категория" autocomplete="off">
+        </div>
+        <div class="news-control">
+          <label for="news-category">Категория</label>
+          <select id="news-category" data-news-category>
+            <option value="">Все категории</option>
+            <option value="announcements">Объявления</option>
+            <option value="albums-releases">Альбомы и релизы</option>
+            <option value="music-videos">Музыкальные видео</option>
+            <option value="project-updates">Новости проекта</option>
+            <option value="behind-the-music">За кулисами музыки</option>
+          </select>
+        </div>
+        <div class="news-control">
+          <label for="news-year">Год публикации</label>
+          <select id="news-year" data-news-year><option value="">Все годы</option></select>
+        </div>
+        <div class="news-control">
+          <label for="news-sort">Сортировка</label>
+          <select id="news-sort" data-news-sort>
+            <option value="newest">Сначала новые</option>
+            <option value="oldest">Сначала старые</option>
+          </select>
+        </div>
+        <button class="news-clear" type="button" data-news-clear>Сбросить фильтры</button>
+      </form>
+      <p class="news-results-status" data-results-status role="status" aria-live="polite"></p>
+
+      <div class="news-grid" data-news-grid>
+        <!-- DRAFT-CARDS:START -->
+        <!-- DRAFT-CARDS:END -->
+<article class="news-card" data-news-card data-category="albums-releases" data-date="2026-12-28" data-search="neon snow неоновый снег русский новогодний сингл russian new year single 2027 glitch kitty cyber pop synth-punk electronic rock"><a class="news-card__link" href="/ru/news/neon-snow-russian-single-release.html"><div class="news-card__media news-card__media--snow"><img src="/assets/covers/singles/preview/glitch-kitty-neonovyy-sneg.webp" alt="Glitch Kitty — официальная обложка новогоднего сингла «Неоновый снег»" width="1254" height="1254" loading="lazy" decoding="async"></div><div class="news-card__body"><div class="news-card__meta"><time datetime="2026-12-28">28 декабря 2026 года</time><span class="news-category">Музыкальный релиз</span></div><h3 data-article-title>«Неоновый снег» — новогодний сингл Glitch Kitty уже вышел</h3><p class="news-card__excerpt" data-article-excerpt>Стираем битые файлы прошлого и встречаем 2027 год на полной мощности! «Неоновый снег» — мой новогодний подарок всем, кто готов танцевать до самого утра.</p><span class="news-read-more">Читать публикацию ↗</span></div></a></article>
+<article class="news-card news-card--16x9" data-news-card data-category="music-videos" data-date="2026-12-16" data-search="matrix on chill megamix 15 tracks 43 minutes neon synth-punk hyperpop pop-punk electronic rock lowgrid"><a class="news-card__link" href="/ru/news/matrix-on-chill-megamix-release.html"><div class="news-card__media"><img src="/assets/news/glitch-kitty-matrix-on-chill-megamix-15-tracks-youtube-thumbnail.webp" alt="Glitch Kitty — официальная обложка мегамикса MATRIX ON CHILL из 15 композиций" width="1280" height="720" loading="lazy" decoding="async"></div><div class="news-card__body"><div class="news-card__meta"><time datetime="2026-12-16">16 декабря 2026 года</time><span class="news-category">Музыкальные видео</span></div><h3 data-article-title>MATRIX ON CHILL — вышел полный мегамикс из 15 композиций</h3><p class="news-card__excerpt" data-article-excerpt>Все 15 композиций альбома Glitch Kitty MATRIX ON CHILL собраны в одном непрерывном мегамиксе продолжительностью 43 минуты. Цифровой хаос, неоновые синтезаторы, hyperpop, synth-punk и electronic rock — всё музыкальное путешествие в одном видео.</p><span class="news-read-more">Читать публикацию ↗</span></div></a></article>
+
+<article class="news-card" data-news-card data-category="albums-releases" data-date="2026-11-04" data-search="matrix on chill матрица на чиле staged release 15 tracks bubblegum focus hyperpop synth-punk heavy 808 lowgrid"><a class="news-card__link" href="/ru/news/matrix-on-chill-staged-release-begins.html"><div class="news-card__media"><img src="/assets/news/glitch-kitty-matrix-on-chill-release-campaign.webp" alt="Glitch Kitty — визуал релизной кампании англоязычного альбома MATRIX ON CHILL" width="1672" height="941" loading="lazy" decoding="async"></div><div class="news-card__body"><div class="news-card__meta"><time datetime="2026-11-04">4 ноября 2026 года</time><span class="news-category">Альбомы и релизы</span></div><h3 data-article-title>MATRIX ON CHILL: цифровой хаос выходит на свободу</h3><p class="news-card__excerpt" data-article-excerpt>Glitch Kitty начинает поэтапный выпуск самостоятельного англоязычного альбома из 15 треков на стыке Hyperpop, Synth-Punk, Bubblegum Focus и Heavy 808.</p><span class="news-read-more">Читать публикацию ↗</span></div></a></article>
+<article class="news-card" data-news-card data-category="albums-releases" data-date="2026-10-30" data-search="cyber samhain английская версия хэллоуинский сингл dark synth-punk witch house aggressive hyperpop 138 bpm lowgrid"><a class="news-card__link" href="/ru/news/cyber-samhain-english-version.html"><div class="news-card__media"><img src="/assets/covers/singles/preview/glitch-kitty-cyber-samhain.webp" alt="Обложка сингла Glitch Kitty «Cyber Samhain»" width="1254" height="1254" loading="lazy" decoding="async"></div><div class="news-card__body"><div class="news-card__meta"><time datetime="2026-10-30">30 октября 2026 года</time><span class="news-category">Синглы и тематические релизы</span></div><h3 data-article-title>Cyber Samhain: хэллоуинский кошмар выходит на английский</h3><p class="news-card__excerpt" data-article-excerpt>Самостоятельная англоязычная версия со своим текстом, выпущенная в рамках той же тёмной хэллоуинской концепции.</p><span class="news-read-more">Читать публикацию ↗</span></div></a></article>
+<article class="news-card" data-news-card data-category="albums-releases" data-date="2026-10-28" data-search="cyber samhain кибер самайн хэллоуинский сингл dark synth-punk witch house aggressive hyperpop 138 bpm lowgrid"><a class="news-card__link" href="/ru/news/cyber-samhain-halloween-single.html"><div class="news-card__media"><img src="/assets/covers/singles/preview/glitch-kitty-kiber-samayn.webp" alt="Обложка сингла Glitch Kitty «Кибер-Самайн»" width="1254" height="1254" loading="lazy" decoding="async"></div><div class="news-card__body"><div class="news-card__meta"><time datetime="2026-10-28">28 октября 2026 года</time><span class="news-category">Синглы и тематические релизы</span></div><h3 data-article-title>Кибер-Самайн — хэллоуинский цифровой рейв от Glitch Kitty</h3><p class="news-card__excerpt" data-article-excerpt>Полноценный русскоязычный хэллоуинский сингл на стыке Dark Synth-Punk, Witch House и агрессивного Hyperpop. Cyber Samhain — его международное название.</p><span class="news-read-more">Читать публикацию ↗</span></div></a></article>
+<article class="news-card" data-news-card data-category="albums-releases" data-date="2026-10-24" data-search="my ai abuser matrix on chill полноценная версия трек-превью 152 bpm digital glitch-core rage trap drift phonk lowgrid"><a class="news-card__link" href="/ru/news/my-ai-abuser-full-track-preview.html"><div class="news-card__media"><img src="/assets/news/my-ai-abuser-full-track-preview-cover.webp" alt="Квадратная обложка полной версии My AI Abuser от Glitch Kitty" width="1200" height="1200" loading="lazy" decoding="async"></div><div class="news-card__body"><div class="news-card__meta"><time datetime="2026-10-24">24 октября 2026 года</time><span class="news-category">Альбомы и релизы</span></div><h3 data-article-title>My AI Abuser — полноценный трек-превью перед стартом выпуска Matrix on Chill</h3><p class="news-card__excerpt" data-article-excerpt>Полная версия композиции из Matrix on Chill продолжительностью 3:24, впервые опубликованная 24 октября 2026 года перед постепенным выпуском альбома.</p><span class="news-read-more">Читать публикацию ↗</span></div></a></article>
+
+
+<article class="news-card" data-news-card data-category="albums-releases" data-date="2026-12-15" data-search="night rider the night is calling новый альбом фонк phonk rage breakbeat cyberpunk phonk electronic rock lowgrid выпуск треков 2 февраля 2027"><a class="news-card__link" href="/ru/news/night-rider-album-announcement.html"><div class="news-card__media"><img src="/assets/news/glitch-kitty-night-rider-album-announcement-2027.webp" alt="Анонс альбома NIGHT RIDER — промоарт с неоновой ночной трассой от Glitch Kitty" width="1672" height="941" loading="lazy" decoding="async"></div><div class="news-card__body"><div class="news-card__meta"><time datetime="2026-12-15">15 декабря 2026 года</time><span class="news-category">Альбомы и релизы</span></div><h3 data-article-title>NIGHT RIDER — THE NIGHT IS CALLING</h3><p class="news-card__excerpt" data-article-excerpt>Glitch Kitty анонсирует NIGHT RIDER — концептуальный альбом из 16 треков на стыке Phonk, Rage, Breakbeat, Cyberpunk Phonk и Electronic Rock. Выпуск первых треков начнётся 2 февраля 2027 года.</p><span class="news-read-more">Читать публикацию ↗</span></div></a></article>
+<article class="news-card" data-news-card data-category="albums-releases" data-date="2026-12-12" data-search="night rider альбомный sampler семплер 16 треков phonk rage breakbeat cyberpunk phonk electronic rock"><a class="news-card__link" href="/ru/news/night-rider-album-sampler.html"><div class="news-card__media"><img src="/assets/news/glitch-kitty-night-rider-album-cover.webp" alt="Обложка альбома NIGHT RIDER от Glitch Kitty — неоновая ночная трасса" width="1672" height="941" loading="lazy" decoding="async"></div><div class="news-card__body"><div class="news-card__meta"><time datetime="2026-12-12">12 декабря 2026 года</time><span class="news-category">Альбомы и релизы</span></div><h3 data-article-title>NIGHT RIDER — опубликован альбомный sampler</h3><p class="news-card__excerpt" data-article-excerpt>Первое музыкальное знакомство с будущим концептуальным альбомом Glitch Kitty из 16 треков в стилях Phonk, Rage, Breakbeat, Cyberpunk Phonk и Electronic Rock.</p><span class="news-read-more">Читать публикацию ↗</span></div></a></article>
+
+<article class="news-card" data-news-card data-category="albums-releases" data-date="2026-12-08" data-search="MATRIX ON CHILL Glitch Kitty Матрица на чиле полный альбом 15 треков завершение релизной кампании Hyperpop Synth-Punk Bubblegum Focus Heavy 808 Lowgrid"><a class="news-card__link" href="/ru/news/matrix-on-chill-release-complete.html"><div class="news-card__media"><img src="/assets/news/glitch-kitty-matrix-on-chill-full-album-release-complete.webp" alt="Glitch Kitty — обложка полного релиза альбома MATRIX ON CHILL" width="1672" height="941" loading="lazy" decoding="async"></div><div class="news-card__body"><div class="news-card__meta"><time datetime="2026-12-08">8 декабря 2026 года</time><span class="news-category">Альбомы и релизы</span></div><h3 data-article-title>MATRIX ON CHILL: релизная кампания завершена</h3><p class="news-card__excerpt" data-article-excerpt>Поэтапный выпуск англоязычного альбома MATRIX ON CHILL завершён: все 15 композиций теперь опубликованы и доступны в полном альбомном плейлисте.</p><span class="news-read-more">Читать публикацию ↗</span></div></a></article>
+
+
+<article class="news-card" data-news-card data-category="music-videos" data-date="2026-10-08" data-search="midnight drift полуночный дрифт complete full album megamix 16 tracks 53:08 drift phonk breakbeat synth-punk lowgrid"><a class="news-card__link" href="/ru/news/midnight-drift-full-album-megamix.html"><div class="news-card__media"><img src="/assets/news/midnight-drift-full-album-megamix-cover.webp" alt="Квадратная обложка полного альбомного мегамикса «ПОЛУНОЧНЫЙ ДРИФТ» от Glitch Kitty" loading="lazy" decoding="async"></div><div class="news-card__body"><div class="news-card__meta"><time datetime="2026-10-08">8 октября 2026 года</time><span class="news-category">Музыкальные видео</span></div><h3 data-article-title>«ПОЛУНОЧНЫЙ ДРИФТ» — вышел полный мегамикс из 16 треков</h3><p class="news-card__excerpt" data-article-excerpt>Glitch Kitty представляет все 16 композиций альбома в непрерывном мегамиксе продолжительностью 53 минуты и 8 секунд.</p><span class="news-read-more">Читать публикацию ↗</span></div></a></article>
+<article class="news-card" data-news-card data-category="albums-releases" data-date="2026-10-06" data-search="matrix on chill international edition официальный альбомный семплер семь фрагментов англоязычный альбом hyperpop synth-punk chiptune electronic rock lowgrid">
+<a class="news-card__link" href="/ru/news/matrix-on-chill-international-album-sampler.html">
+<div class="news-card__media"><img src="/assets/news/matrix-on-chill-international-album-sampler-cover.webp" alt="Официальная обложка семплера MATRIX ON CHILL (International Edition) от Glitch Kitty" width="1920" height="1080" loading="lazy" decoding="async"></div>
+<div class="news-card__body"><div class="news-card__meta"><time datetime="2026-10-06">6 октября 2026 года</time><span class="news-category">Альбомы и релизы</span></div>
+<h3 data-article-title>MATRIX ON CHILL (International Edition): представлен официальный альбомный семплер</h3><p class="news-card__excerpt" data-article-excerpt>Glitch Kitty представляет официальный семплер самостоятельного англоязычного альбома: семь коротких фрагментов выбранных композиций.</p><span class="news-read-more">Читать публикацию ↗</span></div>
+</a></article>
+<article class="news-card" data-news-card data-category="albums-releases" data-date="2026-10-04" data-search="полуночный дрифт midnight drift завершение поэтапного выпуска 16 треков phonk rage breakbeat cyberpunk phonk electronic rock lowgrid youtube"><a class="news-card__link" href="/ru/news/midnight-drift-release-complete.html"><div class="news-card__media"><img src="/assets/news/polunochnyj-drift-album-cover.webp" alt="Официальная квадратная обложка альбома Glitch Kitty «Полуночный дрифт»" width="1254" height="1254" loading="lazy" decoding="async"></div><div class="news-card__body"><div class="news-card__meta"><time datetime="2026-10-04">4 октября 2026 года</time><span class="news-category">Альбомы и релизы</span></div><h3 data-article-title>«Полуночный дрифт»: Glitch Kitty завершила поэтапный выпуск альбома</h3><p class="news-card__excerpt" data-article-excerpt>Glitch Kitty завершила постепенный выпуск альбома «Полуночный дрифт». Все 16 треков теперь доступны в официальном плейлисте YouTube.</p><span class="news-read-more">Читать публикацию ↗</span></div></a></article>
+
+<article class="news-card" data-news-card data-category="albums-releases" data-date="2026-09-04" data-search="полуночный дрифт midnight drift второй русскоязычный альбом 16 треков phonk rage breakbeat cyberpunk phonk electronic rock lowgrid постепенный выпуск youtube"><a class="news-card__link" href="/ru/news/midnight-drift-release-begins.html"><div class="news-card__media"><img src="/assets/news/midnight-drift-release-campaign.webp" alt="Официальный широкоформатный визуал релизной кампании альбома Glitch Kitty «Полуночный дрифт»" width="1024" height="576" loading="lazy" decoding="async"></div><div class="news-card__body"><div class="news-card__meta"><time datetime="2026-09-04">4 сентября 2026 года</time><span class="news-category">Альбомы и релизы</span></div><h3 data-article-title>«Полуночный дрифт»: Glitch Kitty начинает поэтапный выпуск второго альбома</h3><p class="news-card__excerpt" data-article-excerpt>4 сентября 2026 года Glitch Kitty начала поэтапную публикацию альбома «Полуночный дрифт» на YouTube. 16 треков на стыке Phonk, Rage, Breakbeat и Electronic Rock.</p><span class="news-read-more">Читать публикацию ↗</span></div></a></article>
+
+<article class="news-card" data-news-card data-category="albums-releases" data-date="2026-08-28" data-search="class overridden школьный бунт back to school школа hyperpop punk aggressive breakbeat hyperpop rage street punk street rats lowgrid"><a class="news-card__link" href="/ru/news/class-overridden.html"><div class="news-card__media"><img src="/assets/covers/singles/preview/glitch-kitty-class-overridden.webp" alt="Обложка сингла Glitch Kitty «Class Overridden»" width="1254" height="1254" loading="lazy" decoding="async"></div><div class="news-card__body"><div class="news-card__meta"><time datetime="2026-08-28">28 августа 2026 года</time><span class="news-category">Альбомы и релизы</span></div><h3 data-article-title>Class Overridden — школьный бунт под Hyperpop Punk от Glitch Kitty</h3><p class="news-card__excerpt" data-article-excerpt>Class Overridden — дерзкий Back to School гимн Glitch Kitty на стыке агрессивного Breakbeat, Hyperpop Rage и Street Punk. Звуковой тизер будущего альбома STREET RATS.</p><span class="news-read-more">Читать публикацию ↗</span></div></a></article>
+
+<article class="news-card" data-news-card data-category="albums-releases" data-date="2026-08-26" data-search="первый звонок закоротило first bell short circuited 1 сентября школа тематический самостоятельный сингл street rats брейкбит уличный панк бунтарская электронная музыка lowgrid"><a class="news-card__link" href="/ru/news/first-bell-short-circuited.html"><div class="news-card__media"><img src="/assets/covers/singles/preview/glitch-kitty-pervyy-zvonok-zakorotil.webp" alt="Обложка сингла Glitch Kitty «Первый звонок закоротило»" width="1254" height="1254" loading="lazy" decoding="async"></div><div class="news-card__body"><div class="news-card__meta"><time datetime="2026-08-26">26 августа 2026 года</time><span class="news-category">Альбомы и релизы</span></div><h3 data-article-title>Первый звонок закоротило — тематический сингл Glitch Kitty к 1 сентября</h3><p class="news-card__excerpt" data-article-excerpt>Самостоятельный тематический сингл Glitch Kitty к 1 сентября: агрессивный брейкбит, уличный панк и бунтарская энергия в рамках музыкального концепта Street Rats.</p><span class="news-read-more">Читать публикацию ↗</span></div></a></article>
+
+<article class="news-card" data-news-card data-category="music-videos" data-date="2026-08-22" data-search="матрица на чиле matrix on chilla полноформатный мегамикс 44:19 15 треков аудиовизуальный визуализатор переходы русский дебютный альбом hyperpop synth-punk bubblegum focus heavy 808 lowgrid"><a class="news-card__link" href="/ru/news/matrix-on-chilla-full-album-megamix.html"><div class="news-card__media"><img src="/assets/news/matritsa-na-chile-cover-ru.webp" alt="Официальная квадратная обложка альбома «Матрица на Чиле»" width="1200" height="1200" loading="lazy" decoding="async"></div><div class="news-card__body"><div class="news-card__meta"><time datetime="2026-08-22">22 августа 2026 года</time><span class="news-category">Музыкальные видео</span></div><h3 data-article-title>«Матрица на Чиле»: Glitch Kitty объединяет все 15 треков в непрерывный альбомный мегамикс</h3><p class="news-card__excerpt" data-article-excerpt>22 августа 2026 года Glitch Kitty представила непрерывный мегамикс «Матрицы на Чиле»: все 15 треков объединены в аудиовизуальную версию продолжительностью 44:19.</p><span class="news-read-more">Читать публикацию ↗</span></div></a></article>
+
+<article class="news-card" data-news-card data-category="albums-releases" data-date="2026-08-16" data-search="полуночный дрифт midnight drift второй русскоязычный альбом сэмплер phonk rage breakbeat cyberpunk phonk electronic rock lowgrid youtube 4 сентября"><a class="news-card__link" href="/ru/news/polunochnyj-drift-anons-albomnogo-semplera.html"><div class="news-card__media"><img src="/assets/news/polunochnyj-drift-album-cover.webp" alt="Официальная квадратная обложка альбома «Полуночный дрифт»" width="1200" height="1200" loading="lazy" decoding="async"></div><div class="news-card__body"><div class="news-card__meta"><time datetime="2026-08-16">16 августа 2026 года</time><span class="news-category">Альбомы и релизы</span></div><h3 data-article-title>«Полуночный дрифт»: Glitch Kitty представляет новый альбом и объявляет дату начала релиза</h3><p class="news-card__excerpt" data-article-excerpt>Glitch Kitty представляет второй альбом «Полуночный дрифт» в официальном сэмплере и объявляет 4 сентября датой начала постепенного выпуска треков на YouTube.</p><span class="news-read-more">Читать публикацию ↗</span></div></a></article>
+
+<article class="news-card" data-news-card data-category="albums-releases" data-date="2026-08-14" data-search="матрица на чиле matrix on chilla дебютный альбом завершение релизной кампании последний трек 15 треков youtube hyperpop русский hyperpop russian hyperpop synth-punk bubblegum focus heavy 808"><a class="news-card__link" href="/ru/news/matrix-on-chilla-release-campaign-complete.html"><div class="news-card__media"><img src="/assets/news/matritsa-na-chile-cover-ru.webp" alt="Официальная обложка альбома «Матрица на Чиле»" width="1200" height="1200" loading="lazy" decoding="async"></div><div class="news-card__body"><div class="news-card__meta"><time datetime="2026-08-14">14 августа 2026 года</time><span class="news-category">Альбомы и релизы</span></div><h3 data-article-title>«Матрица на Чиле»: Glitch Kitty завершает релизную кампанию дебютного альбома</h3><p class="news-card__excerpt" data-article-excerpt>14 августа 2026 года вышел заключительный трек, завершив постепенную публикацию на YouTube всех 15 композиций дебютного альбома «Матрица на Чиле».</p><span class="news-read-more">Читать публикацию ↗</span></div></a></article>
+        <article class="news-card" data-news-card data-category="albums-releases" data-date="2026-07-01" data-search="матрица на чиле matrix on chilla дебютный концептуальный альбом постепенный выпуск youtube hyperpop russian hyperpop русский hyperpop synth-punk bubblegum focus heavy 808">
+          <a class="news-card__link" href="/ru/news/matrix-on-chilla-release-begins.html">
+            <div class="news-card__media"><img src="/assets/news/matritsa-na-chile-cover-ru.webp" alt="Официальная обложка альбома «Матрица на Чиле»" width="1200" height="1200" loading="lazy" decoding="async"></div>
+            <div class="news-card__body">
+              <div class="news-card__meta"><time datetime="2026-07-01">1 июля 2026 года</time><span class="news-category">Альбомы и релизы</span></div>
+              <h3 data-article-title>«Матрица на Чиле»: Glitch Kitty начинает постепенный выпуск дебютного альбома</h3>
+              <p class="news-card__excerpt" data-article-excerpt>1 июля 2026 года Glitch Kitty начала постепенную публикацию на YouTube треков завершённого дебютного концептуального альбома «Матрица на Чиле».</p>
+              <span class="news-read-more">Читать публикацию ↗</span>
+            </div>
+          </a>
+        </article>
+      </div>
+      <div class="news-empty-state" data-no-results role="status" aria-live="polite" hidden>
+        <strong>Ничего не найдено</strong>
+        <p>Измени поисковый запрос или параметры фильтрации.</p>
+      </div>
+      <p class="news-results-status" data-latest-empty hidden>Новых публикаций пока нет.</p>
+    </section>
+
+    <section class="news-section shell" aria-labelledby="archive-heading">
+      <div class="news-archive-navigation">
+        <h2 id="archive-heading">Архив публикаций</h2>
+        <ul class="news-year-list" data-archive-years hidden></ul>
+        <p class="news-results-status" data-archive-years-empty hidden>Навигация по годам появится после первых публикаций.</p>
+      </div>
+    </section>
+  </main>
+  <footer id="follow">
+    <div class="shell footer-inner">
+      <div class="footer-copy">
+        <span>© <span id="year">2026</span> Glitch Kitty. All rights reserved.</span>
+      <span>Independent sound. Unfiltered signal.</span>
+      </div>
+      <div class="footer-follow" aria-label="Official platforms">
+        <div class="footer-follow-group" aria-label="Social platforms">
+          <span class="footer-follow-label">SOCIAL</span>
+          <div class="footer-socials">
+          <a href="https://www.youtube.com/@GlitchKittyNeon" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><img src="/assets/icons/youtube.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a href="https://www.instagram.com/glitch_kitty_neon/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><img src="/assets/icons/instagram.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a href="https://www.facebook.com/glitch.kitty.neon/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><img src="/assets/icons/facebook.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a href="https://vk.ru/glitch_kitty_neon" target="_blank" rel="noopener noreferrer" aria-label="VK" title="VK"><img src="/assets/icons/vk.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          </div>
+        </div>
+        <div class="footer-follow-group" aria-label="Music platforms">
+          <span class="footer-follow-label">MUSIC</span>
+          <div class="footer-socials">
+          <a href="https://soundcloud.com/glitch-kitty-neon" target="_blank" rel="noopener noreferrer" aria-label="SoundCloud" title="SoundCloud"><img src="/assets/icons/soundcloud.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a class="footer-soundclick-icon" href="https://www.soundclick.com/GlitchKitty" target="_blank" rel="noopener noreferrer" aria-label="SoundClick" title="SoundClick"><img src="https://static.soundclick.com/images/icons/favIcon.png?v=2022" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a href="https://open.spotify.com/artist/3Uxngqd4y2qWxHNVhdAXjY" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify"><img src="/assets/icons/spotify.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a href="https://link.deezer.com/s/34YfjFsXUhaelXhJNNJAO" target="_blank" rel="noopener noreferrer" aria-label="Deezer" title="Deezer"><img src="/assets/icons/deezer.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a href="https://music.indiefy.net/artist/glitch-kitty" target="_blank" rel="noopener noreferrer" aria-label="Indiefy" title="Indiefy"><img src="https://indiefy.net/favicon.ico" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a href="https://genius.com/artists/Glitch-kitty" target="_blank" rel="noopener noreferrer" aria-label="Genius" title="Genius"><img src="/assets/icons/genius.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          <a href="https://musicbrainz.org/artist/44ab9257-fbdc-4b95-a648-80dde99e5fc6" target="_blank" rel="noopener noreferrer" aria-label="MusicBrainz" title="MusicBrainz"><img src="/assets/icons/musicbrainz.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy" decoding="async"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/news.js" defer></script>
+</body>
+</html>
