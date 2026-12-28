@@ -1,6 +1,37 @@
 {
   "articles": [
     {
+      "id": "neon-snow-russian-single-release",
+      "status": "published",
+      "category": "albums-releases",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "eventDate": "2026-12-27",
+      "featured": false,
+      "en": {
+        "url": "/news/neon-snow-russian-single-release.html",
+        "title": "Neon Snow — My Russian New Year Single Is Out Now",
+        "seoTitle": "Glitch Kitty – Neon Snow | Russian New Year Single 2027",
+        "socialTitle": "Neon Snow — My Russian New Year Single Is Out Now",
+        "socialDescription": "Glitch Kitty releases Neon Snow (Неоновый снег), a Russian-language New Year single blending cyber pop, synth-punk and electronic rock to welcome 2027.",
+        "description": "Glitch Kitty releases Neon Snow (Неоновый снег), a Russian-language New Year single blending cyber pop, synth-punk and electronic rock to welcome 2027.",
+        "image": "/assets/covers/singles/preview/glitch-kitty-neon-snow.webp",
+        "imageAlt": "Glitch Kitty – Neon Snow official New Year single cover artwork",
+        "articleImage": "/assets/news/glitch-kitty-neonovyj-sneg.webp"
+      },
+      "ru": {
+        "url": "/ru/news/neon-snow-russian-single-release.html",
+        "title": "«Неоновый снег» — новогодний сингл Glitch Kitty уже вышел",
+        "seoTitle": "Glitch Kitty — Неоновый снег | Новогодний сингл 2027",
+        "socialTitle": "«Неоновый снег» — новогодний сингл Glitch Kitty уже вышел",
+        "socialDescription": "Glitch Kitty выпустила «Неоновый снег» — новогодний сингл в стиле Cyber Pop и Synth-Punk. Неоновые огни, мощный бас и праздничный рейв для встречи 2027 года.",
+        "description": "Glitch Kitty выпустила «Неоновый снег» — новогодний сингл в стиле Cyber Pop и Synth-Punk. Неоновые огни, мощный бас и праздничный рейв для встречи 2027 года.",
+        "image": "/assets/covers/singles/preview/glitch-kitty-neon-snow.webp",
+        "imageAlt": "Glitch Kitty — официальная обложка новогоднего сингла «Неоновый снег»",
+        "articleImage": "/assets/news/glitch-kitty-neonovyj-sneg.webp"
+      }
+    },
+    {
       "id": "matrix-on-chill-megamix-release",
       "status": "published",
       "category": "music-videos",
