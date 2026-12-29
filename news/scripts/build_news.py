@@ -78,6 +78,11 @@ def load_registry():
         published = iso_date(a.get("datePublished"), "datePublished", aid)
         modified = iso_date(a.get("dateModified"), "dateModified", aid)
         iso_date(a.get("eventDate"), "eventDate", aid)
+        for stamp, field in (("publishedAt", "datePublished"), ("modifiedAt", "dateModified")):
+            if stamp in a:
+                instant = datetime.fromisoformat(a[stamp])
+                if instant.tzinfo is None or instant.date().isoformat() != a[field]:
+                    fail(f"{aid}: {stamp} requires an offset and a matching {field}")
         if a["status"] == "published" and not published:
             fail(f"{aid}: published articles require datePublished")
         if published and published > today and a["status"] != "draft":
@@ -127,14 +132,14 @@ def jsonld_for(article, lang):
         "headline": item["title"],
         "description": item["description"],
         "image": [absolute(item.get("articleImage", item["image"]))],
-        "datePublished": article["datePublished"],
+        "datePublished": article.get("publishedAt", article["datePublished"]),
         "inLanguage": lang,
         "author": {"@type": "Organization", "name": "Glitch Kitty"},
         "publisher": {"@type": "Organization", "name": "Glitch Kitty"},
         "articleSection": article["category"].replace("-", " ").title(),
     }
     if article.get("dateModified"):
-        data["dateModified"] = article["dateModified"]
+        data["dateModified"] = article.get("modifiedAt", article["dateModified"])
     return data
 
 
@@ -192,7 +197,8 @@ def build_rss(articles, lang):
             node.text = value
             if tag == "guid":
                 node.set("isPermaLink", "true")
-        pub = datetime.combine(date.fromisoformat(a["datePublished"]), datetime.min.time(), tzinfo=timezone.utc)
+        pub = (datetime.fromisoformat(a["publishedAt"]).astimezone(timezone.utc) if a.get("publishedAt")
+               else datetime.combine(date.fromisoformat(a["datePublished"]), datetime.min.time(), tzinfo=timezone.utc))
         ET.SubElement(item, "pubDate").text = format_datetime(pub, usegmt=True)
         ET.SubElement(item, "category").text = a["category"].replace("-", " ").title()
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(rss, encoding="unicode", xml_declaration=False) + "\n"

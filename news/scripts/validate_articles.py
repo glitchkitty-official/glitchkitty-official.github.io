@@ -217,7 +217,7 @@ def validate_page(article, lang, errors):
                 expected = {
                     "@type": "NewsArticle", "@id": canonical + "#newsarticle",
                     "headline": item["title"], "description": item["description"],
-                    "datePublished": article["datePublished"], "inLanguage": lang,
+                    "datePublished": article.get("publishedAt", article["datePublished"]), "inLanguage": lang,
                     "image": [BASE + item.get("articleImage", item["image"])],
                 }
                 for key, value in expected.items():
@@ -228,7 +228,7 @@ def validate_page(article, lang, errors):
                 for key in ("author", "publisher"):
                     if schema.get(key, {}).get("name") != "Glitch Kitty":
                         errors.append(f"{label}: JSON-LD {key} must identify Glitch Kitty")
-                if article.get("dateModified") and schema.get("dateModified") != article["dateModified"]:
+                if article.get("dateModified") and schema.get("dateModified") != article.get("modifiedAt", article["dateModified"]):
                     errors.append(f"{label}: JSON-LD dateModified does not match registry")
                 if not article.get("dateModified") and "dateModified" in schema:
                     errors.append(f"{label}: JSON-LD must omit absent dateModified")
