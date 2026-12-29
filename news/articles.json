@@ -1,11 +1,45 @@
 {
   "articles": [
     {
+      "id": "neon-snow-english-single-release",
+      "status": "published",
+      "category": "albums-releases",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "eventDate": "2026-12-29",
+      "featured": false,
+      "publishedAt": "2026-12-29T20:21:19+03:00",
+      "modifiedAt": "2026-12-29T20:21:19+03:00",
+      "en": {
+        "url": "/news/neon-snow-english-single-release.html",
+        "title": "Neon Snow Is Out Now — Let the Countdown Begin!",
+        "seoTitle": "Glitch Kitty – Neon Snow | Cyberpunk New Year Song 2027",
+        "socialTitle": "Neon Snow Is Out Now — Let the Countdown Begin!",
+        "socialDescription": "Celebrate 2027 with Neon Snow, the English-language New Year single by Glitch Kitty, featuring cyber pop, synth-punk, heavy 808 bass and electric guitars.",
+        "description": "Celebrate 2027 with Neon Snow, the English-language New Year single by Glitch Kitty, featuring cyber pop, synth-punk, heavy 808 bass and electric guitars.",
+        "image": "/assets/covers/singles/preview/glitch-kitty-neon-snow.webp",
+        "imageAlt": "Glitch Kitty – Neon Snow official English New Year single cover artwork",
+        "articleImage": "/assets/news/glitch-kitty-neon-snow-synth-punk-new-year.webp"
+      },
+      "ru": {
+        "url": "/ru/news/neon-snow-english-single-release.html",
+        "title": "Neon Snow — встречаем Новый год на английском языке!",
+        "seoTitle": "Glitch Kitty — Neon Snow | Новогодняя песня на английском",
+        "socialTitle": "Neon Snow — встречаем Новый год на английском языке!",
+        "socialDescription": "Glitch Kitty выпустила Neon Snow — англоязычный новогодний сингл к встрече 2027 года. Cyber Pop, Synth-Punk, мощный бас и праздничная атмосфера киберпанка.",
+        "description": "Glitch Kitty выпустила Neon Snow — англоязычный новогодний сингл к встрече 2027 года. Cyber Pop, Synth-Punk, мощный бас и праздничная атмосфера киберпанка.",
+        "image": "/assets/covers/singles/preview/glitch-kitty-neon-snow.webp",
+        "imageAlt": "Glitch Kitty — обложка англоязычного новогоднего сингла Neon Snow",
+        "articleImage": "/assets/news/glitch-kitty-neon-snow-synth-punk-new-year.webp"
+      }
+    },
+    {
       "id": "neon-snow-russian-single-release",
       "status": "published",
       "category": "albums-releases",
       "datePublished": "2026-12-28",
-      "dateModified": "2026-12-28",
+      "dateModified": "2026-12-29",
+      "modifiedAt": "2026-12-29T20:21:19+03:00",
       "eventDate": "2026-12-27",
       "featured": false,
       "en": {
